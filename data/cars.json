@@ -1,0 +1,445 @@
+[
+  {
+    "id": "a3g15",
+    "slug": "audi-a3-sportback-2015",
+    "status": "active",
+    "demo": true,
+    "vatIncluded": false,
+    "carTax": 0,
+    "photos": [
+      "/cars/audi-a3-sportback-2015/01-front.jpg",
+      "/cars/audi-a3-sportback-2015/02-rear.jpg"
+    ],
+    "portals": {
+      "auto24": true,
+      "autoportaal": true
+    },
+    "createdAt": "2026-11-23T09:00:00.000Z",
+    "updatedAt": "2026-11-23T09:00:00.000Z",
+    "make": "Audi",
+    "model": "A3",
+    "variant": "Sportback g-tron",
+    "year": 2015,
+    "firstReg": "2015-04",
+    "mileage": 157500,
+    "fuel": "bensiin + CNG",
+    "gearbox": "automaat",
+    "drive": "esivedu",
+    "body": "luukpära",
+    "engine": "1.4 TFSI g-tron",
+    "powerKw": 81,
+    "color": "sinine",
+    "price": 14500,
+    "inspectionUntil": "2027-05-31",
+    "description": "Audi A3 Sportback g-tron sõidab nii bensiini kui surugaasiga (CNG), mis teeb igapäevase sõidu odavaks. Auto on toodud Rootsist ja esmaselt registreeritud 2015. aasta aprillis.",
+    "equipment": [
+      "S tronic automaatkäigukast",
+      "Kliimaseade",
+      "Püsikiirusehoidja",
+      "Multifunktsionaalne rool",
+      "Väljasõidetav MMI ekraan",
+      "17\" valuveljed"
+    ],
+    "flaws": [
+      {
+        "label": "Kivitäke esiklaasil, ei jää juhi vaatevälja"
+      },
+      {
+        "label": "Kerge kulumine juhiistme külgtoel"
+      }
+    ],
+    "tour": [
+      {
+        "src": "/cars/audi-a3-sportback-2015/03-door.jpg",
+        "caption": "Juhikoht",
+        "hotspots": [
+          {
+            "x": 0.37,
+            "y": 0.34,
+            "label": "Multifunktsionaalne rool"
+          },
+          {
+            "x": 0.58,
+            "y": 0.62,
+            "label": "S tronic automaat"
+          }
+        ]
+      },
+      {
+        "src": "/cars/audi-a3-sportback-2015/04-dash.jpg",
+        "caption": "Armatuur",
+        "hotspots": [
+          {
+            "x": 0.47,
+            "y": 0.29,
+            "label": "Väljasõidetav ekraan"
+          },
+          {
+            "x": 0.47,
+            "y": 0.55,
+            "label": "Kliimaseade"
+          }
+        ]
+      },
+      {
+        "src": "/cars/audi-a3-sportback-2015/05-console.jpg",
+        "caption": "Keskkonsool",
+        "hotspots": [
+          {
+            "x": 0.38,
+            "y": 0.76,
+            "label": "MMI juhtnupp"
+          },
+          {
+            "x": 0.45,
+            "y": 0.6,
+            "label": "Käigukang"
+          }
+        ]
+      },
+      {
+        "src": "/cars/audi-a3-sportback-2015/06-rear-seats.jpg",
+        "caption": "Tagaistmed",
+        "hotspots": [
+          {
+            "x": 0.52,
+            "y": 0.62,
+            "label": "Kolmekohaline tagaiste"
+          }
+        ]
+      },
+      {
+        "src": "/cars/audi-a3-sportback-2015/07-boot.jpg",
+        "caption": "Pagasiruum",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.49,
+            "label": "Ühtlane põrand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xc6019",
+    "slug": "volvo-xc60-2019",
+    "status": "active",
+    "demo": true,
+    "vatIncluded": false,
+    "carTax": 0,
+    "photos": [
+      "/cars/volvo-xc60-2019/01-front.jpg",
+      "/cars/volvo-xc60-2019/02-rear.jpg"
+    ],
+    "portals": {
+      "auto24": true,
+      "autoportaal": true
+    },
+    "createdAt": "2026-11-22T09:00:00.000Z",
+    "updatedAt": "2026-11-22T09:00:00.000Z",
+    "make": "Volvo",
+    "model": "XC60",
+    "variant": "D4 AWD Inscription",
+    "year": 2019,
+    "firstReg": "2019-03",
+    "mileage": 128400,
+    "fuel": "diisel",
+    "gearbox": "automaat",
+    "drive": "nelikvedu",
+    "body": "maastur",
+    "engine": "2.0 D4",
+    "powerKw": 140,
+    "color": "hall",
+    "price": 27900,
+    "description": "Volvo XC60 D4 nelikveo ja heleda nahksalongiga. Puitliistud ja vertikaalne puuteekraan teevad salongist selle klassi ühe rahulikuma.",
+    "equipment": [
+      "Nahksisu",
+      "Istmesoojendused ees",
+      "Navigatsioon",
+      "Tagurduskaamera",
+      "Elektriline tagaluuk",
+      "Adaptiivne püsikiirusehoidja"
+    ],
+    "flaws": [
+      {
+        "label": "Väike kriim tagastanges, parempoolne nurk"
+      }
+    ],
+    "tour": [
+      {
+        "src": "/cars/volvo-xc60-2019/03-door.jpg",
+        "caption": "Juhikoht",
+        "hotspots": [
+          {
+            "x": 0.36,
+            "y": 0.28,
+            "label": "Digitaalne näidikuplokk"
+          },
+          {
+            "x": 0.6,
+            "y": 0.66,
+            "label": "Heledad nahkistmed"
+          }
+        ]
+      },
+      {
+        "src": "/cars/volvo-xc60-2019/04-dash.jpg",
+        "caption": "Armatuur",
+        "hotspots": [
+          {
+            "x": 0.47,
+            "y": 0.4,
+            "label": "Vertikaalne puuteekraan"
+          },
+          {
+            "x": 0.46,
+            "y": 0.66,
+            "label": "Käigukang"
+          }
+        ]
+      },
+      {
+        "src": "/cars/volvo-xc60-2019/05-console.jpg",
+        "caption": "Keskkonsool",
+        "hotspots": [
+          {
+            "x": 0.82,
+            "y": 0.42,
+            "label": "Puitliistud"
+          },
+          {
+            "x": 0.57,
+            "y": 0.32,
+            "label": "Navigatsioon"
+          }
+        ]
+      },
+      {
+        "src": "/cars/volvo-xc60-2019/06-rear-seats.jpg",
+        "caption": "Tagaistmed",
+        "hotspots": [
+          {
+            "x": 0.52,
+            "y": 0.64,
+            "label": "Nahk ka taga"
+          }
+        ]
+      },
+      {
+        "src": "/cars/volvo-xc60-2019/07-boot.jpg",
+        "caption": "Pagasiruum",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.49,
+            "label": "Elektriline tagaluuk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oct20",
+    "slug": "skoda-octavia-combi-2020",
+    "status": "active",
+    "demo": true,
+    "vatIncluded": false,
+    "carTax": 0,
+    "photos": [
+      "/cars/skoda-octavia-combi-2020/01-front.jpg",
+      "/cars/skoda-octavia-combi-2020/02-rear.jpg"
+    ],
+    "portals": {
+      "auto24": true,
+      "autoportaal": true
+    },
+    "createdAt": "2026-11-21T09:00:00.000Z",
+    "updatedAt": "2026-11-21T09:00:00.000Z",
+    "make": "Škoda",
+    "model": "Octavia Combi",
+    "variant": "2.0 TDI Style",
+    "year": 2020,
+    "firstReg": "2020-06",
+    "mileage": 143000,
+    "fuel": "diisel",
+    "gearbox": "automaat",
+    "drive": "esivedu",
+    "body": "universaal",
+    "engine": "2.0 TDI",
+    "powerKw": 110,
+    "color": "valge",
+    "price": 17900,
+    "description": "Neljanda põlvkonna Octavia Combi: suur pagasiruum, säästlik diisel ja digitaalne näidikuplokk.",
+    "equipment": [
+      "Digitaalne näidikuplokk",
+      "10\" puuteekraan",
+      "LED-esituled",
+      "Istmesoojendused ees",
+      "Apple CarPlay ja Android Auto"
+    ],
+    "flaws": [],
+    "tour": [
+      {
+        "src": "/cars/skoda-octavia-combi-2020/03-door.jpg",
+        "caption": "Juhikoht",
+        "hotspots": [
+          {
+            "x": 0.45,
+            "y": 0.34,
+            "label": "Multifunktsionaalne rool"
+          },
+          {
+            "x": 0.53,
+            "y": 0.27,
+            "label": "10\" ekraan"
+          }
+        ]
+      },
+      {
+        "src": "/cars/skoda-octavia-combi-2020/05-console.jpg",
+        "caption": "Armatuur",
+        "hotspots": [
+          {
+            "x": 0.28,
+            "y": 0.25,
+            "label": "Digitaalne näidikuplokk"
+          },
+          {
+            "x": 0.51,
+            "y": 0.53,
+            "label": "Kliimaseade"
+          }
+        ]
+      },
+      {
+        "src": "/cars/skoda-octavia-combi-2020/06-rear-seats.jpg",
+        "caption": "Tagaistmed",
+        "hotspots": [
+          {
+            "x": 0.4,
+            "y": 0.67,
+            "label": "Avar jalaruum"
+          },
+          {
+            "x": 0.54,
+            "y": 0.47,
+            "label": "Tagumised õhuavad"
+          }
+        ]
+      },
+      {
+        "src": "/cars/skoda-octavia-combi-2020/07-boot.jpg",
+        "caption": "Pagasiruum",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.49,
+            "label": "Suur pagasiruum"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rav21",
+    "slug": "toyota-rav4-hybrid-2021",
+    "status": "active",
+    "demo": true,
+    "vatIncluded": false,
+    "carTax": 0,
+    "photos": [
+      "/cars/toyota-rav4-hybrid-2021/01-front.jpg",
+      "/cars/toyota-rav4-hybrid-2021/02-rear.jpg"
+    ],
+    "portals": {
+      "auto24": true,
+      "autoportaal": true
+    },
+    "createdAt": "2026-11-20T09:00:00.000Z",
+    "updatedAt": "2026-11-20T09:00:00.000Z",
+    "make": "Toyota",
+    "model": "RAV4",
+    "variant": "2.5 Hybrid AWD-i",
+    "year": 2021,
+    "firstReg": "2021-05",
+    "mileage": 74200,
+    "fuel": "hübriid",
+    "gearbox": "automaat",
+    "drive": "nelikvedu",
+    "body": "maastur",
+    "engine": "2.5 Hybrid",
+    "powerKw": 163,
+    "color": "hõbedane",
+    "price": 33500,
+    "description": "RAV4 hübriid nelikveoga: linnas sõidab suure osa ajast elektril, talvel annab tagaratastele elektrimootor lisaveo.",
+    "equipment": [
+      "Nahksisu",
+      "Tagurduskaamera",
+      "Adaptiivne püsikiirusehoidja",
+      "Istmesoojendused",
+      "Elektriline tagaluuk"
+    ],
+    "flaws": [
+      {
+        "label": "Kulumisjälg pagasiruumi lävepakul"
+      }
+    ],
+    "tour": [
+      {
+        "src": "/cars/toyota-rav4-hybrid-2021/03-door.jpg",
+        "caption": "Juhikoht",
+        "hotspots": [
+          {
+            "x": 0.36,
+            "y": 0.36,
+            "label": "Soojendusega rool"
+          },
+          {
+            "x": 0.52,
+            "y": 0.75,
+            "label": "Nahkistmed"
+          }
+        ]
+      },
+      {
+        "src": "/cars/toyota-rav4-hybrid-2021/04-dash.jpg",
+        "caption": "Armatuur",
+        "hotspots": [
+          {
+            "x": 0.47,
+            "y": 0.34,
+            "label": "Puuteekraan"
+          },
+          {
+            "x": 0.47,
+            "y": 0.53,
+            "label": "Kliima nupud"
+          }
+        ]
+      },
+      {
+        "src": "/cars/toyota-rav4-hybrid-2021/06-rear-seats.jpg",
+        "caption": "Tagaistmed",
+        "hotspots": [
+          {
+            "x": 0.54,
+            "y": 0.6,
+            "label": "Kõrge istumisasend"
+          }
+        ]
+      },
+      {
+        "src": "/cars/toyota-rav4-hybrid-2021/07-boot.jpg",
+        "caption": "Pagasiruum",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.49,
+            "label": "Elektriline tagaluuk"
+          }
+        ]
+      }
+    ]
+  }
+]
