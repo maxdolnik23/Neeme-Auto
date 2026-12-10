@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server';
 import { getCars, saveCars, slugify, type Car } from '@/lib/cars';
+import type { CarTr } from '@/lib/car';
 import { pingIndexNow } from '@/lib/indexnow';
 
 const str = (v: unknown, max = 200) => String(v ?? '').trim().slice(0, max);
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 const isPath = (p: unknown) => typeof p === 'string' && /^\/(cars|uploads)\/[\w./-]+$/.test(p) && !p.includes('..');
+
+/** Optional translation: lists follow the Estonian equipment and tour order; nothing kept when all of it is empty. */
+function trOf(v: unknown, eq: number, tour: number): CarTr | undefined {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const list = (a: unknown, n: number) => (Array.isArray(a) ? a.slice(0, n).map((x) => str(x, 80)) : []);
+  const t = { description: str(o.description, 5000), equipment: list(o.equipment, eq), captions: list(o.captions, tour) };
+  return t.description || [...t.equipment, ...t.captions].some(Boolean) ? t : undefined;
+}
 
 /** Whitelists and normalises what the editor sends, so only known fields reach the store. */
 function clean(input: Record<string, unknown>, existing?: Car): Car {
@@ -61,6 +70,7 @@ function clean(input: Record<string, unknown>, existing?: Car): Car {
       auto24: Boolean((input.portals as Car['portals'])?.auto24),
       autoportaal: Boolean((input.portals as Car['portals'])?.autoportaal),
     },
+    tr: undefined,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };
@@ -71,6 +81,9 @@ export async function POST(req: Request) {
   const cars = getCars();
   const idx = cars.findIndex((c) => c.id === body.id);
   const car = clean(body, idx >= 0 ? cars[idx] : undefined);
+  const tr = (body.tr ?? {}) as Record<string, unknown>;
+  const ru = trOf(tr.ru, car.equipment.length, car.tour.length), en = trOf(tr.en, car.equipment.length, car.tour.length);
+  car.tr = ru || en ? { ru, en } : undefined;
   if (!car.make || !car.model || !car.year || !car.price) {
     return NextResponse.json({ error: 'Mark, mudel, aasta ja hind on kohustuslikud.' }, { status: 400 });
   }

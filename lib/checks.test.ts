@@ -28,3 +28,29 @@ test('feed escapes XML and uses absolute URLs', () => {
   assert.match(xml, /<image>https:\/\/neeme\.ee\/cars\/a\/1\.jpg<\/image>/);
   assert.match(xml, /<url>https:\/\/neeme\.ee\/autod\/audi-a3<\/url>/);
 });
+
+test('hotspots only name equipment; translations fall back to Estonian', async () => {
+  const { carText } = await import('./car.ts');
+  const car = {
+    ...base, equipment: ['Kliimaseade', 'Navigatsioon'],
+    tour: [{ src: '/a.jpg', caption: 'Armatuur', hotspots: [{ x: 0.5, y: 0.5, label: 'Kliimaseade' }, { x: 0.2, y: 0.2, label: 'Käigukang' }] }],
+    tr: { en: { equipment: ['Climate control'], captions: ['Dashboard'] } },
+  } as never;
+  const en = carText(car, 'en');
+  assert.deepEqual(en.tour[0].hotspots.map((h: { label: string }) => h.label), ['Climate control']);
+  assert.equal(en.tour[0].caption, 'Dashboard');
+  assert.deepEqual(en.equipment, [{ text: 'Climate control', lang: 'en' }, { text: 'Navigatsioon', lang: 'et' }]);
+  const ru = carText(car, 'ru');
+  assert.deepEqual(ru.tour[0].hotspots.map((h: { label: string }) => h.label), ['Kliimaseade']);
+  assert.equal(ru.descLang, 'et');
+});
+
+test('blog translations keep the Estonian shape', async () => {
+  const { articles } = await import('./blog.ts');
+  type A = { sections: { p: string[]; list?: string[] }[] };
+  const shapeOf = (list: A[]) => list.map((a) => a.sections.map((s) => [s.p.length, s.list?.length ?? 0]));
+  for (const l of ['ru', 'en'] as const) {
+    assert.deepEqual(shapeOf(articles(l)), shapeOf(articles('et')), l);
+    assert.ok(articles(l).every((a, i) => a.slug === articles('et')[i].slug && a.title !== articles('et')[i].title), l);
+  }
+});

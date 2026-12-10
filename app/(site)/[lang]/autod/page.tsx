@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Inventory from '@/components/Inventory';
 import TradeIn from '@/components/TradeIn';
 import { activeCars, eur, title } from '@/lib/cars';
@@ -38,16 +39,16 @@ export default async function Cars({ params, searchParams }: Props) {
           },
         )}
       />
-      <section className="section page-top" aria-labelledby="autod-h">
+      <section className="section page-top cars-top" aria-labelledby="autod-h">
+        {/* The car from the home page film behind the heading (Neeme, 2026-12-10). */}
+        <div className="cars-top-bg" data-clear aria-hidden="true">
+          <Image src="/media/hero-start.jpg" alt="" fill priority sizes="100vw" quality={80} />
+        </div>
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <p className="label eyebrow">{c.eyebrow}</p>
-              <h1 id="autod-h" className="page-h">
-                {c.h}<sup>{cars.length}</sup> <span className="serif">{c.hs}</span>
-              </h1>
-            </div>
-            <p className="muted" style={{ maxWidth: 340 }}>{c.sub}</p>
+            <h1 id="autod-h" className="page-h">
+              {c.h} <span className="serif">{c.hs}</span><sup>{cars.length}</sup>
+            </h1>
           </div>
           <Inventory cars={cars} lang={lang} />
         </div>
@@ -57,10 +58,7 @@ export default async function Cars({ params, searchParams }: Props) {
         <section className="section sheet" aria-labelledby="auto24-h">
           <div className="wrap">
             <div className="sec-head">
-              <div>
-                <p className="label eyebrow">auto24</p>
-                <h2 id="auto24-h">{c.auto24H}</h2>
-              </div>
+              <h2 id="auto24-h">{c.auto24H}</h2>
               <p className="muted" style={{ maxWidth: 340 }}>{c.auto24P}</p>
             </div>
             <div id="auto24Content" className="auto24" dangerouslySetInnerHTML={{ __html: a24 }} />

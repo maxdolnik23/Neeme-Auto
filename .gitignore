@@ -8,3 +8,4 @@ data/tradein/
 .env*
 .vercel
 n8n/
+*.pdf

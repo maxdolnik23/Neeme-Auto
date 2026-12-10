@@ -1,7 +1,9 @@
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Inter, Montserrat } from 'next/font/google';
 
-const sans = Geist({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--f-sans', display: 'swap' });
-const mono = Geist_Mono({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--f-mono', display: 'swap' });
-const serif = Instrument_Serif({ subsets: ['latin', 'latin-ext'], weight: '400', style: 'italic', variable: '--f-serif', display: 'swap' });
-
-export const fonts = `${sans.variable} ${mono.variable} ${serif.variable}`;
+// Two fonts only (Neeme, 2026-12-10): Montserrat for the all-caps headings, Inter for everything else.
+// Both carry Cyrillic and a real italic, so Russian pages and the italic accents use the same two fonts.
+// Only Latin is preloaded: preloading all 12 files (Latin, Latin Extended, Cyrillic × normal/italic) pushed the
+// cars page LCP to 4.1 s on mobile. Cyrillic and Latin Extended (š, ž) still load on demand via unicode-range.
+const display = Montserrat({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-display', display: 'swap' });
+const sans = Inter({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-sans', display: 'swap' });
+export const fonts = `${display.variable} ${sans.variable}`;

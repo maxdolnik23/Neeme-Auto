@@ -14,8 +14,8 @@ export const SITE = {
   postalCode: '50115',
   geo: { lat: 58.3526, lng: 26.7238 } as null | { lat: number; lng: number },
   // schema.org openingHours + what the site prints
-  openingHours: ['Mo-Fr 10:00-17:00', 'Sa 10:00-15:00'],
-  hours: { weekdays: '10:00–17:00', saturday: '10:00–15:00' },
+  openingHours: ['Mo-Fr 09:00-17:00', 'Sa 09:00-15:00'],
+  hours: { weekdays: '09:00–17:00', saturday: '09:00–15:00' },
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=V%C3%B5ru+tn+173%2C+50115+Tartu%2C+Estonia',
   // Profiles that prove this is one real business: Google Business Profile, auto24 + autoportaal seller pages,
   // Facebook, Instagram. AI answers lean on these cross-site mentions. Add each one as soon as it exists.

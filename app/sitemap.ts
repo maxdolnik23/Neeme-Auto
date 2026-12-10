@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { activeCars } from '@/lib/cars';
-import { ARTICLES } from '@/lib/blog';
+import { articles } from '@/lib/blog';
 import { LANGS, href } from '@/lib/i18n';
 import { siteUrl } from '@/lib/site';
 
@@ -26,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         images: [...c.photos, ...c.tour.map((s) => s.src)].map((p) => base + p), // Google Images is a car-shopping channel too
       }),
     ),
-    ...ARTICLES.map((a) => ({ url: `${base}/blogi/${a.slug}`, lastModified: a.date, priority: 0.6 })),
+    ...articles('et').flatMap((a) => page(`/blogi/${a.slug}`, 0.6, { lastModified: a.date })),
   ];
 }

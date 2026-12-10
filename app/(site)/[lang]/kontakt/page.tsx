@@ -32,7 +32,6 @@ export default async function Contact({ params }: Props) {
       <section className="section page-top" aria-labelledby="kontakt-h">
         <div className="wrap contact">
           <div>
-            <p className="label eyebrow">{c.eyebrow}</p>
             <h1 id="kontakt-h" className="contact-h">{c.h} <span className="serif">{c.hs}</span></h1>
             <p className="muted" style={{ maxWidth: 420 }}>{c.p}</p>
             <Actions lang={lang} waText={c.wa} />

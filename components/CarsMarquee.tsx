@@ -10,7 +10,7 @@ import type { Lang } from '@/lib/i18n';
 export default function CarsMarquee({ cars, lang }: { cars: Car[]; lang: Lang }) {
   if (!cars.length) return null;
   const loop = cars.length < 4 ? [...cars, ...cars] : cars; // a short list still fills a wide screen
-  const secs = Math.max(30, loop.length * 9);
+  const secs = Math.max(48, loop.length * 14); // slow and steady (Neeme, 2026-12-10): ~14 s per car
   return (
     <div className="marquee" style={{ ['--secs' as string]: `${secs}s` }}>
       <div className="marquee-track">

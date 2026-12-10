@@ -61,7 +61,7 @@ export default function BookingForm({ lang, cars, preselect = '' }: { lang: Lang
         <button className="btn btn-solid" disabled={state === 'sending'}>
           {state === 'sending' ? d.sending : d.send} <span className="arrow" aria-hidden="true">→</span>
         </button>
-        {state === 'error' ? <p className="form-err" role="alert">{error}</p> : <p className="form-note">{d.note}</p>}
+        {state === 'error' && <p className="form-err" role="alert">{error}</p>}
       </div>
     </form>
   );

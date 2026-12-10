@@ -7,7 +7,7 @@ import BookingForm from '@/components/BookingForm';
 import CarCard from '@/components/CarCard';
 import TradeIn from '@/components/TradeIn';
 import { Actions } from '@/components/Contact';
-import { activeCars, eur, fmtDate, fmtMonth, getCar, km, title } from '@/lib/cars';
+import { activeCars, carText, eur, fmtDate, fmtMonth, getCar, km, title } from '@/lib/cars';
 import { DATE_LOCALE, alternates, href, t, tv, type Lang } from '@/lib/i18n';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
 import { siteUrl } from '@/lib/site';
@@ -45,6 +45,7 @@ export default async function CarPage({ params }: Props) {
   const path = `/autod/${car.slug}`;
   const url = base + href(lang, path);
   const allPhotos = [...car.photos, ...car.tour.map((s) => s.src)];
+  const txt = carText(car, lang);
   const updated = new Date(car.updatedAt).toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
   // One self-contained, fact-dense paragraph near the top: the passage search snippets and AI answers quote.
   const summary = c.summary({
@@ -70,12 +71,12 @@ export default async function CarPage({ params }: Props) {
       vehicleTransmission: tv(lang, car.gearbox),
       driveWheelConfiguration: tv(lang, car.drive),
       bodyType: tv(lang, car.body),
-      color: car.color,
+      color: tv(lang, car.color),
       vehicleEngine: { '@type': 'EngineSpecification', name: car.engine, enginePower: { '@type': 'QuantitativeValue', value: car.powerKw, unitCode: 'KWT' } },
       ...(car.vin && { vehicleIdentificationNumber: car.vin }),
       itemCondition: 'https://schema.org/UsedCondition',
       image: allPhotos.map((p) => base + p),
-      description: car.description || summary,
+      description: txt.description || summary,
       offers: {
         '@type': 'Offer',
         url,
@@ -102,12 +103,12 @@ export default async function CarPage({ params }: Props) {
   const facts: [string, string | undefined][] = [
     [c.engine, car.engine],
     [c.body, tv(lang, car.body)],
-    [c.color, car.color],
+    [c.color, tv(lang, car.color)],
     [c.firstReg, fmtMonth(car.firstReg)],
     [c.inspection, fmtDate(car.inspectionUntil)],
     [c.regNr, car.regNr],
     [c.vin, car.vin],
-    [c.price, `${eur(car.price)} ${car.vatIncluded ? c.vatIn : c.vatOut}`],
+    [c.price, eur(car.price)],
   ];
   const waText = c.wa(`${name} ${car.year}`);
 
@@ -118,8 +119,8 @@ export default async function CarPage({ params }: Props) {
         {car.photos[0] && <Image src={car.photos[0]} alt={`${name} ${car.year}`} fill priority sizes="100vw" quality={85} />}
         <div className="car-hero-in">
           <div>
-            <p className="label eyebrow">{car.status === 'sold' ? c.sold : c.forSale} · {car.year} · {km(car.mileage)}</p>
-            <h1 style={{ marginTop: 16 }}>
+            {car.status === 'sold' && <p className="pill">{c.sold}</p>}
+            <h1>
               {title(car)}
               {car.variant && <span className="serif">{car.variant}</span>}
             </h1>
@@ -140,10 +141,10 @@ export default async function CarPage({ params }: Props) {
         <p className="lead rv">{summary}</p>
       </div>
 
-      {car.tour.length > 0 && (
+      {txt.tour.length > 0 && (
         <>
           <div style={{ height: 'clamp(48px, 8vw, 120px)' }} />
-          <InteriorTour stops={car.tour} name={name} text={{ label: c.tourLabel, head: [d.hero.headA.replace(/,$/, ''), ''], intro: c.tourIntro, skip: c.tourSkip }} />
+          <InteriorTour stops={txt.tour} name={name} text={{ label: c.tourLabel, head: [c.tourH, ''], intro: c.tourIntro, skip: c.tourSkip }} />
         </>
       )}
 
@@ -154,34 +155,17 @@ export default async function CarPage({ params }: Props) {
               <Link href={href(lang, '/autod')}>{d.nav.cars}</Link><span aria-hidden="true">/</span><span>{title(car)}</span>
               <span style={{ marginLeft: 'auto' }}>{c.updated} <time dateTime={car.updatedAt}>{updated}</time></span>
             </nav>
-            {car.description && (
+            {txt.description && (
               <>
-                <h2 className="h3">{c.desc}</h2>
-                <p className="prose rv" lang="et">{car.description}</p>
+                <h2 className="h3">{c.desc}{txt.descLang !== lang && c.inEt && <span className="muted"> ({c.inEt})</span>}</h2>
+                <p className="prose rv" lang={txt.descLang}>{txt.description}</p>
               </>
             )}
-            {car.equipment.length > 0 && (
+            {txt.equipment.length > 0 && (
               <>
                 <h2 className="h3">{c.equipment}</h2>
-                <ul className="tags rv" lang="et">{car.equipment.map((e) => <li key={e}>{e}</li>)}</ul>
+                <ul className="tags rv">{txt.equipment.map((e) => <li key={e.text} lang={e.lang}>{e.text}</li>)}</ul>
               </>
-            )}
-            <h2 className="h3">{c.condition}</h2>
-            {car.flaws.length ? (
-              <ul className="flaws rv" lang="et">
-                {car.flaws.map((f) => (
-                  <li key={f.label}>
-                    <span>{f.label}</span>
-                    {f.photo && (
-                      <a href={f.photo} target="_blank" rel="noreferrer" style={{ marginLeft: 'auto' }}>
-                        <Image src={f.photo} alt={f.label} width={72} height={54} />
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="muted">{c.noFlaws}</p>
             )}
             <h2 className="h3">{c.data}</h2>
             <dl className="facts">
@@ -203,12 +187,12 @@ export default async function CarPage({ params }: Props) {
             )}
           </div>
           <aside className="side" aria-label={c.sideH}>
-            <p className="label">{car.status === 'sold' ? c.sold : c.forSale}</p>
+            <p className="label">{car.status === 'sold' ? c.sold : c.price}</p>
             <p className="side-price">{eur(car.price)}</p>
-            <p className="muted side-vat">{car.vatIncluded ? c.vatIn : c.vatOut}</p>
             <h2 className="side-h">{c.sideH}</h2>
             <p className="muted">{c.sideP}</p>
             <Actions lang={lang} waText={waText} offerHref="#pakkumine" />
+            <a className="vcard-link" href="/neeme-pastik.vcf" download>{c.saveContact} <span aria-hidden="true">↓</span></a>
           </aside>
         </div>
       </section>
@@ -225,7 +209,6 @@ export default async function CarPage({ params }: Props) {
       <section id="pakkumine" className="section sheet" aria-labelledby="pakkumine-h" style={{ background: 'var(--bg-2)' }}>
         <div className="wrap contact">
           <div>
-            <p className="label eyebrow">{c.offerEyebrow}</p>
             <h2 id="pakkumine-h" className="contact-h">
               {c.offerH} <span className="serif">{c.offerHs}</span>
             </h2>

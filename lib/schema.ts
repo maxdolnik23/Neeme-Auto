@@ -20,8 +20,8 @@ export function dealer(lang: Lang) {
     ...(SITE.geo && { geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng } }),
     hasMap: SITE.googleMapsUrl,
     openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '17:00' },
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' },
     ],
     areaServed: [{ '@type': 'City', name: 'Tartu' }, { '@type': 'AdministrativeArea', name: 'Tartumaa' }, { '@type': 'Country', name: 'Eesti' }],
     availableLanguage: ['et', 'ru', 'en'],

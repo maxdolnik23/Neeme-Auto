@@ -39,8 +39,8 @@ export default async function SiteLayout({ children, params }: Props) {
     <html lang={l} className={fonts} suppressHydrationWarning>
       <head>
         {/* Reveal animations and the logo intro only exist when JS runs, so the page is never blank without it.
-            The intro shows on a visitor's first page only (it delays the first paint
-            by ~0.9 s, so returning visitors and the next pages never wait). */}
+            The intro shows on a visitor's first page only (it covers the page for ~1.5 s,
+            so returning visitors and the next pages never wait). */}
         <script
           dangerouslySetInnerHTML={{
             __html:

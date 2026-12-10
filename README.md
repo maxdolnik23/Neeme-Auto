@@ -25,7 +25,7 @@ Syncing the other way (a listing made on auto24 showing up here) needs auto24's 
 
 ## Before launch
 
-1. Delete the 4 demo cars in admin and add the real ones, with 16:9 photos.
+1. Delete the 5 demo cars in admin and add the real ones, with 16:9 photos. The BMW 530 Touring is a preview built from Neeme's own auto24 listing; its photos carry auto24's watermark, so use his originals for the real listing.
 2. Fill in `lib/site.ts`: phone, email, street address, opening hours, and `sameAs` links (Google Business Profile, auto24/autoportaal seller pages, social profiles).
 3. Have Neeme read the FAQ in `app/page.tsx` and the feature copy.
 4. Set `SITE_URL`, `ADMIN_PASSWORD`, `INDEXNOW_KEY` (any random 32-character string) and `N8N_LEADS_WEBHOOK` on the server.
@@ -36,7 +36,7 @@ Syncing the other way (a listing made on auto24 showing up here) needs auto24's 
 
 Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping this site's dark look.
 
-- **Languages:** Estonian at `/`, Russian at `/ru`, English at `/en` (`middleware.ts` rewrites to `app/(site)/[lang]`). All text is in `lib/i18n.ts`. Blog articles are Estonian only.
+- **Languages:** Estonian at `/`, Russian at `/ru`, English at `/en` (`middleware.ts` rewrites to `app/(site)/[lang]`). All text is in `lib/i18n.ts`. Blog articles are in `lib/blog.ts` in all three languages.
 - **Pages:** home, `/autod`, `/autod/<slug>`, `/auto-vahetus`, `/partnerid`, `/meist`, `/kontakt`, `/blogi`, `/blogi/<slug>`. Admin and the review flow live in `app/(tools)`.
 - **Company details:** `lib/site.ts` holds Nemm Autokeskus OÜ, Võru tn 173, 50115 Tartu, +372 501 7223, nemm@nemm.ee, hours, and the partners GS Motors and Crossar.
 - **Contact:** WhatsApp buttons with a pre-written message, plus a call button in the nav.
@@ -44,5 +44,14 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **Removed:** the leasing calculator and the down payment.
 - **Reviews:** real Google quotes in `lib/google-reviews.ts`. The profile average (3.7 from 60 reviews) is not shown.
 - **auto24 → site:** set `AUTO24_API_KEY` (Neeme's dealer key from auto24) and `/autod` shows his auto24 listings, rendered on the server (`lib/auto24.ts`). Its output format hasn't been seen yet.
-- **Logo:** `components/Logo.tsx` is a redraw for dark backgrounds. Replace it with the vector original when Neeme sends it.
-- **Lighthouse (production build, mobile):** SEO, accessibility and best practices score 100 on 8 pages. Performance is 93–97, with the logo intro included.
+- **Logo:** `public/brand/nemm-logo.png`, cut from Neeme's original artwork (white, red centre). Replace it with the vector original when Neeme sends it.
+- **Lighthouse (production build, mobile, re-measured 2026-12-10):** accessibility, best practices and SEO score 100 on all 7 pages measured (/, /ru, /autod, the BMW page, /meist, an English article, /ru/kontakt). Performance is 100 on /, /ru and /autod after the font fix (LCP 1.1–1.9 s) and was 100 on the other four pages before it. Only Latin fonts are preloaded; Cyrillic and Latin Extended load when a page needs them. Preloading all 12 font files had pushed the /autod LCP to 4.1 s.
+
+## Second feedback round (2026-12-10)
+
+- **Look:** two fonts only: Montserrat caps for the main headings (the second part light italic), Inter for everything else. No red-dot labels. The nav is see-through over the films and photos and turns to glass over content and headings (`components/Nav.tsx`).
+- **Hours:** Mon–Fri 9–17, Sat 9–15 (`lib/site.ts`; schema and llms.txt follow). Update the Google Business Profile to match.
+- **Home:** new copy and icons; the Germany section has a tilted map of Europe (`lib/europe.ts`, from Natural Earth, public domain) and two sourced figures (KBA average car age, ADAC breakdown rate).
+- **Car pages:** no condition section and no VAT note. Tour pins may only name an item from the equipment list (the admin offers only those) and must sit on it. Russian and English text for description, equipment and tour captions comes from the optional fields in admin; empty fields fall back to Estonian with a note. "Salvesta Neeme kontakt" downloads `/neeme-pastik.vcf`.
+- **About:** Neeme's story with subheads, his contact box under the lot photo, the "Miks" boxes, reviews and the blog teaser.
+- **Reviews:** shown in the page's language; a translation says it is one (`lib/google-reviews.ts`).

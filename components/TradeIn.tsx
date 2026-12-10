@@ -78,7 +78,7 @@ export function TradeInForm({ lang }: { lang: Lang }) {
         <button className="btn btn-solid" disabled={state === 'sending'}>
           {state === 'sending' ? d.sending : d.send} <span className="arrow" aria-hidden="true">→</span>
         </button>
-        {state === 'error' ? <p className="form-err" role="alert">{error}</p> : <p className="form-note">{d.note}</p>}
+        {state === 'error' && <p className="form-err" role="alert">{error}</p>}
       </div>
     </form>
   );
@@ -92,7 +92,6 @@ export default function TradeIn({ lang, id = 'vahetus', h1 = false }: { lang: La
     <section id={id} className="section sheet trade" aria-labelledby={`${id}-h`}>
       <div className="wrap contact">
         <div>
-          <p className="label eyebrow">{d.eyebrow}</p>
           <H id={`${id}-h`} className="contact-h">
             {d.h} <span className="serif">{d.hs}</span>
           </H>

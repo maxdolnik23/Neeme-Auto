@@ -18,15 +18,11 @@ export default function CarCard({ car, lang, priority = false, reveal = true, h 
         {car.status === 'sold' && <span className="pill card-tag">{d.sold}</span>}
       </div>
       <div className="card-body">
-        <p className="label" style={{ gridColumn: '1 / -1', marginBottom: 6 }}>
-          {car.year} · {km(car.mileage)} · {tv(lang, car.gearbox)}
-        </p>
-        <H className="card-h">
-          {title(car)} <span className="serif muted">{car.variant}</span>
-        </H>
+        <H className="card-h">{title(car)} {car.variant}</H>
         <p className="price">{eur(car.price)}</p>
-        <p className="meta">{tv(lang, car.fuel)} · {tv(lang, car.drive)}</p>
-        <p className="meta right">{car.vatIncluded ? d.vatIn.replace(/[()]/g, '') : d.vatOut.replace(/[()]/g, '')}</p>
+        <p className="spec">
+          {car.year} · {km(car.mileage)} · {tv(lang, car.gearbox)} · {tv(lang, car.fuel)} · {tv(lang, car.drive)}
+        </p>
       </div>
     </Link>
   );

@@ -1,5 +1,198 @@
 [
   {
+    "id": "bmw530t15",
+    "slug": "bmw-530-touring-xdrive-2015",
+    "status": "active",
+    "demo": true,
+    "vatIncluded": false,
+    "carTax": 0,
+    "photos": [
+      "/cars/bmw-530-touring-xdrive-2015/01-front.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/09-front-2.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/02-side.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/10-side-2.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/03-rear.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/11-rear-2.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/05-front-seat.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/04-rear-seats.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/08-passenger.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/13-hud.jpg",
+      "/cars/bmw-530-touring-xdrive-2015/14-lights.jpg"
+    ],
+    "portals": {
+      "auto24": false,
+      "autoportaal": false
+    },
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-10T09:00:00.000Z",
+    "make": "BMW",
+    "model": "530 Touring",
+    "variant": "xDrive",
+    "year": 2015,
+    "firstReg": "2015-09",
+    "mileage": 252000,
+    "fuel": "diisel",
+    "gearbox": "automaat",
+    "drive": "nelikvedu",
+    "body": "universaal",
+    "engine": "3.0",
+    "powerKw": 190,
+    "color": "must",
+    "price": 11200,
+    "description": "Toodud Saksamaalt. Originaal ja kontrollitav läbisõit BMW esinduses. HEAD UP Display, KEY LESS GO. Vahetatud 251 000 km peal mootori ja vahekasti õli ning kõik filtrid, teostatud veermiku remont – arved vajadusel olemas. Garanteerime, et sõiduk läbib tehnoülevaatuse!",
+    "equipment": [
+      "Nahksisu",
+      "Kliimaautomaatik",
+      "Navigatsioon",
+      "Head-up display",
+      "Võtmeta avamine ja käivitus",
+      "Panoraamkatus",
+      "Elektrilised esiistmed",
+      "Istmesoojendused ees",
+      "Parkimisandurid ees ja taga",
+      "Parkimiskaamera",
+      "Püsikiirusehoidja",
+      "Sõiduraja hoidmise abisüsteem",
+      "Sõiduraja vahetamise abisüsteem",
+      "Pimenurga hoiatus",
+      "Liiklusmärkide tuvastus",
+      "Kaugtulede assistent",
+      "Xenon-esituled",
+      "Multifunktsionaalne rool",
+      "Elektriline tagaluuk",
+      "Automaatselt tumenevad peeglid",
+      "Käed-vabad süsteem",
+      "Katusereelingud",
+      "19\" BMW valuveljed",
+      "Continental M+S talverehvid",
+      "ISOFIX taga",
+      "Vihmasensor"
+    ],
+    "flaws": [],
+    "tour": [
+      {
+        "src": "/cars/bmw-530-touring-xdrive-2015/06-driver.jpg",
+        "caption": "Juhikoht",
+        "hotspots": [
+          {
+            "x": 0.52,
+            "y": 0.48,
+            "label": "Multifunktsionaalne rool"
+          }
+        ]
+      },
+      {
+        "src": "/cars/bmw-530-touring-xdrive-2015/07-dash.jpg",
+        "caption": "Armatuur",
+        "hotspots": [
+          {
+            "x": 0.55,
+            "y": 0.3,
+            "label": "Navigatsioon"
+          }
+        ]
+      },
+      {
+        "src": "/cars/bmw-530-touring-xdrive-2015/15-console.jpg",
+        "caption": "Keskkonsool",
+        "hotspots": [
+          {
+            "x": 0.5,
+            "y": 0.72,
+            "label": "Kliimaautomaatik"
+          }
+        ]
+      },
+      {
+        "src": "/cars/bmw-530-touring-xdrive-2015/12-roof.jpg",
+        "caption": "Panoraamkatus",
+        "hotspots": [
+          {
+            "x": 0.4,
+            "y": 0.42,
+            "label": "Panoraamkatus"
+          }
+        ]
+      }
+    ],
+    "tr": {
+      "ru": {
+        "description": "Привезён из Германии. Оригинальный пробег, который можно проверить у официального дилера BMW. HEAD UP Display, KEY LESS GO. На 251 000 км заменены масло в двигателе и в раздаточной коробке и все фильтры, отремонтирована ходовая часть — счета при необходимости есть. Гарантируем, что автомобиль пройдёт техосмотр!",
+        "equipment": [
+          "Кожаный салон",
+          "Климат-контроль",
+          "Навигация",
+          "Проекционный дисплей (head-up)",
+          "Бесключевой доступ и запуск",
+          "Панорамная крыша",
+          "Электрорегулировка передних сидений",
+          "Подогрев передних сидений",
+          "Парктроники спереди и сзади",
+          "Камера парковки",
+          "Круиз-контроль",
+          "Система удержания в полосе",
+          "Ассистент смены полосы",
+          "Контроль слепых зон",
+          "Распознавание дорожных знаков",
+          "Ассистент дальнего света",
+          "Ксеноновые фары",
+          "Многофункциональный руль",
+          "Электропривод двери багажника",
+          "Автозатемняющиеся зеркала",
+          "Система громкой связи",
+          "Рейлинги на крыше",
+          "Литые диски BMW 19\"",
+          "Зимние шины Continental M+S",
+          "ISOFIX сзади",
+          "Датчик дождя"
+        ],
+        "captions": [
+          "Место водителя",
+          "Приборная панель",
+          "Центральная консоль",
+          "Панорамная крыша"
+        ]
+      },
+      "en": {
+        "description": "Brought from Germany. Original mileage that can be checked at a BMW dealer. Head-up display, keyless go. Engine and transfer case oil and all filters changed at 251,000 km, suspension repaired – invoices available if needed. We guarantee the car will pass its technical inspection!",
+        "equipment": [
+          "Leather interior",
+          "Automatic climate control",
+          "Navigation",
+          "Head-up display",
+          "Keyless entry and start",
+          "Panoramic roof",
+          "Electric front seats",
+          "Heated front seats",
+          "Front and rear parking sensors",
+          "Parking camera",
+          "Cruise control",
+          "Lane keeping assist",
+          "Lane change assist",
+          "Blind spot warning",
+          "Traffic sign recognition",
+          "High beam assist",
+          "Xenon headlights",
+          "Multifunction steering wheel",
+          "Power tailgate",
+          "Auto-dimming mirrors",
+          "Hands-free system",
+          "Roof rails",
+          "19\" BMW alloy wheels",
+          "Continental M+S winter tyres",
+          "ISOFIX in the rear",
+          "Rain sensor"
+        ],
+        "captions": [
+          "Driver's seat",
+          "Dashboard",
+          "Centre console",
+          "Panoramic roof"
+        ]
+      }
+    }
+  },
+  {
     "id": "a3g15",
     "slug": "audi-a3-sportback-2015",
     "status": "active",
@@ -55,13 +248,8 @@
         "hotspots": [
           {
             "x": 0.37,
-            "y": 0.34,
+            "y": 0.42,
             "label": "Multifunktsionaalne rool"
-          },
-          {
-            "x": 0.58,
-            "y": 0.62,
-            "label": "S tronic automaat"
           }
         ]
       },
@@ -72,7 +260,7 @@
           {
             "x": 0.47,
             "y": 0.29,
-            "label": "Väljasõidetav ekraan"
+            "label": "Väljasõidetav MMI ekraan"
           },
           {
             "x": 0.47,
@@ -86,40 +274,61 @@
         "caption": "Keskkonsool",
         "hotspots": [
           {
-            "x": 0.38,
-            "y": 0.76,
-            "label": "MMI juhtnupp"
-          },
-          {
             "x": 0.45,
             "y": 0.6,
-            "label": "Käigukang"
+            "label": "S tronic automaatkäigukast"
           }
         ]
       },
       {
         "src": "/cars/audi-a3-sportback-2015/06-rear-seats.jpg",
         "caption": "Tagaistmed",
-        "hotspots": [
-          {
-            "x": 0.52,
-            "y": 0.62,
-            "label": "Kolmekohaline tagaiste"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/audi-a3-sportback-2015/07-boot.jpg",
         "caption": "Pagasiruum",
-        "hotspots": [
-          {
-            "x": 0.5,
-            "y": 0.49,
-            "label": "Ühtlane põrand"
-          }
+        "hotspots": []
+      }
+    ],
+    "tr": {
+      "ru": {
+        "description": "Audi A3 Sportback g-tron ездит и на бензине, и на сжатом газе (CNG), поэтому ежедневные поездки обходятся дёшево. Автомобиль привезён из Швеции, первая регистрация — апрель 2015 года.",
+        "equipment": [
+          "Автоматическая коробка S tronic",
+          "Кондиционер",
+          "Круиз-контроль",
+          "Многофункциональный руль",
+          "Выдвижной экран MMI",
+          "Литые диски 17\""
+        ],
+        "captions": [
+          "Место водителя",
+          "Приборная панель",
+          "Центральная консоль",
+          "Задние сиденья",
+          "Багажник"
+        ]
+      },
+      "en": {
+        "description": "The Audi A3 Sportback g-tron runs on both petrol and compressed natural gas (CNG), which makes everyday driving cheap. The car was brought from Sweden and first registered in April 2015.",
+        "equipment": [
+          "S tronic automatic gearbox",
+          "Air conditioning",
+          "Cruise control",
+          "Multifunction steering wheel",
+          "Retractable MMI screen",
+          "17\" alloy wheels"
+        ],
+        "captions": [
+          "Driver's seat",
+          "Dashboard",
+          "Centre console",
+          "Rear seats",
+          "Boot"
         ]
       }
-    ]
+    }
   },
   {
     "id": "xc6019",
@@ -172,42 +381,21 @@
         "caption": "Juhikoht",
         "hotspots": [
           {
-            "x": 0.36,
-            "y": 0.28,
-            "label": "Digitaalne näidikuplokk"
-          },
-          {
             "x": 0.6,
             "y": 0.66,
-            "label": "Heledad nahkistmed"
+            "label": "Nahksisu"
           }
         ]
       },
       {
         "src": "/cars/volvo-xc60-2019/04-dash.jpg",
         "caption": "Armatuur",
-        "hotspots": [
-          {
-            "x": 0.47,
-            "y": 0.4,
-            "label": "Vertikaalne puuteekraan"
-          },
-          {
-            "x": 0.46,
-            "y": 0.66,
-            "label": "Käigukang"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/volvo-xc60-2019/05-console.jpg",
         "caption": "Keskkonsool",
         "hotspots": [
-          {
-            "x": 0.82,
-            "y": 0.42,
-            "label": "Puitliistud"
-          },
           {
             "x": 0.57,
             "y": 0.32,
@@ -218,26 +406,52 @@
       {
         "src": "/cars/volvo-xc60-2019/06-rear-seats.jpg",
         "caption": "Tagaistmed",
-        "hotspots": [
-          {
-            "x": 0.52,
-            "y": 0.64,
-            "label": "Nahk ka taga"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/volvo-xc60-2019/07-boot.jpg",
         "caption": "Pagasiruum",
-        "hotspots": [
-          {
-            "x": 0.5,
-            "y": 0.49,
-            "label": "Elektriline tagaluuk"
-          }
+        "hotspots": []
+      }
+    ],
+    "tr": {
+      "ru": {
+        "description": "Volvo XC60 D4 с полным приводом и светлым кожаным салоном. Деревянные вставки и вертикальный сенсорный экран делают салон одним из самых спокойных в своём классе.",
+        "equipment": [
+          "Кожаный салон",
+          "Подогрев передних сидений",
+          "Навигация",
+          "Камера заднего вида",
+          "Электропривод двери багажника",
+          "Адаптивный круиз-контроль"
+        ],
+        "captions": [
+          "Место водителя",
+          "Приборная панель",
+          "Центральная консоль",
+          "Задние сиденья",
+          "Багажник"
+        ]
+      },
+      "en": {
+        "description": "A Volvo XC60 D4 with four-wheel drive and a light leather interior. The wood trim and the vertical touchscreen make the cabin one of the calmest in its class.",
+        "equipment": [
+          "Leather interior",
+          "Heated front seats",
+          "Navigation",
+          "Reversing camera",
+          "Power tailgate",
+          "Adaptive cruise control"
+        ],
+        "captions": [
+          "Driver's seat",
+          "Dashboard",
+          "Centre console",
+          "Rear seats",
+          "Boot"
         ]
       }
-    ]
+    }
   },
   {
     "id": "oct20",
@@ -285,14 +499,9 @@
         "caption": "Juhikoht",
         "hotspots": [
           {
-            "x": 0.45,
-            "y": 0.34,
-            "label": "Multifunktsionaalne rool"
-          },
-          {
             "x": 0.53,
             "y": 0.27,
-            "label": "10\" ekraan"
+            "label": "10\" puuteekraan"
           }
         ]
       },
@@ -304,42 +513,54 @@
             "x": 0.28,
             "y": 0.25,
             "label": "Digitaalne näidikuplokk"
-          },
-          {
-            "x": 0.51,
-            "y": 0.53,
-            "label": "Kliimaseade"
           }
         ]
       },
       {
         "src": "/cars/skoda-octavia-combi-2020/06-rear-seats.jpg",
         "caption": "Tagaistmed",
-        "hotspots": [
-          {
-            "x": 0.4,
-            "y": 0.67,
-            "label": "Avar jalaruum"
-          },
-          {
-            "x": 0.54,
-            "y": 0.47,
-            "label": "Tagumised õhuavad"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/skoda-octavia-combi-2020/07-boot.jpg",
         "caption": "Pagasiruum",
-        "hotspots": [
-          {
-            "x": 0.5,
-            "y": 0.49,
-            "label": "Suur pagasiruum"
-          }
+        "hotspots": []
+      }
+    ],
+    "tr": {
+      "ru": {
+        "description": "Octavia Combi четвёртого поколения: большой багажник, экономичный дизель и цифровая приборная панель.",
+        "equipment": [
+          "Цифровая приборная панель",
+          "Сенсорный экран 10\"",
+          "Светодиодные фары",
+          "Подогрев передних сидений",
+          "Apple CarPlay и Android Auto"
+        ],
+        "captions": [
+          "Место водителя",
+          "Приборная панель",
+          "Задние сиденья",
+          "Багажник"
+        ]
+      },
+      "en": {
+        "description": "A fourth-generation Octavia Combi: a large boot, an economical diesel and a digital instrument cluster.",
+        "equipment": [
+          "Digital instrument cluster",
+          "10\" touchscreen",
+          "LED headlights",
+          "Heated front seats",
+          "Apple CarPlay and Android Auto"
+        ],
+        "captions": [
+          "Driver's seat",
+          "Dashboard",
+          "Rear seats",
+          "Boot"
         ]
       }
-    ]
+    }
   },
   {
     "id": "rav21",
@@ -391,55 +612,61 @@
         "caption": "Juhikoht",
         "hotspots": [
           {
-            "x": 0.36,
-            "y": 0.36,
-            "label": "Soojendusega rool"
-          },
-          {
             "x": 0.52,
             "y": 0.75,
-            "label": "Nahkistmed"
+            "label": "Nahksisu"
           }
         ]
       },
       {
         "src": "/cars/toyota-rav4-hybrid-2021/04-dash.jpg",
         "caption": "Armatuur",
-        "hotspots": [
-          {
-            "x": 0.47,
-            "y": 0.34,
-            "label": "Puuteekraan"
-          },
-          {
-            "x": 0.47,
-            "y": 0.53,
-            "label": "Kliima nupud"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/toyota-rav4-hybrid-2021/06-rear-seats.jpg",
         "caption": "Tagaistmed",
-        "hotspots": [
-          {
-            "x": 0.54,
-            "y": 0.6,
-            "label": "Kõrge istumisasend"
-          }
-        ]
+        "hotspots": []
       },
       {
         "src": "/cars/toyota-rav4-hybrid-2021/07-boot.jpg",
         "caption": "Pagasiruum",
-        "hotspots": [
-          {
-            "x": 0.5,
-            "y": 0.49,
-            "label": "Elektriline tagaluuk"
-          }
+        "hotspots": []
+      }
+    ],
+    "tr": {
+      "ru": {
+        "description": "Гибридный RAV4 с полным приводом: в городе большую часть времени едет на электричестве, а зимой электромотор даёт дополнительную тягу на задние колёса.",
+        "equipment": [
+          "Кожаный салон",
+          "Камера заднего вида",
+          "Адаптивный круиз-контроль",
+          "Подогрев сидений",
+          "Электропривод двери багажника"
+        ],
+        "captions": [
+          "Место водителя",
+          "Приборная панель",
+          "Задние сиденья",
+          "Багажник"
+        ]
+      },
+      "en": {
+        "description": "A RAV4 hybrid with four-wheel drive: in town it runs on electricity much of the time, and in winter an electric motor adds drive to the rear wheels.",
+        "equipment": [
+          "Leather interior",
+          "Reversing camera",
+          "Adaptive cruise control",
+          "Heated seats",
+          "Power tailgate"
+        ],
+        "captions": [
+          "Driver's seat",
+          "Dashboard",
+          "Rear seats",
+          "Boot"
         ]
       }
-    ]
+    }
   }
 ]

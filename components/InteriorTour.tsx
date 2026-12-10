@@ -63,14 +63,14 @@ export default function InteriorTour({ stops, name, text }: { stops: TourStop[];
 
   if (!n) return null;
   return (
-    <section className="tour" id="salong" ref={trackRef} style={{ height: `${n * 95 + 100}vh` }} aria-label={`${name} salongituur`}>
+    <section className="tour" id="salong" ref={trackRef} style={{ height: `${n * 95 + 100}vh` }} aria-label={`${name}: ${text.label}`}>
       <div className="tour-stage">
         {stops.map((s, k) => (
           <div key={s.src} className="tour-layer" ref={(el) => { layers.current[k] = el; }} style={k === 0 ? { opacity: 1 } : undefined}>
             <div className="tour-frame" ref={(el) => { frames.current[k] = el; }}>
               <Image
                 src={s.src}
-                alt={s.caption ? `${name}: ${s.caption}` : `${name} salong`}
+                alt={s.caption ? `${name}: ${s.caption}` : name}
                 fill
                 sizes="120vw"
                 quality={80}
@@ -96,7 +96,6 @@ export default function InteriorTour({ stops, name, text }: { stops: TourStop[];
 
         <div className="tour-ui">
           <div className="tour-intro" ref={introRef}>
-            <p className="label eyebrow">{text.label} · {n}</p>
             <h2>
               {text.head[0]} <span className="serif">{text.head[1]}</span>
             </h2>

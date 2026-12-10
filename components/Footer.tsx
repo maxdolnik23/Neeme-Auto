@@ -33,7 +33,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <Link href={href(lang, '/blogi')}>{d.nav.blog}</Link>
           <Link href={href(lang, '/kontakt')}>{d.nav.contact}</Link>
         </nav>
-        <p className="label footer-note">© {new Date().getFullYear()} {SITE.legalName} · {SITE.city} · {d.footer.rights}</p>
+        <p className="footer-note">© {new Date().getFullYear()} {SITE.legalName} · {SITE.city} · {d.footer.rights}</p>
       </div>
     </footer>
   );

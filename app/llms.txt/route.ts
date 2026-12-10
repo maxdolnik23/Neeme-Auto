@@ -1,5 +1,5 @@
 import { activeCars, eur, km, title } from '@/lib/cars';
-import { ARTICLES } from '@/lib/blog';
+import { articles } from '@/lib/blog';
 import { PARTNERS, SITE, siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -24,8 +24,8 @@ export function GET() {
       (c) => `- [${title(c)} ${c.variant} (${c.year})](${base}/autod/${c.slug}): ${eur(c.price)}, ${km(c.mileage)}, ${c.fuel}, ${c.gearbox}, ${c.drive}`,
     ),
     '',
-    '## Articles (Estonian)',
-    ...ARTICLES.map((a) => `- [${a.title}](${base}/blogi/${a.slug}): ${a.description}`),
+    '## Articles (Estonian; English versions under /en/blogi, Russian under /ru/blogi)',
+    ...articles('et').map((a) => `- [${a.title}](${base}/blogi/${a.slug}): ${a.description}`),
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }

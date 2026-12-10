@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <section className="section page-top nf">
       <div className="wrap">
-        <p className="label eyebrow">404</p>
         <h1 className="page-h">Seda lehte <span className="serif">ei leitud.</span></h1>
         <p className="lead">Võib-olla on auto juba müüdud. Vaata, mis on praegu müügis. <span lang="en">Page not found.</span></p>
         <Link className="btn btn-solid" href="/autod" style={{ marginTop: 28 }}>Vaata autosid <span className="arrow" aria-hidden="true">→</span></Link>

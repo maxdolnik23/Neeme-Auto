@@ -32,10 +32,7 @@ export default async function Partners({ params }: Props) {
       <section className="section page-top" aria-labelledby="partnerid-h">
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <p className="label eyebrow">{p.eyebrow}</p>
-              <h1 id="partnerid-h" className="page-h">{p.h} <span className="serif">{p.hs}</span></h1>
-            </div>
+            <h1 id="partnerid-h" className="page-h">{p.h} <span className="serif">{p.hs}</span></h1>
           </div>
           <p className="lead">{p.p}</p>
           <div className="partners">

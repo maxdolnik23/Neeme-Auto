@@ -1,6 +1,8 @@
 export type Hotspot = { x: number; y: number; label: string }; // x,y = 0..1 of the photo
 export type TourStop = { src: string; caption: string; hotspots: Hotspot[] };
 export type Flaw = { label: string; photo?: string };
+/** Optional translations of Neeme's Estonian text. `equipment` and `captions` follow the order of the Estonian lists. */
+export type CarTr = { description?: string; equipment?: string[]; captions?: string[] };
 
 export type Car = {
   id: string;
@@ -32,6 +34,7 @@ export type Car = {
   photos: string[]; // exterior / general, first one is the cover
   tour: TourStop[]; // interior tour, in order
   portals: { auto24: boolean; autoportaal: boolean };
+  tr?: { ru?: CarTr; en?: CarTr };
   createdAt: string;
   updatedAt: string;
 };
@@ -61,6 +64,25 @@ export const fmtDate = (ymd?: string) =>
     : ymd;
 
 export const title = (c: Pick<Car, 'make' | 'model'>) => `${c.make} ${c.model}`;
+
+/**
+ * The car's own words in the page language, falling back to Estonian where there is no translation.
+ * Interior hotspots may only name items from the car's equipment list (Neeme, 2026-12-10): any other pin is dropped.
+ */
+export function carText(c: Car, lang: 'et' | 'ru' | 'en') {
+  const tr = lang === 'et' ? undefined : c.tr?.[lang];
+  const eq = (e: string) => tr?.equipment?.[c.equipment.indexOf(e)]?.trim();
+  return {
+    description: tr?.description?.trim() || c.description,
+    descLang: tr?.description?.trim() ? lang : 'et',
+    equipment: c.equipment.map((e) => ({ text: eq(e) || e, lang: eq(e) ? lang : 'et' })),
+    tour: c.tour.map((s, i) => ({
+      ...s,
+      caption: tr?.captions?.[i]?.trim() || s.caption,
+      hotspots: s.hotspots.filter((h) => c.equipment.includes(h.label)).map((h) => ({ ...h, label: eq(h.label) || h.label })),
+    })),
+  };
+}
 // Manual grouping (not toLocaleString) so server and browser render identical text.
 const NBSP = String.fromCharCode(160); // no-break space
 const group = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);

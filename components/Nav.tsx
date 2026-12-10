@@ -14,7 +14,30 @@ export default function Nav({ lang }: { lang: Lang }) {
   // The same page in another language. Strip any language prefix, whether the path arrives rewritten or not.
   const rest = (usePathname() || '/').replace(/^\/(et|ru|en)(?=\/|$)/, '') || '/';
   const menu = useRef<HTMLDetailsElement>(null);
+  const bar = useRef<HTMLElement>(null);
   useEffect(() => { if (menu.current) menu.current.open = false; }, [rest]); // close the phone menu after navigating
+
+  // See-through at the top and over the films and photos (Neeme, 2026-12-10); glass over content and big headings.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const nav = bar.current;
+      if (!nav) return;
+      const { top, bottom } = nav.getBoundingClientRect();
+      const all = (sel: string) => [...document.querySelectorAll(sel)].map((el) => el.getBoundingClientRect());
+      const clear = scrollY < 10 || (
+        all('.hero, .car-hero, .tour, [data-clear]').some((r) => r.top <= top && r.bottom >= bottom) &&
+        !all('main h1, main h2, main .feat').some((r) => r.bottom > top && r.top < bottom) // never see-through over a heading
+      );
+      nav.classList.toggle('solid', !clear);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    return () => { removeEventListener('scroll', queue); removeEventListener('resize', queue); cancelAnimationFrame(frame); };
+  }, [rest]);
 
   const links: [string, string][] = [
     ['/autod', d.cars], ['/auto-vahetus', d.trade], ['/partnerid', d.partners], ['/meist', d.about], ['/blogi', d.blog], ['/kontakt', d.contact],
@@ -32,7 +55,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   );
 
   return (
-    <header className="nav">
+    <header className="nav" ref={bar}>
       <Link href={href(lang)} className="nav-mark">
         <Logo title={d.homeAria} />
       </Link>
