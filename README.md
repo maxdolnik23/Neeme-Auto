@@ -55,3 +55,11 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **Car pages:** no condition section and no VAT note. Tour pins may only name an item from the equipment list (the admin offers only those) and must sit on it. Russian and English text for description, equipment and tour captions comes from the optional fields in admin; empty fields fall back to Estonian with a note. "Salvesta Neeme kontakt" downloads `/neeme-pastik.vcf`.
 - **About:** Neeme's story with subheads, his contact box under the lot photo, the "Miks" boxes, reviews and the blog teaser.
 - **Reviews:** shown in the page's language; a translation says it is one (`lib/google-reviews.ts`).
+
+## Third round (2026-12-11)
+
+- **Hero film:** a Porsche 911 (992) in the dark studio, made with Higgsfield: a 4K GPT Image 2.5 start frame, then a 10 s Seedance 2.5 clip at 1080p with high bitrate. It has a start frame only, because an end frame in the driver's seat made the model cut instead of move. Of its 241 frames, 150 are kept, spaced by how much the picture changes (70%) and by time (30%), so each bit of scroll moves the film by about the same amount (biggest step 1.9× the typical one; the old Audi film had 4.5×). They are WebP: 1600 px at quality 80 (7.4 MB) and 960 px at quality 78 for phones, which load every 2nd frame. `/media/hero-start.jpg` (the cars-page band) is the same 911 still.
+- **BMW 530:** the listing adds "Garantii 1 kuu mootorile ja automaatkastile ainult sildihinna korral" in all three languages.
+- **German car age:** 10,9 years on 1 Jan 2026 (KBA press release 09/2026).
+- **Next.js 15.5.9:** Vercel's fix for the React Server Components CVEs, which blocked the first Vercel build.
+- **Lighthouse (production build, mobile, 2026-12-11):** / scores 100/100/100/100; /autod 98–99 performance and 100 on the rest.

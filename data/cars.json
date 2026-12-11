@@ -39,7 +39,7 @@
     "powerKw": 190,
     "color": "must",
     "price": 11200,
-    "description": "Toodud Saksamaalt. Originaal ja kontrollitav läbisõit BMW esinduses. HEAD UP Display, KEY LESS GO. Vahetatud 251 000 km peal mootori ja vahekasti õli ning kõik filtrid, teostatud veermiku remont – arved vajadusel olemas. Garanteerime, et sõiduk läbib tehnoülevaatuse!",
+    "description": "Toodud Saksamaalt. Originaal ja kontrollitav läbisõit BMW esinduses. HEAD UP Display, KEY LESS GO. Vahetatud 251 000 km peal mootori ja vahekasti õli ning kõik filtrid, teostatud veermiku remont – arved vajadusel olemas. Garanteerime, et sõiduk läbib tehnoülevaatuse! Garantii 1 kuu mootorile ja automaatkastile ainult sildihinna korral.",
     "equipment": [
       "Nahksisu",
       "Kliimaautomaatik",
@@ -117,7 +117,7 @@
     ],
     "tr": {
       "ru": {
-        "description": "Привезён из Германии. Оригинальный пробег, который можно проверить у официального дилера BMW. HEAD UP Display, KEY LESS GO. На 251 000 км заменены масло в двигателе и в раздаточной коробке и все фильтры, отремонтирована ходовая часть — счета при необходимости есть. Гарантируем, что автомобиль пройдёт техосмотр!",
+        "description": "Привезён из Германии. Оригинальный пробег, который можно проверить у официального дилера BMW. HEAD UP Display, KEY LESS GO. На 251 000 км заменены масло в двигателе и в раздаточной коробке и все фильтры, отремонтирована ходовая часть — счета при необходимости есть. Гарантируем, что автомобиль пройдёт техосмотр! Гарантия 1 месяц на двигатель и автоматическую коробку передач — только при покупке по цене, указанной на ценнике.",
         "equipment": [
           "Кожаный салон",
           "Климат-контроль",
@@ -154,7 +154,7 @@
         ]
       },
       "en": {
-        "description": "Brought from Germany. Original mileage that can be checked at a BMW dealer. Head-up display, keyless go. Engine and transfer case oil and all filters changed at 251,000 km, suspension repaired – invoices available if needed. We guarantee the car will pass its technical inspection!",
+        "description": "Brought from Germany. Original mileage that can be checked at a BMW dealer. Head-up display, keyless go. Engine and transfer case oil and all filters changed at 251,000 km, suspension repaired – invoices available if needed. We guarantee the car will pass its technical inspection! 1-month warranty on the engine and automatic gearbox, only when bought at the sticker price.",
         "equipment": [
           "Leather interior",
           "Automatic climate control",

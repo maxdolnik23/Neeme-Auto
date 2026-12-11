@@ -105,9 +105,9 @@ const et = {
       'Oluline on, et sa jääksid oma ostuga rahule ka aastaid hiljem.',
     ],
     deFrom: 'Nürnberg', deTo: 'Tartu', deMap: 'Kaart: autod jõuavad Nürnbergist Tartusse',
-    // The two figures Neeme chose. Sources checked 2026-12-10: KBA vehicle register (1 Jan 2025) and ADAC's press release of 23 Apr 2026.
+    // The two figures Neeme chose. Sources checked 2026-12-11: KBA press release 09/2026 (stock on 1 Jan 2026) and ADAC's press release of 23 Apr 2026.
     stats: [
-      { n: '10,6', unit: 'aastat', h: 'Saksamaa sõiduautode keskmine vanus', p: 'Saksamaa sõiduautode keskmine vanus 1. jaanuaril 2025. See näitab suurt ja väljakujunenud autode järel- ning kasutatud autode turgu.', src: 'Allikas: Kraftfahrt-Bundesamt (Saksamaa mootorsõidukiamet), seis 1.01.2025.' },
+      { n: '10,9', unit: 'aastat', h: 'Saksamaa sõiduautode keskmine vanus', p: 'Saksamaa sõiduautode keskmine vanus 1. jaanuaril 2026. See näitab suurt ja väljakujunenud autode järel- ning kasutatud autode turgu.', src: 'Allikas: Kraftfahrt-Bundesamt (Saksamaa mootorsõidukiamet), seis 1.01.2026.' },
       { n: '3,1%', unit: '', h: '10-aastaste autode rikke tõenäosus', p: 'ADAC-i 2026. aasta statistika järgi oli kümneaastaste autode rikke tõenäosus 2025. aastal 3,1%, võrreldes 6,5%-ga 2015. aastal.', src: 'Allikas: ADAC Pannenstatistik 2026.' },
     ],
     howH: 'Kasutatud auto ost, kolm lihtsat sammu',
@@ -277,7 +277,7 @@ const ru: Dict = {
     ],
     deFrom: 'Нюрнберг', deTo: 'Тарту', deMap: 'Карта: автомобили едут из Нюрнберга в Тарту',
     stats: [
-      { n: '10,6', unit: 'лет', h: 'Средний возраст легковых автомобилей в Германии', p: 'Средний возраст легковых автомобилей в Германии на 1 января 2025 года. Это говорит о большом и сложившемся рынке обслуживания и подержанных автомобилей.', src: 'Источник: Kraftfahrt-Bundesamt (Федеральное ведомство автотранспорта Германии), на 1.01.2025.' },
+      { n: '10,9', unit: 'лет', h: 'Средний возраст легковых автомобилей в Германии', p: 'Средний возраст легковых автомобилей в Германии на 1 января 2026 года. Это говорит о большом и сложившемся рынке обслуживания и подержанных автомобилей.', src: 'Источник: Kraftfahrt-Bundesamt (Федеральное ведомство автотранспорта Германии), на 1.01.2026.' },
       { n: '3,1%', unit: '', h: 'Вероятность поломки 10-летних автомобилей', p: 'По статистике ADAC 2026 года вероятность поломки десятилетних автомобилей в 2025 году составила 3,1% против 6,5% в 2015 году.', src: 'Источник: ADAC Pannenstatistik 2026.' },
     ],
     howH: 'Покупка подержанного автомобиля в три простых шага',
@@ -444,7 +444,7 @@ const en: Dict = {
     ],
     deFrom: 'Nuremberg', deTo: 'Tartu', deMap: 'Map: the cars travel from Nuremberg to Tartu',
     stats: [
-      { n: '10.6', unit: 'years', h: 'Average age of passenger cars in Germany', p: 'The average age of passenger cars in Germany on 1 January 2025. It shows a large, established aftermarket and used car market.', src: 'Source: Kraftfahrt-Bundesamt (German Federal Motor Transport Authority), as of 1 Jan 2025.' },
+      { n: '10.9', unit: 'years', h: 'Average age of passenger cars in Germany', p: 'The average age of passenger cars in Germany on 1 January 2026. It shows a large, established aftermarket and used car market.', src: 'Source: Kraftfahrt-Bundesamt (German Federal Motor Transport Authority), as of 1 Jan 2026.' },
       { n: '3.1%', unit: '', h: 'Breakdown probability of 10-year-old cars', p: 'According to ADAC’s 2026 statistics, ten-year-old cars had a 3.1% probability of breaking down in 2025, compared with 6.5% in 2015.', src: 'Source: ADAC Pannenstatistik 2026.' },
     ],
     howH: 'Buying a used car in three simple steps',

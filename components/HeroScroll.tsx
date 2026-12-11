@@ -1,17 +1,19 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-const N = 120; // frames in /public/media/hero (f_001.jpg …)
-const file = (i: number) => `f_${String(i + 1).padStart(3, '0')}.jpg`;
+// 150 frames of the Porsche 911 film (Higgsfield, 1080p), spaced by how much the picture changes, not by time,
+// so every bit of scroll moves it about the same amount. WebP: ~50 KB a frame at 1600px, 7.4 MB for all.
+const N = 150; // frames in /public/media/hero (f_001.webp …)
+const file = (i: number) => `f_${String(i + 1).padStart(3, '0')}.webp`;
 const src = (i: number, small = false) => `/media/${small ? 'hero-m' : 'hero'}/${file(i)}`;
 // While the text blocks are on screen (p < KNEE) the film only reaches AT_KNEE (outside the car,
 // door opening). Entering the cabin plays after the last block has left, with nothing over it.
 const KNEE = 0.8;
-const AT_KNEE = 0.62;
+const AT_KNEE = 0.58; // the door is open; the camera passes through the doorway after this
 const frameFor = (p: number) =>
   (p < KNEE ? (p / KNEE) * AT_KNEE : AT_KNEE + ((p - KNEE) / (1 - KNEE)) * (1 - AT_KNEE)) * (N - 1);
 
-/** Scroll-scrubbed film: the camera walks to the driver's door, it opens, and you end up in the seat. */
+/** Scroll-scrubbed film: the camera walks along the 911 to the driver's door, it opens, and the camera glides in to the wheel. */
 export default function HeroScroll({ first, children }: { first: React.ReactNode; children: React.ReactNode }) {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -22,7 +24,7 @@ export default function HeroScroll({ first, children }: { first: React.ReactNode
     const ctx = canvas.getContext('2d')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    // Phones get 960px frames and every 2nd frame (~1.5 MB instead of 7.4 MB); nearest() fills the gaps.
+    // Phones get 960px frames and every 2nd frame (~1.9 MB instead of 7.4 MB); nearest() fills the gaps.
     const small = window.matchMedia('(max-width: 900px)').matches;
 
     // Load every 8th frame first so a fast scroll already has something close, then fill the gaps.
