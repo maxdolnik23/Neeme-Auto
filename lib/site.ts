@@ -59,4 +59,5 @@ export const siteUrl = () => (process.env.SITE_URL || vercelUrl || 'http://local
 /** The online preview for Neeme (no SITE_URL set yet) stays out of search engines until nemm.ee goes live. */
 export const isDemo = () => !!process.env.VERCEL && !process.env.SITE_URL;
 export const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
+export const mailto = (subject?: string) => `mailto:${SITE.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 export const wa = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;

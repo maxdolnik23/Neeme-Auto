@@ -85,6 +85,7 @@ export default async function CarPage({ params }: Props) {
         availability: car.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         itemCondition: 'https://schema.org/UsedCondition',
         seller: { '@id': `${base}/#dealer` },
+        ...(car.vatIncluded && { priceSpecification: { '@type': 'UnitPriceSpecification', price: car.price, priceCurrency: 'EUR', valueAddedTaxIncluded: true } }),
       },
     },
     dealer(lang),
@@ -127,7 +128,8 @@ export default async function CarPage({ params }: Props) {
           </div>
           <div>
             <p className="price">{eur(car.price)}</p>
-            <Actions lang={lang} waText={waText} offerHref="#pakkumine" />
+            {car.vatIncluded && <p className="vat">{c.vatIn}</p>}
+            <Actions lang={lang} waText={waText} mailSubject={`${name} ${car.year}`} offerHref="#pakkumine" />
           </div>
         </div>
       </section>
@@ -189,9 +191,10 @@ export default async function CarPage({ params }: Props) {
           <aside className="side" aria-label={c.sideH}>
             <p className="label">{car.status === 'sold' ? c.sold : c.price}</p>
             <p className="side-price">{eur(car.price)}</p>
+            {car.vatIncluded && <p className="vat">{c.vatIn}</p>}
             <h2 className="side-h">{c.sideH}</h2>
             <p className="muted">{c.sideP}</p>
-            <Actions lang={lang} waText={waText} offerHref="#pakkumine" />
+            <Actions lang={lang} waText={waText} mailSubject={`${name} ${car.year}`} offerHref="#pakkumine" />
             <a className="vcard-link" href="/neeme-pastik.vcf" download>{c.saveContact} <span aria-hidden="true">↓</span></a>
           </aside>
         </div>

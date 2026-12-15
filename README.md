@@ -63,3 +63,10 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **German car age:** 10,9 years on 1 Jan 2026 (KBA press release 09/2026).
 - **Next.js 15.5.9:** Vercel's fix for the React Server Components CVEs, which blocked the first Vercel build.
 - **Lighthouse (production build, mobile, 2026-12-11):** / scores 100/100/100/100; /autod 98–99 performance and 100 on the rest.
+
+## Fourth round (2026-12-15)
+
+- **"Kirjuta meile":** a `mailto:nemm@nemm.ee` button next to Helista and WhatsApp everywhere they appear (car pages with the car in the subject, home, contact, blog, about).
+- **VAT:** when "Hind sisaldab käibemaksu" is ticked in admin, the car page shows that under the price and the card shows "sh käibemaks"; the car's schema Offer gets `valueAddedTaxIncluded: true`. Nothing shows otherwise. No demo car has it ticked.
+- **Partners:** Neeme's sentence about finding the car among GS Motors' and Crossar OÜ's cars is in the intro (et/ru/en); the GS Motors card no longer repeats it.
+- **History:** Nemm Auto OÜ since 2001, Nemm Autokeskus OÜ since 2008, in the about story, the "Miks" box and the about page description. Schema: `alternateName: "Nemm Auto"`, `foundingDate: 2008` (the legal name is Nemm Autokeskus OÜ).

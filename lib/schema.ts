@@ -13,7 +13,9 @@ export function dealer(lang: Lang) {
     logo: `${base}/icon.svg`,
     image: `${base}/brand/nemm-plats.jpg`,
     description: t(lang).meta.homeDesc,
-    foundingDate: String(SITE.founded),
+    // Selling cars in Tartu since 2001 as Nemm Auto OÜ; Nemm Autokeskus OÜ (the legal name above) since 2008 (Neeme, 2026-12-15).
+    alternateName: 'Nemm Auto',
+    foundingDate: '2008',
     telephone: SITE.phone,
     email: SITE.email,
     address: { '@type': 'PostalAddress', streetAddress: SITE.address, postalCode: SITE.postalCode, addressLocality: SITE.city, addressCountry: 'EE' },

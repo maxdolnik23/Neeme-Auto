@@ -220,6 +220,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card-body { padding: 18px 4px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; }
 .card-body .card-h, .card-body .price { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
 .card-body .price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* "Hind sisaldab käibemaksu": shown only when the admin box is ticked (Neeme, 2026-12-15) */
+.vat { font-size: 0.875rem; color: var(--fg-60); margin-top: 4px; }
+.card-body .vat { grid-column: 2; text-align: right; margin-top: -2px; white-space: nowrap; }
+.car-hero .vat { text-align: right; }
+@media (max-width: 760px) { .car-hero .vat { text-align: left; } }
 .card-body .spec { grid-column: 1 / -1; color: var(--fg-60); font-size: 0.9375rem; font-style: italic; }
 .card-tag { position: absolute; left: 14px; top: 14px; z-index: 2; }
 .empty { padding: 64px 0; text-align: center; color: var(--fg-60); }

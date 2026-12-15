@@ -20,6 +20,7 @@ export default function CarCard({ car, lang, priority = false, reveal = true, h 
       <div className="card-body">
         <H className="card-h">{title(car)} {car.variant}</H>
         <p className="price">{eur(car.price)}</p>
+        {car.vatIncluded && <p className="vat">{d.vatShort}</p>}
         <p className="spec">
           {car.year} · {km(car.mileage)} · {tv(lang, car.gearbox)} · {tv(lang, car.fuel)} · {tv(lang, car.drive)}
         </p>

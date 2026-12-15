@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Reviews from '@/components/Reviews';
-import { ContactLines, PhoneIcon, WaIcon } from '@/components/Contact';
+import { ContactLines, MailIcon, PhoneIcon, WaIcon } from '@/components/Contact';
 import { articles } from '@/lib/blog';
 import { alternates, href, t, type Lang } from '@/lib/i18n';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
-import { SITE, siteUrl, tel, wa } from '@/lib/site';
+import { SITE, mailto, siteUrl, tel, wa } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: Lang }> };
 
@@ -60,6 +60,7 @@ export default async function About({ params }: Props) {
               <div className="ctas">
                 <a className="btn btn-glass" href={tel(SITE.phone)}><PhoneIcon /> {d.car.call}</a>
                 <a className="btn btn-wa" href={wa(d.contact.wa)} target="_blank" rel="noopener"><WaIcon /> {d.car.whatsapp}</a>
+                <a className="btn btn-glass" href={mailto()}><MailIcon /> {d.car.mail}</a>
               </div>
               <a className="vcard-link" href="/neeme-pastik.vcf" download>{d.car.saveContact} <span aria-hidden="true">↓</span></a>
             </div>

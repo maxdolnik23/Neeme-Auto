@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${SITE.name} (${SITE.legalName})`,
     '',
-    `> Used car dealer in Tartu, Estonia, since ${SITE.founded}. Owner Neeme Pastik (30+ years in the car market) hand-picks every car, many from Germany (partners incl. Nuremberg). Also takes cars in trade-in. Site in Estonian, Russian (/ru) and English (/en).`,
+    `> Used car dealer in Tartu, Estonia, since ${SITE.founded} (as Nemm Auto OÜ; Nemm Autokeskus OÜ since 2008). Owner Neeme Pastik (30+ years in the car market) hand-picks every car, many from Germany (partners incl. Nuremberg). Also takes cars in trade-in. Site in Estonian, Russian (/ru) and English (/en).`,
     '',
     `- Address: ${SITE.address}, ${SITE.postalCode} ${SITE.city}, Estonia`,
     `- Phone / WhatsApp: ${SITE.phone}`,

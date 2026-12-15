@@ -68,7 +68,7 @@ const et = {
     partnersTitle: 'Koostööpartnerid: GS Motors, Crossar ja BLRT Refonda',
     partnersDesc: 'Nemm Autokeskus teeb Tartus Võru tn 173 müügiplatsil koostööd GS Motorsi ja Crossariga, romusõidukite äraveoks BLRT Refondaga. Kontaktid ja kodulehed.',
     aboutTitle: 'Meist: üle 25 aasta autode müüki Tartus',
-    aboutDesc: 'Nemm Autokeskus on müünud kasutatud autosid Tartus alates 2001. aastast. Neeme Pastik valib autod ise, paljud neist Saksamaalt. Loe meie lugu ja klientide arvustusi.',
+    aboutDesc: 'Nemm Auto ja Nemm Autokeskus: kasutatud autod Tartus alates 2001. aastast. Neeme Pastik valib autod ise, paljud neist Saksamaalt. Loe meie lugu ja arvustusi.',
     contactTitle: 'Kontakt: Võru tn 173, Tartu',
     contactDesc: 'Nemm Autokeskus, Võru tn 173, 50115 Tartu. Telefon +372 501 7223, nemm@nemm.ee. E–R 9–17, L 9–15. Kirjuta WhatsAppi või tule platsile.',
     blogTitle: 'Blogi: nõuanded kasutatud auto ostjale',
@@ -138,14 +138,15 @@ const et = {
     err: 'Saatmine ei õnnestunud. Proovi uuesti või helista +372 501 7223.',
   },
   car: {
-    sold: 'Müüdud', call: 'Helista', offer: 'Küsi pakkumist', whatsapp: 'WhatsApp', inside: 'Istu sisse ↓',
+    sold: 'Müüdud', call: 'Helista', offer: 'Küsi pakkumist', whatsapp: 'WhatsApp', mail: 'Kirjuta meile',
+    vatIn: 'Hind sisaldab käibemaksu', vatShort: 'sh käibemaks', inside: 'Istu sisse ↓',
     wa: (name: string) => `Tere! Olen huvitatud autost ${name}. Millal saaksin seda vaatama tulla?`,
     year: 'Aasta', mileage: 'Läbisõit', fuel: 'Kütus', gearbox: 'Käigukast', drive: 'Vedu', power: 'Võimsus', engine: 'Mootor', body: 'Keretüüp', color: 'Värv',
     firstReg: 'Esmane registreerimine', inspection: 'Ülevaatus kehtib', regNr: 'Reg. number', vin: 'VIN', price: 'Hind',
     desc: 'Kirjeldus', equipment: 'Varustus', inEt: '',
     data: 'Andmed', photos: 'Kõik fotod', photo: 'foto', updated: 'Uuendatud', seeAlso: 'Vaata', seeAlsoS: 'ka.', crumbs: 'Asukoht',
     offerH: 'Küsi', offerHs: 'pakkumist.', offerP: 'Kirjuta meile. Vastame ja helistame tagasi.',
-    sideH: 'On huvi või soovid rohkem teada?', sideP: 'Helista Neemele, kirjuta WhatsAppi või küsi pakkumist. Auto on näha Võru tn 173, Tartu.',
+    sideH: 'On huvi või soovid rohkem teada?', sideP: 'Helista Neemele, kirjuta WhatsAppi või e-postile või küsi pakkumist. Auto on näha Võru tn 173, Tartu.',
     saveContact: 'Salvesta Neeme kontakt telefoni',
     summary: (o: { name: string; year: number; sold: boolean; price: string; km: string; fuel: string; gearbox: string; drive: string; kw: number }) =>
       `${o.name} (${o.year}) on ${o.sold ? 'müüdud' : `müügis Tartus hinnaga ${o.price}`}. Läbisõit ${o.km}, kütus ${o.fuel}, ${o.gearbox}käigukast, ${o.drive}, võimsus ${o.kw} kW.`,
@@ -164,9 +165,9 @@ const et = {
   },
   partners: {
     h: 'Rohkem autosid', hs: 'ühest kohast.',
-    p: 'Nemm Autokeskus, GS Motors ja Crossar müüvad autosid samal müügiplatsil Võru tn 173 Tartus, nii näed ühe käiguga rohkem autosid. Vana auto romuks andmiseks on meie partner BLRT Refonda.',
+    p: 'Nemm Autokeskus, GS Motors ja Crossar müüvad autosid samal müügiplatsil Võru tn 173 Tartus, nii näed ühe käiguga rohkem autosid. Kui sobivat autot Nemm Autokeskuse firma sõidukite hulgas ei ole, siis leiad selle sageli meie platsil olevate firmade GS Motors ja Crossar OÜ sõidukite valiku hulgast. Vana auto romuks andmiseks on meie partner BLRT Refonda.',
     texts: {
-      'gs-motors': 'Nemm Autokeskus teeb koostööd GS Motorsiga, et pakkuda sulle Tartus veel laiemat valikut kontrollitud kasutatud autosid. Kui sobivat autot meie platsil parasjagu pole, leiad selle sageli GS Motorsi valikust.',
+      'gs-motors': 'Nemm Autokeskus teeb koostööd GS Motorsiga, et pakkuda sulle Tartus veel laiemat valikut kontrollitud kasutatud autosid.',
       crossar: 'Crossar OÜ on meie naaber ja koostööpartner Võru tn 173 müügiplatsil. Crossarilt saad lisaks kasutatud autodele ka liisingu, autode ostu ja vahetuse ning suve- ja talverehvid.',
       refonda: 'BLRT Refonda Baltic OÜ on meie koostööpartner, kes ostab vanametalli, sealhulgas autoromusid ja nende osi. Kui vana auto pole enam sõidukorras, võta ühendust ja Refonda korraldab romusõiduki äraveo.',
     } as Record<string, string>,
@@ -178,7 +179,7 @@ const et = {
       {
         p: [
           'Üle 30 aasta autoturul tegutsenud Neeme Pastik on näinud, kuidas automüük on aastate jooksul muutunud, kuid üks põhimõte on jäänud samaks: hea äri algab heast tootest ja usaldusest.',
-          'Alates 2001. aastast on Nemm Autokeskus pakkunud kasutatud sõiduautosid, maastureid ja mototehnikat Tartus. Selle aja jooksul on kujunenud välja pikaajalised kliendisuhted, usaldusväärsed koostööpartnerid ja maine, mille hoidmine on iga tehingu puhul oluline.',
+          'Kasutatud sõiduautosid, maastureid ja mototehnikat oleme Tartus pakkunud alates 2001. aastast: algul Nemm Auto OÜ nime all ja alates 2008. aastast Nemm Autokeskus OÜ-na. Selle aja jooksul on kujunenud välja pikaajalised kliendisuhted, usaldusväärsed koostööpartnerid ja maine, mille hoidmine on iga tehingu puhul oluline.',
           'Meie jaoks ei ole kasutatud autode müük lihtsalt autode ostmine ja edasimüümine. See on teadmised, mida otsida, oskus märgata detaile ja julgus jätta ostmata auto, mis ei vasta meie ootustele.',
           'Aastakümnete jooksul on kujunenud pikaajalised isiklikud suhted Saksamaa koostööpartneritega, sealhulgas Nürnbergis. Need suhted põhinevad vastastikusel usaldusel ja ühisel arusaamal sellest, milline peab olema üks korralik kasutatud auto, mida edasi müüa. Kõik Nemm Autokeskuse autod jõuavadki Tartusse just nende kontaktide kaudu.',
           'Iga auto valib Neeme ise. Kui auto ei vasta meie standarditele, ei jõua see ka meie müügiplatsile.',
@@ -203,7 +204,7 @@ const et = {
     role: 'Tegevjuht',
     factsH: 'Miks', factsHs: 'Nemm Autokeskus?',
     facts: [
-      ['Üle 25 aasta kasutatud autode müüki Tartus', 'Nemm Autokeskus on tegutsenud Tartu automüügi turul alates 2001. aastast. Selle ajaga on kujunenud pikaajalised suhted ja hea maine, mille hoidmine on meile iga tehingu puhul oluline.'],
+      ['Üle 25 aasta kasutatud autode müüki Tartus', 'Tartu automüügi turul oleme tegutsenud alates 2001. aastast, algul Nemm Auto OÜ ja alates 2008. aastast Nemm Autokeskus OÜ nime all. Selle ajaga on kujunenud pikaajalised suhted ja hea maine, mille hoidmine on meile iga tehingu puhul oluline.'],
       ['Üle 30 aasta kogemust autoturul', 'Teame, mida sõidukite valimisel tähele panna. Iga detail loeb, kui eesmärk on pakkuda kvaliteetseid kasutatud autosid.'],
       ['Kvaliteetsed kasutatud autod', 'Meie pikaajalised ja usaldusväärsed koostöösuhted Saksamaal, sealhulgas Nürnbergis, annavad ligipääsu hoolikalt valitud sõidukitele. Iga auto läbib isikliku valiku ning ainult meie standarditele vastavad autod jõuavad Nemm Autokeskuse müügiplatsile Tartus.'],
       ['Personaalne automüük', 'Nemm Autokeskuses suhtled algusest lõpuni Neemega. Ei mingit müügiosakonda ega pealetükkivaid müügivõtteid. Olgu sinu sooviks kasutatud auto ostmine, vana auto vahetamine või sobiva sõiduki leidmine, saad sa alati personaalse ja ausa lähenemise.'],
@@ -239,7 +240,7 @@ const ru: Dict = {
     partnersTitle: 'Партнёры: GS Motors, Crossar и BLRT Refonda',
     partnersDesc: 'Nemm Autokeskus сотрудничает с GS Motors и Crossar на площадке Võru tn 173 в Тарту, а утилизацию авто проводит с BLRT Refonda. Контакты и сайты партнёров.',
     aboutTitle: 'О нас: более 25 лет продажи автомобилей в Тарту',
-    aboutDesc: 'Nemm Autokeskus продаёт подержанные автомобили в Тарту с 2001 года. Нееме Пастик лично отбирает машины, многие из Германии. Наша история и отзывы клиентов.',
+    aboutDesc: 'Nemm Auto и Nemm Autokeskus: подержанные автомобили в Тарту с 2001 года. Нееме Пастик лично отбирает машины, многие из Германии. Наша история и отзывы.',
     contactTitle: 'Контакты: Võru tn 173, Тарту',
     contactDesc: 'Nemm Autokeskus, Võru tn 173, 50115 Тарту. Телефон +372 501 7223, nemm@nemm.ee. Пн–Пт 9–17, Сб 9–15. Пишите в WhatsApp или приезжайте на площадку.',
     blogTitle: 'Блог: советы покупателю подержанного авто',
@@ -308,14 +309,15 @@ const ru: Dict = {
     err: 'Не удалось отправить. Попробуйте ещё раз или позвоните +372 501 7223.',
   },
   car: {
-    sold: 'Продан', call: 'Позвонить', offer: 'Запросить предложение', whatsapp: 'WhatsApp', inside: 'Сесть внутрь ↓',
+    sold: 'Продан', call: 'Позвонить', offer: 'Запросить предложение', whatsapp: 'WhatsApp', mail: 'Написать нам',
+    vatIn: 'Цена включает НДС', vatShort: 'с НДС', inside: 'Сесть внутрь ↓',
     wa: (name: string) => `Здравствуйте! Меня интересует ${name}. Когда можно приехать посмотреть?`,
     year: 'Год', mileage: 'Пробег', fuel: 'Топливо', gearbox: 'КПП', drive: 'Привод', power: 'Мощность', engine: 'Двигатель', body: 'Кузов', color: 'Цвет',
     firstReg: 'Первая регистрация', inspection: 'Техосмотр до', regNr: 'Рег. номер', vin: 'VIN', price: 'Цена',
     desc: 'Описание', equipment: 'Оснащение', inEt: 'на эстонском',
     data: 'Данные', photos: 'Все фото', photo: 'фото', updated: 'Обновлено', seeAlso: 'Смотрите', seeAlsoS: 'также.', crumbs: 'Навигация',
     offerH: 'Запросить', offerHs: 'предложение.', offerP: 'Напишите нам. Мы ответим и перезвоним.',
-    sideH: 'Интересно или хотите узнать больше?', sideP: 'Позвоните Нееме, напишите в WhatsApp или запросите предложение. Автомобиль можно посмотреть на Võru tn 173, Тарту.',
+    sideH: 'Интересно или хотите узнать больше?', sideP: 'Позвоните Нееме, напишите в WhatsApp или на e-mail или запросите предложение. Автомобиль можно посмотреть на Võru tn 173, Тарту.',
     saveContact: 'Сохранить контакт Нееме в телефон',
     summary: (o) =>
       `${o.name} (${o.year}) ${o.sold ? 'продан' : `в продаже в Тарту по цене ${o.price}`}. Пробег ${o.km}, топливо: ${o.fuel}, КПП: ${o.gearbox}, ${o.drive}, мощность ${o.kw} кВт.`,
@@ -334,9 +336,9 @@ const ru: Dict = {
   },
   partners: {
     h: 'Больше автомобилей', hs: 'в одном месте.',
-    p: 'Nemm Autokeskus, GS Motors и Crossar продают автомобили на одной площадке Võru tn 173 в Тарту, так что за один визит вы увидите больше машин. Старую машину на утилизацию принимает наш партнёр BLRT Refonda.',
+    p: 'Nemm Autokeskus, GS Motors и Crossar продают автомобили на одной площадке Võru tn 173 в Тарту, так что за один визит вы увидите больше машин. Если подходящего автомобиля нет среди машин Nemm Autokeskus, его часто можно найти в выборе компаний GS Motors и Crossar OÜ, которые находятся на нашей площадке. Старую машину на утилизацию принимает наш партнёр BLRT Refonda.',
     texts: {
-      'gs-motors': 'Nemm Autokeskus сотрудничает с GS Motors, чтобы предложить вам в Тарту ещё более широкий выбор проверенных подержанных автомобилей. Если подходящей машины нет у нас, её часто можно найти у GS Motors.',
+      'gs-motors': 'Nemm Autokeskus сотрудничает с GS Motors, чтобы предложить вам в Тарту ещё более широкий выбор проверенных подержанных автомобилей.',
       crossar: 'Crossar OÜ — наш сосед и партнёр на площадке Võru tn 173. Кроме подержанных автомобилей, Crossar предлагает лизинг, выкуп и обмен авто, летние и зимние шины.',
       refonda: 'BLRT Refonda Baltic OÜ — наш партнёр, который покупает металлолом, включая автомобили на утилизацию и их детали. Если старая машина больше не на ходу, свяжитесь с Refonda, и они организуют её вывоз.',
     },
@@ -348,7 +350,7 @@ const ru: Dict = {
       {
         p: [
           'Нееме Пастик, работающий на авторынке более 30 лет, видел, как за эти годы менялась продажа автомобилей, но один принцип остался прежним: хороший бизнес начинается с хорошего товара и доверия.',
-          'С 2001 года Nemm Autokeskus предлагает в Тарту подержанные легковые автомобили, внедорожники и мототехнику. За это время сложились долгие отношения с клиентами, надёжные партнёры и репутация, которую важно беречь в каждой сделке.',
+          'Подержанные легковые автомобили, внедорожники и мототехнику мы предлагаем в Тарту с 2001 года: сначала как Nemm Auto OÜ, а с 2008 года — как Nemm Autokeskus OÜ. За это время сложились долгие отношения с клиентами, надёжные партнёры и репутация, которую важно беречь в каждой сделке.',
           'Для нас продажа подержанных автомобилей — это не просто покупка и перепродажа машин. Это знание того, что искать, умение замечать детали и смелость не покупать автомобиль, который не отвечает нашим ожиданиям.',
           'За десятилетия сложились долгие личные отношения с партнёрами в Германии, в том числе в Нюрнберге. Эти отношения основаны на взаимном доверии и общем понимании того, каким должен быть достойный подержанный автомобиль для перепродажи. Именно через эти контакты все автомобили Nemm Autokeskus и попадают в Тарту.',
           'Каждый автомобиль Нееме выбирает сам. Если машина не соответствует нашим стандартам, она не попадёт и на нашу площадку.',
@@ -373,7 +375,7 @@ const ru: Dict = {
     role: 'Руководитель',
     factsH: 'Почему', factsHs: 'Nemm Autokeskus?',
     facts: [
-      ['Более 25 лет продаём подержанные автомобили в Тарту', 'Nemm Autokeskus работает на авторынке Тарту с 2001 года. За это время сложились долгие отношения и хорошая репутация, которую нам важно сохранять в каждой сделке.'],
+      ['Более 25 лет продаём подержанные автомобили в Тарту', 'Мы работаем на авторынке Тарту с 2001 года: сначала как Nemm Auto OÜ, с 2008 года — как Nemm Autokeskus OÜ. За это время сложились долгие отношения и хорошая репутация, которую нам важно сохранять в каждой сделке.'],
       ['Более 30 лет опыта на авторынке', 'Мы знаем, на что обращать внимание при выборе автомобилей. Каждая деталь важна, когда цель — предлагать качественные подержанные автомобили.'],
       ['Качественные подержанные автомобили', 'Наши давние и надёжные партнёрские связи в Германии, в том числе в Нюрнберге, дают доступ к тщательно отобранным автомобилям. Каждую машину выбирают лично, и только автомобили, отвечающие нашим стандартам, попадают на площадку Nemm Autokeskus в Тарту.'],
       ['Личный подход к продаже', 'В Nemm Autokeskus вы от начала до конца общаетесь с Нееме. Никакого отдела продаж и навязчивых приёмов. Хотите ли вы купить подержанный автомобиль, обменять старый или найти подходящую машину, вас всегда ждёт личный и честный подход.'],
@@ -406,7 +408,7 @@ const en: Dict = {
     partnersTitle: 'Partners: GS Motors, Crossar and BLRT Refonda',
     partnersDesc: 'Nemm Autokeskus works with GS Motors and Crossar on the shared lot at Võru tn 173, Tartu, and with BLRT Refonda for scrapping old cars. Contacts and websites.',
     aboutTitle: 'About: over 25 years selling cars in Tartu',
-    aboutDesc: 'Nemm Autokeskus has sold used cars in Tartu since 2001. Neeme Pastik picks every car himself, many from Germany. Read our story and customer reviews.',
+    aboutDesc: 'Nemm Auto and Nemm Autokeskus: used cars in Tartu since 2001. Neeme Pastik picks every car himself, many from Germany. Read our story and reviews.',
     contactTitle: 'Contact: Võru tn 173, Tartu',
     contactDesc: 'Nemm Autokeskus, Võru tn 173, 50115 Tartu, Estonia. Phone +372 501 7223, nemm@nemm.ee. Mon–Fri 9–17, Sat 9–15. Message us on WhatsApp or visit the lot.',
     blogTitle: 'Blog: advice for used-car buyers',
@@ -475,14 +477,15 @@ const en: Dict = {
     err: 'Sending failed. Try again or call +372 501 7223.',
   },
   car: {
-    sold: 'Sold', call: 'Call', offer: 'Ask for an offer', whatsapp: 'WhatsApp', inside: 'Sit inside ↓',
+    sold: 'Sold', call: 'Call', offer: 'Ask for an offer', whatsapp: 'WhatsApp', mail: 'Email us',
+    vatIn: 'Price includes VAT', vatShort: 'incl. VAT', inside: 'Sit inside ↓',
     wa: (name: string) => `Hi! I’m interested in the ${name}. When could I come and see it?`,
     year: 'Year', mileage: 'Mileage', fuel: 'Fuel', gearbox: 'Gearbox', drive: 'Drive', power: 'Power', engine: 'Engine', body: 'Body type', color: 'Colour',
     firstReg: 'First registration', inspection: 'Inspection valid until', regNr: 'Reg. number', vin: 'VIN', price: 'Price',
     desc: 'Description', equipment: 'Equipment', inEt: 'in Estonian',
     data: 'Details', photos: 'All photos', photo: 'photo', updated: 'Updated', seeAlso: 'See', seeAlsoS: 'also.', crumbs: 'Breadcrumb',
     offerH: 'Ask for', offerHs: 'an offer.', offerP: 'Write to us. We will reply and call you back.',
-    sideH: 'Interested or want to know more?', sideP: 'Call Neeme, message on WhatsApp or ask for an offer. The car can be seen at Võru tn 173, Tartu.',
+    sideH: 'Interested or want to know more?', sideP: 'Call Neeme, message on WhatsApp, email us or ask for an offer. The car can be seen at Võru tn 173, Tartu.',
     saveContact: 'Save Neeme’s contact to your phone',
     summary: (o) =>
       `The ${o.name} (${o.year}) is ${o.sold ? 'sold' : `for sale in Tartu at ${o.price}`}. Mileage ${o.km}, ${o.fuel}, ${o.gearbox} gearbox, ${o.drive}, ${o.kw} kW.`,
@@ -501,9 +504,9 @@ const en: Dict = {
   },
   partners: {
     h: 'More cars', hs: 'in one place.',
-    p: 'Nemm Autokeskus, GS Motors and Crossar sell cars on the same lot at Võru tn 173, Tartu, so one visit shows you more cars. For scrapping an old car, our partner is BLRT Refonda.',
+    p: 'Nemm Autokeskus, GS Motors and Crossar sell cars on the same lot at Võru tn 173, Tartu, so one visit shows you more cars. If the right car isn’t among Nemm Autokeskus’s own cars, you will often find it in the range of GS Motors and Crossar OÜ, the companies on our lot. For scrapping an old car, our partner is BLRT Refonda.',
     texts: {
-      'gs-motors': 'Nemm Autokeskus works with GS Motors to offer you an even wider choice of checked used cars in Tartu. If the right car isn’t on our lot today, you will often find it in the GS Motors range.',
+      'gs-motors': 'Nemm Autokeskus works with GS Motors to offer you an even wider choice of checked used cars in Tartu.',
       crossar: 'Crossar OÜ is our neighbour and partner on the Võru tn 173 lot. Besides used cars, Crossar offers leasing, car buying and trade-in, and summer and winter tyres.',
       refonda: 'BLRT Refonda Baltic OÜ is our partner that buys scrap metal, including end-of-life vehicles and their parts. If an old car no longer runs, contact Refonda and they will arrange the collection.',
     },
@@ -515,7 +518,7 @@ const en: Dict = {
       {
         p: [
           'Neeme Pastik has worked in the car market for over 30 years. He has seen car sales change a lot over that time, but one principle has stayed the same: good business starts with a good product and trust.',
-          'Since 2001, Nemm Autokeskus has offered used cars, SUVs and motorcycles in Tartu. Over that time it has built long-term customer relationships, reliable partners and a reputation worth protecting in every deal.',
+          'We have offered used cars, SUVs and motorcycles in Tartu since 2001: first as Nemm Auto OÜ, and since 2008 as Nemm Autokeskus OÜ. Over that time we have built long-term customer relationships, reliable partners and a reputation worth protecting in every deal.',
           'For us, selling used cars is not simply buying cars and selling them on. It is knowing what to look for, the skill to notice details and the courage not to buy a car that doesn’t meet our expectations.',
           'Over the decades, long-standing personal relationships have grown with partners in Germany, including in Nuremberg. They are based on mutual trust and a shared understanding of what a decent used car worth selling on should be. It is through these contacts that every Nemm Autokeskus car reaches Tartu.',
           'Neeme chooses every car himself. If a car doesn’t meet our standards, it doesn’t make it onto our lot.',
@@ -540,7 +543,7 @@ const en: Dict = {
     role: 'Managing Director',
     factsH: 'Why', factsHs: 'Nemm Autokeskus?',
     facts: [
-      ['Over 25 years selling used cars in Tartu', 'Nemm Autokeskus has been on the Tartu car market since 2001. Over that time it has built long-term relationships and a good name, and keeping it matters to us in every deal.'],
+      ['Over 25 years selling used cars in Tartu', 'We have been on the Tartu car market since 2001, first as Nemm Auto OÜ and since 2008 as Nemm Autokeskus OÜ. Over that time we have built long-term relationships and a good name, and keeping it matters to us in every deal.'],
       ['Over 30 years in the car market', 'We know what to look for when choosing cars. Every detail counts when the goal is to offer quality used cars.'],
       ['Quality used cars', 'Our long-standing, trusted partnerships in Germany, including in Nuremberg, give us access to carefully chosen cars. Every car is picked personally, and only cars that meet our standards reach the Nemm Autokeskus lot in Tartu.'],
       ['Personal car sales', 'At Nemm Autokeskus you deal with Neeme from start to finish. No sales department and no pushy sales tactics. Whether you want to buy a used car, trade in your old one or find the right car, you always get a personal, honest approach.'],
