@@ -81,7 +81,8 @@ const et = {
     sub: 'Tartu autoaed, kus iga auto on hoolikalt valitud. 25 aastat kogemust kasutatud autode müügis.',
     cta: 'Autod müügis',
     cta2: 'Sõidukite vahetus',
-    cue: 'Keri alla',
+    film: { play: 'Esita video', pause: 'Peata video', note: 'Video on tehisaruga viimistletud' },
+    open: { open: (h: string) => `Täna avatud kuni ${h}`, today: (h: string) => `Avame täna kell ${h}`, tomorrow: (h: string) => `Avame homme kell ${h}`, monday: (h: string) => `Avame esmaspäeval kell ${h}` },
     head: 'Kvaliteetsed ja hoitud kasutatud autod,', headS: 'istu sisse…',
     feats: [
       ['25+ aastat Tartus', 'Tartu autoturul alates 2001. aastast. Kasutatud autode müügis üle 30 aasta. Üks pikaajaliseima kogemusega autopoode Tartus.'],
@@ -213,7 +214,7 @@ const et = {
     blogH: 'Loe', blogHs: 'meie blogisid', blogBtn: 'Blogid',
   },
   // `tr` names the language a review was translated from (shown when it differs from the page language).
-  reviews: { h: 'Mida kliendid', hs: 'ütlevad.', write: 'Kirjuta arvustus', tr: { et: '', ru: 'Tõlgitud vene keelest' } as Record<'et' | 'ru', string> },
+  reviews: { h: 'Mida kliendid', hs: 'ütlevad.', write: 'Kirjuta arvustus', all: 'Kõik arvustused', tr: { et: '', ru: 'Tõlgitud vene keelest' } as Record<'et' | 'ru', string> },
   contact: {
     h: 'Tule', hs: 'platsi', p: 'Helista, kirjuta või tule kohale.',
     hours: 'Lahtiolekuajad', mf: 'E–R', sat: 'L', sun: 'P', closed: 'Suletud', address: 'Aadress', phone: 'Telefon', email: 'E-post',
@@ -253,7 +254,8 @@ const ru: Dict = {
     sub: 'Автоплощадка в Тарту, где каждый автомобиль тщательно отобран. 25 лет опыта в продаже подержанных автомобилей.',
     cta: 'Автомобили в продаже',
     cta2: 'Обмен автомобиля',
-    cue: 'Прокрутите вниз',
+    film: { play: 'Включить видео', pause: 'Остановить видео', note: 'Видео обработано с помощью ИИ' },
+    open: { open: (h) => `Сегодня открыто до ${h}`, today: (h) => `Откроемся сегодня в ${h}`, tomorrow: (h) => `Откроемся завтра в ${h}`, monday: (h) => `Откроемся в понедельник в ${h}` },
     head: 'Качественные и ухоженные подержанные автомобили,', headS: 'садитесь за руль…',
     feats: [
       ['25+ лет в Тарту', 'На авторынке Тарту с 2001 года. Более 30 лет в продаже подержанных автомобилей. Один из автосалонов Тарту с самым долгим опытом.'],
@@ -383,7 +385,7 @@ const ru: Dict = {
     lotAlt: 'Площадка Nemm Autokeskus, Võru tn 173, Тарту',
     blogH: 'Читайте', blogHs: 'наш блог', blogBtn: 'Блог',
   },
-  reviews: { h: 'Что говорят', hs: 'клиенты.', write: 'Написать отзыв', tr: { et: 'Перевод с эстонского', ru: '' } },
+  reviews: { h: 'Что говорят', hs: 'клиенты.', write: 'Написать отзыв', all: 'Все отзывы', tr: { et: 'Перевод с эстонского', ru: '' } },
   contact: {
     h: 'Приезжайте', hs: 'на площадку', p: 'Позвоните, напишите или приезжайте.',
     hours: 'Часы работы', mf: 'Пн–Пт', sat: 'Сб', sun: 'Вс', closed: 'Закрыто', address: 'Адрес', phone: 'Телефон', email: 'E-mail',
@@ -421,8 +423,9 @@ const en: Dict = {
     sub: 'A Tartu car lot where every car is carefully chosen. 25 years of experience in selling used cars.',
     cta: 'Cars for sale',
     cta2: 'Car trade-in',
-    cue: 'Scroll down',
-    head: 'Quality, well-kept used cars,', headS: 'step inside…',
+    film: { play: 'Play video', pause: 'Pause video', note: 'Video enhanced with AI' },
+    open: { open: (h) => `Open today until ${h}`, today: (h) => `Opens today at ${h}`, tomorrow: (h) => `Opens tomorrow at ${h}`, monday: (h) => `Opens Monday at ${h}` },
+    head: 'Quality, well-\u2060kept used cars,', headS: 'step inside…',
     feats: [
       ['25+ years in Tartu', 'On the Tartu car market since 2001. Over 30 years in used car sales. One of the longest-established car dealers in Tartu.'],
       ['From Germany to Estonia', 'We bring our cars from long-standing partners in Germany. They have been kept and serviced to German standards.'],
@@ -551,7 +554,7 @@ const en: Dict = {
     lotAlt: 'The Nemm Autokeskus lot at Võru tn 173, Tartu',
     blogH: 'Read', blogHs: 'our blog', blogBtn: 'Blog',
   },
-  reviews: { h: 'What customers', hs: 'say.', write: 'Write a review', tr: { et: 'Translated from Estonian', ru: 'Translated from Russian' } },
+  reviews: { h: 'What customers', hs: 'say.', write: 'Write a review', all: 'All reviews', tr: { et: 'Translated from Estonian', ru: 'Translated from Russian' } },
   contact: {
     h: 'Come to', hs: 'the lot', p: 'Call, write or drop by.',
     hours: 'Opening hours', mf: 'Mon–Fri', sat: 'Sat', sun: 'Sun', closed: 'Closed', address: 'Address', phone: 'Phone', email: 'Email',

@@ -1,6 +1,6 @@
 # Nemm Autokeskus: kasutatud autod Tartus
 
-Next.js 15 site: scroll-driven hero film, a per-car interior tour built from ordinary photos, an admin for adding cars, and stock feeds for auto24.ee and autoportaal.ee.
+Next.js 15 site: opening film of the lot, a per-car interior tour built from ordinary photos, an admin for adding cars, and stock feeds for auto24.ee and autoportaal.ee.
 
 ## Run
 
@@ -70,3 +70,11 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **VAT:** when "Hind sisaldab käibemaksu" is ticked in admin, the car page shows that under the price and the card shows "sh käibemaks"; the car's schema Offer gets `valueAddedTaxIncluded: true`. Nothing shows otherwise. No demo car has it ticked.
 - **Partners:** Neeme's sentence about finding the car among GS Motors' and Crossar OÜ's cars is in the intro (et/ru/en); the GS Motors card no longer repeats it.
 - **History:** Nemm Auto OÜ since 2001, Nemm Autokeskus OÜ since 2008, in the about story, the "Miks" box and the about page description. Schema: `alternateName: "Nemm Auto"`, `foundingDate: 2008` (the legal name is Nemm Autokeskus OÜ).
+
+## Fifth round (2026-12-19): the lot film and a home page built to sell
+
+- **Opening:** an 18 s loop of the lot at golden hour replaces the 911 scroll film (`components/HeroFilm.tsx`). The poster is the film's first frame, and the video is fetched only after the page has loaded. HEVC first (1440p, phones 1080×1920), H.264 as the fallback. No autoplay with reduced motion or data saver; there is always a pause button.
+- **The film is AI-enhanced** from Neeme's own lot videos, and the page says so (`hero.film.note` in `lib/i18n.ts`).
+- **Neeme's five points follow the shots:** the switch times are `CUTS` in `HeroFilm.tsx`. Change them if the film is re-cut.
+- **Order:** film, cars with prices, two reviews, the five points with stills, Germany, trade-in, how it works, contact over the office.
+- **Open now:** `lib/open.ts` works out "open until" in Tartu time. On public holidays and the day before four of them it shows the regular hours instead. Good Friday dates are typed in up to 2030.

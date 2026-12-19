@@ -28,7 +28,7 @@ export default function Nav({ lang }: { lang: Lang }) {
       const all = (sel: string) => [...document.querySelectorAll(sel)].map((el) => el.getBoundingClientRect());
       const clear = scrollY < 10 || (
         all('.hero, .car-hero, .tour, [data-clear]').some((r) => r.top <= top && r.bottom >= bottom) &&
-        !all('main h1, main h2, main .feat').some((r) => r.bottom > top && r.top < bottom) // never see-through over a heading
+        !all('main h1, main h2').some((r) => r.bottom > top && r.top < bottom) // never see-through over a heading
       );
       nav.classList.toggle('solid', !clear);
     };

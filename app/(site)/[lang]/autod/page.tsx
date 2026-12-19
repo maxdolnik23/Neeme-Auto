@@ -40,9 +40,9 @@ export default async function Cars({ params, searchParams }: Props) {
         )}
       />
       <section className="section page-top cars-top" aria-labelledby="autod-h">
-        {/* The car from the home page film behind the heading (Neeme, 2026-12-10). */}
+        {/* The row of cars from the home page film behind the heading. */}
         <div className="cars-top-bg" data-clear aria-hidden="true">
-          <Image src="/media/hero-start.jpg" alt="" fill priority sizes="100vw" quality={80} />
+          <Image src="/media/lot-row.jpg" alt="" fill priority sizes="100vw" quality={80} />
         </div>
         <div className="wrap">
           <div className="sec-head">
