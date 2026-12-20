@@ -151,7 +151,19 @@ const et = {
     saveContact: 'Salvesta Neeme kontakt telefoni',
     summary: (o: { name: string; year: number; sold: boolean; price: string; km: string; fuel: string; gearbox: string; drive: string; kw: number }) =>
       `${o.name} (${o.year}) on ${o.sold ? 'müüdud' : `müügis Tartus hinnaga ${o.price}`}. Läbisõit ${o.km}, kütus ${o.fuel}, ${o.gearbox}käigukast, ${o.drive}, võimsus ${o.kw} kW.`,
-    tourH: 'Istu sisse', tourIntro: 'Keri aeglaselt. Liigud läbi salongi nii, nagu istuksid ise autos.', tourSkip: 'Jäta vahele', tourLabel: 'Salongituur',
+  },
+  look: {
+    viewer: 'fotovaatur', hint: 'Vajuta fotole ja vaata lähemalt.', drag: 'Lohista fotot ja vii ring kohale, mida tahad ise üle vaadata.',
+    zoom: 'Vaata lähemalt', out: 'Tagasi', mark: 'Tahan seda kohapeal näha', prev: 'Eelmine foto', next: 'Järgmine foto',
+    spot: (n: number) => `Märgitud koht ${n}`, marked: (n: number) => `Märgitud. Nimekirjas on kohti: ${n}.`, remove: 'Eemalda',
+    clip: (day: string) => `Filmitud meie platsil ${day}`,
+    endThumb: 'Tule vaata', endH: 'Ülejäänu selgub kohapeal', endP: 'Fotolt ei kuule, kuidas mootor külmalt käivitub, ega tunne, kuidas istmes on istuda ja kuidas auto teel püsib. Tule ja proovi ise.', endBtn: 'Vali aeg',
+    planH: 'Tule vaata ise üle', checkQ: 'Mis on sulle kohapeal tähtis?',
+    checks: ['Külmkäivitus', 'Proovisõit', 'Kere ja värv', 'Rehvid ja pidurid', 'Salong', 'Hoolduspaberid'],
+    marksHint: 'Märgi fotodel ka kohad, mida tahad lähemalt näha.', dayQ: 'Millal sulle sobib?',
+    send: 'Saada Neemele WhatsAppis', form: 'Saada vormiga', note: 'Neeme kinnitab aja. Auto on Võru tn 173, Tartus.',
+    msg: (name: string) => `Tere! Tahan tulla vaatama autot: ${name}.`, msgTime: (when: string) => `Aeg: ${when}. Kas sobib?`, msgWhen: 'Millal saaksin tulla?',
+    msgCheck: 'Kohapeal on mulle tähtis', msgMarks: 'Kohad fotodel, mida tahan lähemalt näha',
   },
   form: {
     name: 'Nimi', email: 'E-post', phone: 'Telefon (soovi korral)', car: 'Auto', general: 'Üldine küsimus', message: 'Sõnum',
@@ -162,6 +174,7 @@ const et = {
     h: 'Autod', hs: 'müügis',
     all: 'Kõik', sortLabel: 'Järjesta', sorts: { new: 'Viimati lisatud', cheap: 'Odavamad enne', dear: 'Kallimad enne', km: 'Väiksem läbisõit', year: 'Uuemad enne' },
     empty: 'Hetkel pole selliseid autosid müügis. Helista ja Neeme annab teada, kui tuleb.',
+    stockH: 'Kõik Neeme autod auto24-s', stockP: 'Neeme kuulutused koos hindade ja fotodega. Avaneb uuel lehel.',
     auto24H: 'Kõik kuulutused auto24-s', auto24P: 'Uued autod jõuavad siia otse Neeme auto24 kuulutustest.',
   },
   partners: {
@@ -323,7 +336,19 @@ const ru: Dict = {
     saveContact: 'Сохранить контакт Нееме в телефон',
     summary: (o) =>
       `${o.name} (${o.year}) ${o.sold ? 'продан' : `в продаже в Тарту по цене ${o.price}`}. Пробег ${o.km}, топливо: ${o.fuel}, КПП: ${o.gearbox}, ${o.drive}, мощность ${o.kw} кВт.`,
-    tourH: 'Сядьте внутрь', tourIntro: 'Прокручивайте медленно. Вы пройдёте по салону, как будто сидите в машине.', tourSkip: 'Пропустить', tourLabel: 'Тур по салону',
+  },
+  look: {
+    viewer: 'просмотр фото', hint: 'Нажмите на фото, чтобы рассмотреть ближе.', drag: 'Двигайте фото и наведите круг на то, что хотите проверить сами.',
+    zoom: 'Рассмотреть ближе', out: 'Назад', mark: 'Хочу увидеть вживую', prev: 'Предыдущее фото', next: 'Следующее фото',
+    spot: (n) => `Отмеченное место ${n}`, marked: (n) => `Отмечено. Мест в списке: ${n}.`, remove: 'Удалить',
+    clip: (day) => `Снято на нашей площадке ${day}`,
+    endThumb: 'Приезжайте', endH: 'Остальное видно на месте', endP: 'По фото не услышать, как мотор заводится на холодную, и не почувствовать, удобно ли сидеть и как машина держит дорогу. Приезжайте и попробуйте сами.', endBtn: 'Выбрать время',
+    planH: 'Приезжайте и посмотрите сами', checkQ: 'Что для вас важно на месте?',
+    checks: ['Холодный запуск', 'Тест-драйв', 'Кузов и краска', 'Шины и тормоза', 'Салон', 'Документы по обслуживанию'],
+    marksHint: 'Отметьте на фото и места, которые хотите рассмотреть вблизи.', dayQ: 'Когда вам удобно?',
+    send: 'Отправить Нееме в WhatsApp', form: 'Отправить через форму', note: 'Нееме подтвердит время. Автомобиль на Võru tn 173, Тарту.',
+    msg: (name) => `Здравствуйте! Хочу приехать посмотреть автомобиль: ${name}.`, msgTime: (when) => `Время: ${when}. Подойдёт?`, msgWhen: 'Когда можно приехать?',
+    msgCheck: 'На месте для меня важно', msgMarks: 'Места на фото, которые хочу рассмотреть вблизи',
   },
   form: {
     name: 'Имя', email: 'E-mail', phone: 'Телефон (по желанию)', car: 'Автомобиль', general: 'Общий вопрос', message: 'Сообщение',
@@ -334,6 +359,7 @@ const ru: Dict = {
     h: 'Автомобили', hs: 'в продаже',
     all: 'Все', sortLabel: 'Сортировка', sorts: { new: 'Недавно добавленные', cheap: 'Сначала дешевле', dear: 'Сначала дороже', km: 'Меньший пробег', year: 'Сначала новее' },
     empty: 'Сейчас таких автомобилей нет. Позвоните, и Нееме сообщит, когда появятся.',
+    stockH: 'Все автомобили Нееме на auto24', stockP: 'Объявления Нееме с ценами и фото. Откроется в новой вкладке.',
     auto24H: 'Все объявления на auto24', auto24P: 'Новые автомобили попадают сюда прямо из объявлений Нееме на auto24.',
   },
   partners: {
@@ -492,7 +518,19 @@ const en: Dict = {
     saveContact: 'Save Neeme’s contact to your phone',
     summary: (o) =>
       `The ${o.name} (${o.year}) is ${o.sold ? 'sold' : `for sale in Tartu at ${o.price}`}. Mileage ${o.km}, ${o.fuel}, ${o.gearbox} gearbox, ${o.drive}, ${o.kw} kW.`,
-    tourH: 'Sit inside', tourIntro: 'Scroll slowly. You move through the cabin as if you were sitting in the car.', tourSkip: 'Skip', tourLabel: 'Interior tour',
+  },
+  look: {
+    viewer: 'photo viewer', hint: 'Tap a photo to look closer.', drag: 'Drag the photo to put the ring on what you want to check yourself.',
+    zoom: 'Look closer', out: 'Back', mark: 'I want to see this in person', prev: 'Previous photo', next: 'Next photo',
+    spot: (n) => `Marked spot ${n}`, marked: (n) => `Marked. Spots on your list: ${n}.`, remove: 'Remove',
+    clip: (day) => `Filmed on our lot on ${day}`,
+    endThumb: 'Come and see', endH: 'The rest you find out on the lot', endP: 'A photo can’t let you hear the engine start cold, or feel how the seat fits and how the car holds the road. Come and try it yourself.', endBtn: 'Pick a time',
+    planH: 'Come and check it yourself', checkQ: 'What matters to you on the lot?',
+    checks: ['Cold start', 'Test drive', 'Body and paint', 'Tyres and brakes', 'Interior', 'Service papers'],
+    marksHint: 'Mark the spots on the photos you want to see up close, too.', dayQ: 'When suits you?',
+    send: 'Send to Neeme on WhatsApp', form: 'Send with the form', note: 'Neeme confirms the time. The car is at Võru tn 173, Tartu.',
+    msg: (name) => `Hi! I’d like to come and see this car: ${name}.`, msgTime: (when) => `Time: ${when}. Does that work?`, msgWhen: 'When could I come?',
+    msgCheck: 'What matters to me on the lot', msgMarks: 'Spots on the photos I want to see up close',
   },
   form: {
     name: 'Name', email: 'Email', phone: 'Phone (optional)', car: 'Car', general: 'General question', message: 'Message',
@@ -503,6 +541,7 @@ const en: Dict = {
     h: 'Cars', hs: 'for sale',
     all: 'All', sortLabel: 'Sort', sorts: { new: 'Recently added', cheap: 'Lowest price', dear: 'Highest price', km: 'Lowest mileage', year: 'Newest first' },
     empty: 'No cars like that right now. Call and Neeme will let you know when one arrives.',
+    stockH: 'All of Neeme’s cars on auto24', stockP: 'Neeme’s listings with prices and photos. Opens in a new tab.',
     auto24H: 'All listings on auto24', auto24P: 'New cars arrive here straight from Neeme’s auto24 listings.',
   },
   partners: {

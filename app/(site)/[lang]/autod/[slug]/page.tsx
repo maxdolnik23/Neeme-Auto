@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import InteriorTour from '@/components/InteriorTour';
+import PhotoViewer from '@/components/PhotoViewer';
 import BookingForm from '@/components/BookingForm';
 import CarCard from '@/components/CarCard';
 import TradeIn from '@/components/TradeIn';
 import { Actions } from '@/components/Contact';
 import { activeCars, carText, eur, fmtDate, fmtMonth, getCar, km, title } from '@/lib/cars';
 import { DATE_LOCALE, alternates, href, t, tv, type Lang } from '@/lib/i18n';
+import { visitDays } from '@/lib/open';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
 import { siteUrl } from '@/lib/site';
 
@@ -46,6 +46,7 @@ export default async function CarPage({ params }: Props) {
   const url = base + href(lang, path);
   const allPhotos = [...car.photos, ...car.tour.map((s) => s.src)];
   const txt = carText(car, lang);
+  const day = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(DATE_LOCALE[lang], { ...o, timeZone: 'UTC' });
   const updated = new Date(car.updatedAt).toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
   // One self-contained, fact-dense paragraph near the top: the passage search snippets and AI answers quote.
   const summary = c.summary({
@@ -116,25 +117,34 @@ export default async function CarPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={schema} />
-      <section className="car-hero" aria-label={name}>
-        {car.photos[0] && <Image src={car.photos[0]} alt={`${name} ${car.year}`} fill priority sizes="100vw" quality={85} />}
-        <div className="car-hero-in">
+      <section className="wrap car-top" aria-labelledby="auto-h">
+        <div className="car-head">
           <div>
-            {car.status === 'sold' && <p className="pill">{c.sold}</p>}
-            <h1>
-              {title(car)}
-              {car.variant && <span className="serif">{car.variant}</span>}
+            <h1 id="auto-h">
+              {title(car)} {car.variant && <span>{car.variant}</span>}
             </h1>
+            <p className="spec">{car.year} · {km(car.mileage)} · {tv(lang, car.gearbox)} · {tv(lang, car.fuel)}</p>
           </div>
           <div>
-            <p className="price">{eur(car.price)}</p>
+            <p className="price">{car.status === 'sold' ? c.sold : eur(car.price)}</p>
             {car.vatIncluded && <p className="vat">{c.vatIn}</p>}
-            <Actions lang={lang} waText={waText} mailSubject={`${name} ${car.year}`} offerHref="#pakkumine" />
           </div>
         </div>
+        {allPhotos.length > 0 && (
+          <PhotoViewer
+            slug={car.slug} name={`${name} ${car.year}`} lang={lang}
+            photos={[...car.photos.map((src) => ({ src })), ...txt.tour.map((s) => ({ src: s.src, caption: s.caption, pins: s.hotspots }))]}
+            clip={car.clip && { ...car.clip, date: day(car.clip.date, { day: 'numeric', month: lang === 'en' ? 'short' : 'numeric', year: 'numeric' }) }}
+            days={car.status === 'sold' ? null : visitDays().map((v) => ({
+              label: day(v.iso, { weekday: 'short', day: 'numeric', month: 'numeric' }),
+              long: day(v.iso, { weekday: 'long', day: 'numeric', month: 'long' }),
+              times: v.times,
+            }))}
+          />
+        )}
       </section>
 
-      <div className="wrap" style={{ paddingTop: 8 }}>
+      <div className="wrap">
         <dl className="specs">
           {specs.map(([k, v]) => (
             <div key={k}><dt className="label">{k}</dt><dd>{v}</dd></div>
@@ -142,13 +152,6 @@ export default async function CarPage({ params }: Props) {
         </dl>
         <p className="lead rv">{summary}</p>
       </div>
-
-      {txt.tour.length > 0 && (
-        <>
-          <div style={{ height: 'clamp(48px, 8vw, 120px)' }} />
-          <InteriorTour stops={txt.tour} name={name} text={{ label: c.tourLabel, head: [c.tourH, ''], intro: c.tourIntro, skip: c.tourSkip }} />
-        </>
-      )}
 
       <section id="detailid" className="section" aria-label={c.data}>
         <div className="wrap car-cols">
@@ -175,18 +178,6 @@ export default async function CarPage({ params }: Props) {
                 <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>
               ))}
             </dl>
-            {allPhotos.length > 1 && (
-              <>
-                <h2 className="h3">{c.photos}</h2>
-                <div className="gallery">
-                  {allPhotos.map((p, i) => (
-                    <a key={p} href={p} target="_blank" rel="noreferrer" className="rv" style={{ ['--d' as string]: `${(i % 3) * 80}ms` }}>
-                      <Image src={p} alt={`${name}, ${c.photo} ${i + 1}`} fill sizes="(max-width: 760px) 50vw, 22vw" />
-                    </a>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
           <aside className="side" aria-label={c.sideH}>
             <p className="label">{car.status === 'sold' ? c.sold : c.price}</p>

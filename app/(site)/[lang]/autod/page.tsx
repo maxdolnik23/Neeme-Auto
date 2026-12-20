@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Inventory from '@/components/Inventory';
+import StockCard from '@/components/StockCard';
 import TradeIn from '@/components/TradeIn';
 import { activeCars, eur, title } from '@/lib/cars';
 import { auto24Listings } from '@/lib/auto24';
@@ -50,7 +51,7 @@ export default async function Cars({ params, searchParams }: Props) {
               {c.h} <span className="serif">{c.hs}</span><sup>{cars.length}</sup>
             </h1>
           </div>
-          <Inventory cars={cars} lang={lang} />
+          <Inventory cars={cars} lang={lang}>{!a24 && <StockCard lang={lang} />}</Inventory>
         </div>
       </section>
 

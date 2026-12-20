@@ -66,6 +66,7 @@ function clean(input: Record<string, unknown>, existing?: Car): Car {
           .filter((h) => h.label)
           .slice(0, 6),
       })),
+    clip: existing?.clip, // added by hand, the editor doesn't show it
     portals: {
       auto24: Boolean((input.portals as Car['portals'])?.auto24),
       autoportaal: Boolean((input.portals as Car['portals'])?.autoportaal),

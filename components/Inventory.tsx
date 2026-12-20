@@ -13,7 +13,8 @@ const SORTS = {
 };
 type SortKey = keyof typeof SORTS;
 
-export default function Inventory({ cars, lang }: { cars: Car[]; lang: Lang }) {
+/** `children` is an extra card after the cars. Filters only appear once there is something to filter. */
+export default function Inventory({ cars, lang, children }: { cars: Car[]; lang: Lang; children?: React.ReactNode }) {
   const d = t(lang).cars;
   const [body, setBody] = useState<string>('');
   const [sort, setSort] = useState<SortKey>('new');
@@ -23,7 +24,7 @@ export default function Inventory({ cars, lang }: { cars: Car[]; lang: Lang }) {
 
   return (
     <>
-      <div className="filters" style={{ marginBottom: 28 }}>
+      {cars.length > 3 && <div className="filters" style={{ marginBottom: 28 }}>
         <button className="chip" aria-pressed={!body} onClick={() => (setBody(''), setTouched(true))}>
           {d.all}<sup>{cars.length}</sup>
         </button>
@@ -37,10 +38,11 @@ export default function Inventory({ cars, lang }: { cars: Car[]; lang: Lang }) {
             <option key={k} value={k}>{d.sorts[k]}</option>
           ))}
         </select>
-      </div>
+      </div>}
       {shown.length ? (
         <div className="grid">
           {shown.map((c) => <CarCard key={c.id} car={c} lang={lang} reveal={!touched} h="h2" />)}
+          {children}
         </div>
       ) : (
         <p className="empty">{d.empty}</p>

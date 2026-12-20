@@ -1,13 +1,13 @@
 # Nemm Autokeskus: kasutatud autod Tartus
 
-Next.js 15 site: opening film of the lot, a per-car interior tour built from ordinary photos, an admin for adding cars, and stock feeds for auto24.ee and autoportaal.ee.
+Next.js 15 site: opening film of the lot, a per-car photo viewer that ends in a planned visit, an admin for adding cars, and stock feeds for auto24.ee and autoportaal.ee.
 
 ## Run
 
 ```
 npm install
 npm run dev      # http://localhost:3100
-npm test         # payment maths + feed rules
+npm test         # feed rules, leads, opening hours, visit days, shared photo marks
 ```
 
 Admin: http://localhost:3100/admin. The username is `neeme`, and the password is in `.env.local` (`ADMIN_PASSWORD`).
@@ -25,7 +25,7 @@ Syncing the other way (a listing made on auto24 showing up here) needs auto24's 
 
 ## Before launch
 
-1. Delete the 5 demo cars in admin and add the real ones, with 16:9 photos. The BMW 530 Touring is a preview built from Neeme's own auto24 listing; its photos carry auto24's watermark, so use his originals for the real listing.
+1. Add Neeme's real stock: either set `AUTO24_API_KEY` (his auto24 dealer key) or add each car in admin with his original photos. Any photo shape works. The only car in `data/cars.json` is his BMW 530 Touring, built from his own auto24 listing; its photos carry auto24's watermark, so swap in his originals and untick `demo`.
 2. Fill in `lib/site.ts`: phone, email, street address, opening hours, and `sameAs` links (Google Business Profile, auto24/autoportaal seller pages, social profiles).
 3. Have Neeme read the FAQ in `app/page.tsx` and the feature copy.
 4. Set `SITE_URL`, `ADMIN_PASSWORD`, `INDEXNOW_KEY` (any random 32-character string) and `N8N_LEADS_WEBHOOK` on the server.
@@ -78,3 +78,13 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **Neeme's five points follow the shots:** the switch times are `CUTS` in `HeroFilm.tsx`. Change them if the film is re-cut.
 - **Order:** film, cars with prices, two reviews, the five points with stills, Germany, trade-in, how it works, contact over the office.
 - **Open now:** `lib/open.ts` works out "open until" in Tartu time. On public holidays and the day before four of them it shows the regular hours instead. Good Friday dates are typed in up to 2030.
+
+## Sixth round (2026-12-20): only real cars, and photos that lead to a visit
+
+- **Stock:** the four invented cars are gone. What's left is Neeme's BMW 530 and a card linking to his own auto24 page (`SITE.auto24Url`). With fewer than four cars the home page shows them standing still, since one car rolling past four times looks like four cars. The auto24 card disappears from `/autod` once `AUTO24_API_KEY` works.
+- **Don't copy listings from auto24 or autoportaal:** auto24's terms (3.6, 9.6) forbid automated requests and copying without written consent.
+- **Photo viewer** (`components/PhotoViewer.tsx`) replaces the full-screen photo, the scroll tour and the gallery grid. Swipe, arrow keys or thumbnails; tap to look closer; drag so the ring sits on a detail; "Tahan seda kohapeal näha" marks it. Captions and equipment pins from the old tour still show. Plain, uncaptioned photos work.
+- **Visit plan** (`components/VisitPlan.tsx`): what matters on the lot, the marked spots, a day and a time. It becomes a ready message for WhatsApp or the enquiry form. The page never says a time is booked: Neeme confirms it.
+- **Marks** live in the link itself (`lib/look.ts`) and in the visitor's own browser. Nothing is stored on the server. Reordering a car's photos moves old marks.
+- **Days and times** come from the opening hours (`visitDays` in `lib/open.ts`), skipping Sundays, public holidays and the short days before them.
+- **Film of the car:** `clip` in `data/cars.json` (`src`, `poster`, `date`) adds a short film as the second slide. The BMW's is cut from Neeme's lot videos of 18 December 2026. Admin keeps it but can't add one yet.

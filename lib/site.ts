@@ -21,6 +21,8 @@ export const SITE = {
   // Facebook, Instagram. AI answers lean on these cross-site mentions. Add each one as soon as it exists.
   sameAs: ['https://maps.google.com/?cid=11826703334686016322'] as string[],
   googleMapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJg668UE4360YRQkPjtwXkIKQ',
+  // Neeme's own dealer page on auto24, as linked from the "Sõidukid" menu of the old nemm.ee.
+  auto24Url: 'https://www.auto24.ee/clients/nemm/used/list.php?language=EST',
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJg668UE4360YRQkPjtwXkIKQ',
 };
 

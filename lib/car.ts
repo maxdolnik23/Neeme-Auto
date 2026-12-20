@@ -32,7 +32,8 @@ export type Car = {
   equipment: string[];
   flaws: Flaw[];
   photos: string[]; // exterior / general, first one is the cover
-  tour: TourStop[]; // interior tour, in order
+  tour: TourStop[]; // captioned interior photos with equipment pins, shown after `photos`
+  clip?: { src: string; poster: string; date: string }; // short film of this very car on the lot, date = YYYY-MM-DD
   portals: { auto24: boolean; autoportaal: boolean };
   tr?: { ru?: CarTr; en?: CarTr };
   createdAt: string;
