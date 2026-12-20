@@ -574,7 +574,7 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .page-top { padding-top: clamp(140px, 16vw, 200px); }
 .page-top-pad { height: 72px; }
 .page-h { font-size: clamp(2.125rem, 4.6vw, 4.5rem); line-height: 1; font-weight: 600; letter-spacing: -.02em; }
-.page-h sup { font: 500 0.8125rem var(--f-sans); letter-spacing: .05em; color: var(--brand); vertical-align: top; margin-left: 6px; }
+.page-h sup { font: 500 0.8125rem var(--f-sans); letter-spacing: .05em; color: var(--accent); vertical-align: top; margin-left: 6px; }
 .page-h .serif, .contact-h .serif { color: var(--fg-60); }
 .contact-h { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1; font-weight: 600; letter-spacing: -.02em; margin: 0 0 22px; }
 .sec-side { display: grid; gap: 14px; justify-items: end; max-width: 340px; text-align: right; }

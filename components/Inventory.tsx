@@ -41,7 +41,7 @@ export default function Inventory({ cars, lang, children }: { cars: Car[]; lang:
       </div>}
       {shown.length ? (
         <div className="grid">
-          {shown.map((c) => <CarCard key={c.id} car={c} lang={lang} reveal={!touched} h="h2" />)}
+          {shown.map((c, i) => <CarCard key={c.id} car={c} lang={lang} priority={i === 0} reveal={!touched} h="h2" />)}
           {children}
         </div>
       ) : (
