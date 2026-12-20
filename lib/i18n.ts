@@ -51,6 +51,9 @@ const VALUES: Record<string, { ru: string; en: string }> = {
   roheline: { ru: 'зелёный', en: 'green' },
   pruun: { ru: 'коричневый', en: 'brown' },
   beež: { ru: 'бежевый', en: 'beige' },
+  'võimalik': { ru: 'возможен', en: 'possible' },
+  'odavama sõiduki vastu + kompensatsioon': { ru: 'на более дешёвый автомобиль с доплатой', en: 'for a cheaper car, plus the difference' },
+  'komisjonimüük': { ru: 'комиссионная продажа', en: 'commission sale' },
 };
 export const tv = (lang: Lang, v: string) => (lang === 'et' ? v : VALUES[v]?.[lang] ?? v);
 
@@ -144,7 +147,7 @@ const et = {
     wa: (name: string) => `Tere! Olen huvitatud autost ${name}. Millal saaksin seda vaatama tulla?`,
     year: 'Aasta', mileage: 'Läbisõit', fuel: 'Kütus', gearbox: 'Käigukast', drive: 'Vedu', power: 'Võimsus', engine: 'Mootor', body: 'Keretüüp', color: 'Värv',
     firstReg: 'Esmane registreerimine', inspection: 'Ülevaatus kehtib', regNr: 'Reg. number', vin: 'VIN', price: 'Hind',
-    desc: 'Kirjeldus', equipment: 'Varustus', inEt: '',
+    desc: 'Kirjeldus', equipment: 'Varustus', allEquipment: 'Kogu varustus', inEt: '', exportPrice: 'Eksporthind', exchange: 'Vahetus', sale: 'Müügiviis',
     data: 'Andmed', photos: 'Kõik fotod', photo: 'foto', updated: 'Uuendatud', seeAlso: 'Vaata', seeAlsoS: 'ka.', crumbs: 'Asukoht',
     offerH: 'Küsi', offerHs: 'pakkumist.', offerP: 'Kirjuta meile. Vastame ja helistame tagasi.',
     sideH: 'On huvi või soovid rohkem teada?', sideP: 'Helista Neemele, kirjuta WhatsAppi või e-postile või küsi pakkumist. Auto on näha Võru tn 173, Tartu.',
@@ -327,7 +330,7 @@ const ru: Dict = {
     wa: (name: string) => `Здравствуйте! Меня интересует ${name}. Когда можно приехать посмотреть?`,
     year: 'Год', mileage: 'Пробег', fuel: 'Топливо', gearbox: 'КПП', drive: 'Привод', power: 'Мощность', engine: 'Двигатель', body: 'Кузов', color: 'Цвет',
     firstReg: 'Первая регистрация', inspection: 'Техосмотр до', regNr: 'Рег. номер', vin: 'VIN', price: 'Цена',
-    desc: 'Описание', equipment: 'Оснащение', inEt: 'на эстонском',
+    desc: 'Описание', equipment: 'Оснащение', allEquipment: 'Всё оснащение', inEt: 'на эстонском', exportPrice: 'Экспортная цена', exchange: 'Обмен', sale: 'Вид продажи',
     data: 'Данные', photos: 'Все фото', photo: 'фото', updated: 'Обновлено', seeAlso: 'Смотрите', seeAlsoS: 'также.', crumbs: 'Навигация',
     offerH: 'Запросить', offerHs: 'предложение.', offerP: 'Напишите нам. Мы ответим и перезвоним.',
     sideH: 'Интересно или хотите узнать больше?', sideP: 'Позвоните Нееме, напишите в WhatsApp или на e-mail или запросите предложение. Автомобиль можно посмотреть на Võru tn 173, Тарту.',
@@ -507,7 +510,7 @@ const en: Dict = {
     wa: (name: string) => `Hi! I’m interested in the ${name}. When could I come and see it?`,
     year: 'Year', mileage: 'Mileage', fuel: 'Fuel', gearbox: 'Gearbox', drive: 'Drive', power: 'Power', engine: 'Engine', body: 'Body type', color: 'Colour',
     firstReg: 'First registration', inspection: 'Inspection valid until', regNr: 'Reg. number', vin: 'VIN', price: 'Price',
-    desc: 'Description', equipment: 'Equipment', inEt: 'in Estonian',
+    desc: 'Description', equipment: 'Equipment', allEquipment: 'All equipment', inEt: 'in Estonian', exportPrice: 'Export price', exchange: 'Part exchange', sale: 'Type of sale',
     data: 'Details', photos: 'All photos', photo: 'photo', updated: 'Updated', seeAlso: 'See', seeAlsoS: 'also.', crumbs: 'Breadcrumb',
     offerH: 'Ask for', offerHs: 'an offer.', offerP: 'Write to us. We will reply and call you back.',
     sideH: 'Interested or want to know more?', sideP: 'Call Neeme, message on WhatsApp, email us or ask for an offer. The car can be seen at Võru tn 173, Tartu.',

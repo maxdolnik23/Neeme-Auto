@@ -102,15 +102,18 @@ export default async function CarPage({ params }: Props) {
     [c.drive, tv(lang, car.drive)],
     [c.power, `${car.powerKw} kW`],
   ];
-  const facts: [string, string | undefined][] = [
+  const facts: [string, string | number | false | undefined][] = [
     [c.engine, car.engine],
     [c.body, tv(lang, car.body)],
     [c.color, tv(lang, car.color)],
-    [c.firstReg, fmtMonth(car.firstReg)],
+    [c.firstReg, fmtMonth(car.firstReg, DATE_LOCALE[lang])],
     [c.inspection, fmtDate(car.inspectionUntil)],
     [c.regNr, car.regNr],
     [c.vin, car.vin],
     [c.price, eur(car.price)],
+    [c.exportPrice, car.exportPrice && eur(car.exportPrice)],
+    [c.exchange, car.exchange && tv(lang, car.exchange)],
+    [c.sale, car.commission && tv(lang, 'komisjonimüük')],
   ];
   const ask = `${fullName(car)}, ${eur(car.price)}`; // with the price: he can have two of the same model
   const waText = c.wa(ask);
@@ -165,12 +168,19 @@ export default async function CarPage({ params }: Props) {
               <>
                 <h2 className="h3">{c.desc}{txt.descLang !== lang && c.inEt && <span className="muted"> ({c.inEt})</span>}</h2>
                 <p className="prose rv" lang={txt.descLang}>{txt.description}</p>
+                {txt.rest && <p className="prose muted rv" lang="et">{txt.rest} <span lang={lang}>({c.inEt})</span></p>}
               </>
             )}
             {txt.equipment.length > 0 && (
               <>
                 <h2 className="h3">{c.equipment}</h2>
                 <ul className="tags rv">{txt.equipment.map((e) => <li key={e.text} lang={e.lang}>{e.text}</li>)}</ul>
+                {txt.allEquipment.length > 0 && (
+                  <details className="all-eq">
+                    <summary>{c.allEquipment} <span className="muted">({txt.allEquipment.length})</span></summary>
+                    <ul>{txt.allEquipment.map((e, i) => <li key={i} lang={e.lang}>{e.text}</li>)}</ul>
+                  </details>
+                )}
               </>
             )}
             <h2 className="h3">{c.data}</h2>

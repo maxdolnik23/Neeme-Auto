@@ -1,4 +1,5 @@
-import { eur, slugify, type Car } from './car.ts';
+import { slugify, type Car } from './car.ts';
+import { carName, origin, story, tidy, warranty } from './polish.ts';
 import { SITE } from './site.ts';
 
 /**
@@ -14,8 +15,6 @@ const text = (h = '') =>
     .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 const num = (s = '') => Number(s.replace(/\D/g, ''));
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-// Neeme's words stay as they are, only the missing space after a comma or full stop is added.
-const tidy = (s: string) => s.replace(/\s+(?=[.,!])/g, '').replace(/([.,!])(?=\p{L})/gu, '$1 ').replace(/(\p{L}[.!])(?=\d)/gu, '$1 ').replace(/\s+/g, ' ').replace(/,$/, '').trim();
 
 export function parseList(html: string): Row[] {
   if (!html.includes('class="vehicles_list"')) throw new Error('auto24: no car list in the answer');
@@ -34,11 +33,18 @@ function fields(html: string) {
   return Object.fromEntries(rows.map((m) => [text(m[1]).replace(/:$/, ''), text(m[2])]));
 }
 
-/** The equipment list, then whatever Neeme typed after it: that starts at the first item that reads like a sentence. */
+/**
+ * The equipment list, then whatever Neeme typed after it. Short bits ("2 orig. võtit puldiga!") are equipment he wants seen,
+ * from the first item that reads like a sentence on it is text.
+ */
 function equipment(raw: string) {
-  const items = raw.split(/,\s+(?![^(]*\))/).map((s) => s.trim()).filter(Boolean);
-  const end = items.findIndex((s) => /[.!]/.test(s.replace(/\([^)]*\)/g, '')));
-  return { list: items.slice(0, end < 0 ? undefined : end).map((s) => upper(s.replace(/,$/, ''))), rest: end < 0 ? '' : tidy(items.slice(end).join(', ')) };
+  const items = raw.split(/,\s+(?![^(]*\))/).map((s) => s.trim().replace(/,$/, '')).filter(Boolean);
+  const own = items.findIndex((s) => /[.!]/.test(s.replace(/\([^)]*\)/g, '')));
+  if (own < 0) return { list: items.map(upper), typed: [], rest: '' };
+  const n = items.slice(own).findIndex((s) => s.split(/\s+/).length > 5 || /[.]$/.test(s));
+  const end = n < 0 ? items.length : own + n;
+  const typed = items.slice(own, end).map((s) => upper(s.replace(/!+$/, '')));
+  return { list: [...items.slice(0, own).map(upper), ...typed], typed, rest: items.slice(end).join(', ') };
 }
 
 export function parseCar(html: string, row: Row): Car {
@@ -46,28 +52,28 @@ export function parseCar(html: string, row: Row): Car {
   const [month, year] = f['Esmane reg.'].includes('/') ? f['Esmane reg.'].split('/') : ['', f['Esmane reg.']];
   const price = [...f['Hind'].matchAll(/(\d[\d ]*) EUR/g)].at(-1)?.[1]; // the last one: a reduced price follows the old one
   const photos = [...html.matchAll(/class="vehicleImageDiv\d"><a\s+href="(https:[^"]+)"[\s\S]*?<img src="(https:[^"]+)"/g)];
-  const { list, rest } = equipment(f['Varustus'] ?? '');
+  const { list, typed, rest } = equipment(f['Varustus'] ?? '');
   const model = row.model.replace(/\s+(19|20)\d\d$/, ''); // the page adds the year itself
   const mileage = num(f['Odomeetri näit'].split('\n')[0]);
 
-  // "Muu": his own sentences first, then the standard lines. The stock number and the lot's address are not for buyers.
-  const lines = (f['Muu'] ?? '').split('\n').map((s) => tidy(s.replace(/,?\s*ülevaatus kuni [\d.]+/, '').replace(/^Garantii kehtib kuni/, 'Garantii:')))
-    .filter((s) => s && !/^(Nr\.|Sõiduki asukoht)/.test(s));
-  const standard = /^(Eestis arvel|Toodud riigist|Garantii:|Vahetuse võimalus|Komisjonimüük)/;
-  const description = [
-    ...lines.filter((s) => !standard.test(s)), rest, ...lines.filter((s) => standard.test(s)),
-    f['Eksporthind'] && `Eksporthind: ${eur(num(f['Eksporthind']))}`,
-  ].filter(Boolean).join('\n');
+  // "Muu": auto24's standard lines, then his own sentences. The stock number and the lot's address are not for buyers.
+  const lines = (f['Muu'] ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const std = /^(Eestis arvel|ülevaatus kuni|Toodud riigist|Garantii kehtib kuni|Vahetuse võimalus|Komisjonimüük|Nr\.|Sõiduki asukoht)/;
+  const line = (k: string) => lines.find((s) => s.startsWith(k))?.slice(k.length).replace(/^:?\s*/, '');
+  const promise = line('Garantii kehtib kuni'), swap = line('Vahetuse võimalus');
+  const text3 = story([...lines.filter((s) => !std.test(s)), rest], origin(line('Toodud riigist'), line('Eestis arvel') !== undefined), promise ? warranty(promise) : undefined);
 
   return {
     id: row.url.match(/details\/(\w+)/)![1], slug: slugify(`${row.make} ${model} ${year} ${mileage} km`), status: 'active', arriving: row.arriving, source: row.url,
-    make: row.make, model, variant: '', engine: row.engine, powerKw: row.powerKw,
+    make: row.make, ...carName(model), engine: row.engine, powerKw: row.powerKw,
     year: Number(year), firstReg: month ? `${year}-${month}` : '', mileage,
-    fuel: f['Kütus'], gearbox: f['Käigukast'].split(' ')[0], drive: f['Vedav sild'] ?? '', color: f['Värvus'] ?? '',
+    fuel: f['Kütus'], gearbox: f['Käigukast'].split(' ')[0], drive: f['Vedav sild'] ?? '', color: (f['Värvus'] ?? '').replace(/\s*met\./, ' metallik'),
     body: f['Liik'] === 'maastur' ? 'maastur' : /kaubik/.test(f['Keretüüp']) ? 'kaubik' : f['Keretüüp'],
     price: num(price), vatIncluded: /sisaldab KM/.test(f['Hind']), carTax: 0,
     inspectionUntil: f['Muu']?.match(/ülevaatus kuni ([\d.]+\d)/)?.[1],
-    description, equipment: list, flaws: [], tour: [],
+    exchange: swap === undefined ? undefined : /^odavama sõiduki vastu ?\+ ?komp\.?$/i.test(swap) ? 'odavama sõiduki vastu + kompensatsioon' : swap || 'võimalik',
+    exportPrice: num(f['Eksporthind']) || undefined, commission: line('Komisjonimüük') !== undefined || undefined,
+    description: text3.description, tr: { ru: text3.ru, en: text3.en }, equipment: list, typed, flaws: [], tour: [],
     photos: photos.map((m) => m[1]), thumbs: photos.map((m) => m[2]),
     portals: { auto24: false, autoportaal: false }, createdAt: '', updatedAt: '', // the feed has no dates, so the page shows none
   };
@@ -91,5 +97,6 @@ export async function auto24Cars(): Promise<Car[]> {
 export async function auto24Words(source: string, lang: 'ru' | 'en', n: number) {
   const f = fields(await get(source.replace('language=EST', lang === 'ru' ? 'language=RUS' : 'language=ENG')));
   const items = (f['Оборудование'] ?? f['Equipment'] ?? '').split(/,\s+(?![^(]*\))/).map((s) => upper(s.trim()));
-  return { color: f['Цвет'] ?? f['Color'] ?? '', equipment: items.length >= n ? items.slice(0, n) : [] };
+  const color = (f['Цвет'] ?? f['Color'] ?? '').replace(/\s*мет\./, ' металлик').replace(/\s*met\./, ' metallic').replace('gray', 'grey').replace(/^темно\s*-?/, 'тёмно-').replace(/черн/, 'чёрн');
+  return { color, equipment: items.length >= n ? items.slice(0, n) : [] };
 }

@@ -20,8 +20,8 @@ export function getCars(): Car[] {
 }
 
 // Read again after 30 minutes, while the visitor who triggers it still gets the last good list.
-const auto24 = unstable_cache(auto24Cars, ['auto24-cars'], { revalidate: 1800 });
-const words = unstable_cache(auto24Words, ['auto24-words'], { revalidate: 86400 });
+const auto24 = unstable_cache(auto24Cars, ['auto24-cars-2'], { revalidate: 1800 });
+const words = unstable_cache(auto24Words, ['auto24-words-2'], { revalidate: 86400 });
 
 /**
  * Everything for sale: Neeme's auto24 adverts plus real cars typed in by hand. A hand-made page (pins, captions, translations)
@@ -37,7 +37,7 @@ export async function activeCars(): Promise<Car[]> {
     ...own.filter((c) => !c.demo && !live.some((x) => same(c, x))),
     ...live.map((x) => {
       const mine = own.find((c) => same(c, x));
-      return mine ? { ...mine, price: x.price, vatIncluded: x.vatIncluded, mileage: x.mileage, arriving: x.arriving, createdAt: '', updatedAt: '' } : x;
+      return mine ? { ...mine, price: x.price, vatIncluded: x.vatIncluded, mileage: x.mileage, arriving: x.arriving, exchange: x.exchange, exportPrice: x.exportPrice, createdAt: '', updatedAt: '' } : x;
     }),
   ];
 }
@@ -46,7 +46,7 @@ export async function getCar(slug: string, lang: 'et' | 'ru' | 'en' = 'et'): Pro
   const car = (await activeCars()).find((c) => c.slug === slug) ?? getCars().find((c) => c.slug === slug && c.status === 'sold');
   if (!car?.source || lang === 'et') return car;
   const w = await words(car.source, lang, car.equipment.length).catch(() => null); // no translation: Estonian, marked as such
-  return w ? { ...car, color: w.color || car.color, tr: { [lang]: { equipment: w.equipment } } } : car;
+  return w ? { ...car, color: w.color || car.color, tr: { [lang]: { ...car.tr?.[lang], equipment: w.equipment } } } : car;
 }
 
 export function saveCars(cars: Car[]) {

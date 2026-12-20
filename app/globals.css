@@ -331,6 +331,10 @@ textarea.input { min-height: 120px; resize: vertical; }
 .h3:first-child { margin-top: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .tags li { padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; font-size: 0.875rem; box-shadow: inset 0 0 0 1px var(--line); color: var(--fg-80); }
+.all-eq { margin-top: 18px; font-size: 0.9375rem; }
+.all-eq summary { cursor: pointer; width: fit-content; padding: 10px 0; font-weight: 500; }
+.all-eq ul { columns: 2 260px; column-gap: 32px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--fg-80); }
+.all-eq li { padding: 5px 0; break-inside: avoid; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 12px 32px; margin: 0; font-size: 0.9688rem; }
 .facts dt { color: var(--fg-60); }
 .facts dd { margin: 0; }

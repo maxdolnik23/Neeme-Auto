@@ -99,5 +99,7 @@ Neeme posts a car on auto24 and it appears here by itself.
 - **Photos** load straight from auto24 in the visitor's browser (`unoptimized`). Nothing is copied.
 - **"Saabuvad sõidukid"** show last with a "Saabumas" tag, and have no visit plan until they are on the lot.
 - **Hand-made pages win:** a car in `data/cars.json` with the same make, first registration and power replaces its advert but takes its price and mileage. The BMW 530 uses this for its captions and translations.
-- **Not shown:** registration number and VIN (auto24 hides them behind a button) and Neeme's stock number. What he typed himself stays Estonian on /ru and /en; auto24 translates the equipment.
+- **Not shown:** registration number and VIN (auto24 hides them behind a button) and Neeme's stock number. auto24 translates the full equipment list itself.
+- **Tidied by rules** (`lib/polish.ts`, no AI, no outside service, nothing to do per car): every advert reads like the BMW page. Trim in grey, the equipment buyers look for first with "Kogu varustus" underneath, one clean paragraph (origin, Neeme's words, warranty), exchange and export price under "Andmed", Russian and English for the sentences he reuses. A sentence, item or name no rule knows is shown as he typed it, marked "in Estonian" on /ru and /en. The warranty is only rebuilt when every word of it is understood.
+- **To teach it a new sentence or item,** add one line to `PHRASES` or `PICKS`. Photo captions, pins and a chosen photo order still need a person, so only a hand-made page has them.
 - **If auto24 changes its page,** the site falls back as above and the server log says `auto24: …`. `lib/auto24.test.ts` holds a sample of the format.

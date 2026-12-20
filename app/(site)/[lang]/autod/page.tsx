@@ -21,7 +21,7 @@ export default async function Cars({ params }: Props) {
   const d = t(lang), c = d.cars;
   const cars = await activeCars();
   // The list runs in the browser: send it what a card shows, not every car's full text.
-  const cards = cars.map((x) => ({ ...x, description: '', equipment: [], photos: x.photos.slice(0, 1), thumbs: [], tour: x.tour.slice(0, 1), tr: undefined, source: undefined }));
+  const cards = cars.map((x) => ({ ...x, description: '', equipment: [], typed: undefined, photos: x.photos.slice(0, 1), thumbs: [], tour: x.tour.slice(0, 1), tr: undefined, source: undefined }));
   const base = siteUrl();
 
   return (

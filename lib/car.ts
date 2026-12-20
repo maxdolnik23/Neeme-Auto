@@ -1,8 +1,10 @@
+import { highlights } from './polish.ts';
+
 export type Hotspot = { x: number; y: number; label: string }; // x,y = 0..1 of the photo
 export type TourStop = { src: string; caption: string; hotspots: Hotspot[] };
 export type Flaw = { label: string; photo?: string };
 /** Optional translations of Neeme's Estonian text. `equipment` and `captions` follow the order of the Estonian lists. */
-export type CarTr = { description?: string; equipment?: string[]; captions?: string[] };
+export type CarTr = { description?: string; rest?: string; equipment?: string[]; captions?: string[] }; // rest: sentences without a translation, in Estonian
 
 export type Car = {
   id: string;
@@ -32,6 +34,10 @@ export type Car = {
   regNr?: string;
   description: string;
   equipment: string[];
+  typed?: string[]; // the items Neeme added to auto24's equipment list himself
+  exchange?: string;
+  exportPrice?: number; // EUR
+  commission?: boolean; // sold for its owner
   flaws: Flaw[];
   photos: string[]; // exterior / general, first one is the cover
   thumbs?: string[]; // small versions, in the same order
@@ -57,9 +63,9 @@ export function slugify(s: string) {
 }
 
 // Buyers read dates the Estonian way: "märts 2019", "31.05.2027". Data and JSON-LD stay ISO.
-export const fmtMonth = (ym?: string) =>
+export const fmtMonth = (ym?: string, locale = 'et-EE') =>
   ym && /^\d{4}-\d{2}$/.test(ym)
-    ? new Intl.DateTimeFormat('et-EE', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-01T00:00:00Z`))
+    ? new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-01T00:00:00Z`))
     : ym;
 export const fmtDate = (ymd?: string) =>
   ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd)
@@ -76,10 +82,14 @@ export const fullName = (c: Car) => [c.make, c.model, c.variant, c.year].filter(
 export function carText(c: Car, lang: 'et' | 'ru' | 'en') {
   const tr = lang === 'et' ? undefined : c.tr?.[lang];
   const eq = (e: string) => tr?.equipment?.[c.equipment.indexOf(e)]?.trim();
+  const all = c.equipment.map((e) => ({ text: eq(e) || e, lang: eq(e) ? lang : ('et' as const) }));
+  const best = c.source ? highlights(c.equipment, c.typed, lang) : []; // a hand-made page already has the short list
   return {
     description: tr?.description?.trim() || c.description,
-    descLang: tr?.description?.trim() ? lang : 'et',
-    equipment: c.equipment.map((e) => ({ text: eq(e) || e, lang: eq(e) ? lang : 'et' })),
+    descLang: tr?.description?.trim() ? lang : ('et' as const),
+    rest: tr?.description?.trim() ? tr.rest : undefined,
+    equipment: best.length ? best : all,
+    allEquipment: best.length ? all : [],
     tour: c.tour.map((s, i) => ({
       ...s,
       caption: tr?.captions?.[i]?.trim() || s.caption,
