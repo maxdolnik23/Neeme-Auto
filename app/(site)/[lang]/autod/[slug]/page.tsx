@@ -134,7 +134,6 @@ export default async function CarPage({ params }: Props) {
           <PhotoViewer
             slug={car.slug} name={`${name} ${car.year}`} lang={lang}
             photos={[...car.photos.map((src) => ({ src })), ...txt.tour.map((s) => ({ src: s.src, caption: s.caption, pins: s.hotspots }))]}
-            clip={car.clip && { ...car.clip, date: day(car.clip.date, { day: 'numeric', month: lang === 'en' ? 'short' : 'numeric', year: 'numeric' }) }}
             days={car.status === 'sold' ? null : visitDays().map((v) => ({
               label: day(v.iso, { weekday: 'short', day: 'numeric', month: 'numeric' }),
               long: day(v.iso, { weekday: 'long', day: 'numeric', month: 'long' }),

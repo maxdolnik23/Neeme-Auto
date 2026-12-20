@@ -7,7 +7,7 @@ import { MAX_MARKS, decodeMarks, encodeMarks, type Mark } from '@/lib/look';
 import VisitPlan, { type Day } from './VisitPlan';
 
 export type Photo = { src: string; caption?: string; pins?: Hotspot[] };
-type Props = { slug: string; name: string; photos: Photo[]; clip?: { src: string; poster: string; date: string }; days: Day[] | null; lang: Lang };
+type Props = { slug: string; name: string; photos: Photo[]; days: Day[] | null; lang: Lang };
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -17,19 +17,17 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  * The marks fill the visit plan beside the photos and go to Neeme as a link. Works with plain photos, captions are optional.
  * `days` is null for a sold car: photos only, no plan.
  */
-export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Props) {
+export default function PhotoViewer({ slug, name, photos, days, lang }: Props) {
   const d = t(lang), l = d.look;
-  // Slides in order: first photo, the film of the car on the lot, the other photos, and what only a visit can answer.
-  const slides: (number | 'clip' | 'end')[] = [0, ...(clip ? (['clip'] as const) : []), ...photos.slice(1).map((_, i) => i + 1), ...(days ? (['end'] as const) : [])];
+  // Slides in order: the photos, then what only a visit can answer.
+  const slides: (number | 'end')[] = [...photos.keys(), ...(days ? (['end'] as const) : [])];
   const [at, setAt] = useState(0);
   const [zoom, setZoom] = useState<number | null>(null); // photo being looked at closely
   const [marks, setMarks] = useState<Mark[]>([]);
-  const [playing, setPlaying] = useState(false);
   const [said, setSaid] = useState(''); // for screen readers
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const strip = useRef<HTMLOListElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const frames = useRef<(HTMLDivElement | null)[]>([]);
   const focus = useRef({ x: 0.5, y: 0.5 }); // the point under the ring
   const drag = useRef<{ px: number; py: number; x: number; y: number; moved: boolean } | null>(null);
@@ -56,11 +54,7 @@ export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Pr
   useEffect(() => {
     const s = strip.current!, b = s.children[at] as HTMLElement | undefined;
     if (b) s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
-    const v = video.current;
-    if (!v) return;
-    v.muted = true;
-    if (slide === 'clip' && !calm()) v.play().catch(() => {}); else v.pause();
-  }, [at, slide]);
+  }, [at]);
 
   function go(i: number) {
     const el = track.current!, n = Math.min(slides.length - 1, Math.max(0, i));
@@ -118,10 +112,7 @@ export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Pr
   }
 
   const alt = (p: number) => `${name}, ${photos[p].caption || `${d.car.photo} ${p + 1}`}`;
-  const main = slide === 'clip'
-    ? { label: playing ? d.hero.film.pause : d.hero.film.play, icon: playing ? '❚❚' : '▶', act: () => { const v = video.current!; if (playing) v.pause(); else v.play().catch(() => {}); } }
-    : { label: zoom === null ? l.zoom : l.out, icon: zoom === null ? '+' : '−', act: () => (zoom === null ? look(slide as number) : setZoom(null)) };
-  const caption = slide === 'clip' ? l.clip(clip!.date) : typeof slide === 'number' ? photos[slide].caption : '';
+  const caption = slide === 'end' ? '' : photos[slide].caption;
 
   return (
     <div className="look" ref={root}>
@@ -130,10 +121,7 @@ export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Pr
           <ul className="look-track" ref={track} tabIndex={-1} onScroll={(e) => { const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth); if (i !== at) setAt(i); }}>
             {slides.map((s, i) => (
               <li key={s} className="look-slide" inert={i !== at || undefined}>
-                {s === 'clip' ? (
-                  <video ref={video} src={clip!.src} poster={clip!.poster} muted loop playsInline preload="none" disablePictureInPicture aria-label={l.clip(clip!.date)}
-                    onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-                ) : s === 'end' ? (
+                {s === 'end' ? (
                   <div className="look-end">
                     <h2>{l.endH}</h2>
                     <p>{l.endP}</p>
@@ -162,7 +150,11 @@ export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Pr
           {zoom === null && at > 0 && <button type="button" className="look-arrow prev" aria-label={l.prev} onClick={() => go(at - 1)}>←</button>}
           {zoom === null && at < slides.length - 1 && <button type="button" className="look-arrow next" aria-label={l.next} onClick={() => go(at + 1)}>→</button>}
           <div className="look-bar">
-            {slide !== 'end' && <button type="button" className="btn btn-glass" onClick={main.act}><span aria-hidden="true">{main.icon}</span> {main.label}</button>}
+            {slide !== 'end' && (
+              <button type="button" className="btn btn-glass" onClick={() => (zoom === null ? look(slide) : setZoom(null))}>
+                <span aria-hidden="true">{zoom === null ? '+' : '−'}</span> {zoom === null ? l.zoom : l.out}
+              </button>
+            )}
             {zoom !== null && days && <button type="button" className="btn btn-solid" onClick={mark} disabled={marks.length >= MAX_MARKS}>{l.mark}</button>}
             {zoom === null && <span className="look-count">{caption && <b>{caption}</b>}{at + 1} / {slides.length}</span>}
           </div>
@@ -173,16 +165,15 @@ export default function PhotoViewer({ slug, name, photos, clip, days, lang }: Pr
           {slides.map((s, i) => (
             <li key={s}>
               <button type="button" aria-current={i === at || undefined} onClick={() => go(i)}
-                aria-label={s === 'clip' ? l.clip(clip!.date) : s === 'end' ? undefined : alt(s)}>
-                {s === 'end' ? <span className="look-thumb-end">{l.endThumb}</span> : <Image src={s === 'clip' ? clip!.poster : photos[s].src} alt="" fill sizes="96px" />}
-                {s === 'clip' && <span className="look-thumb-play" aria-hidden="true">▶</span>}
-                {typeof s === 'number' && marks.some((m) => m.p === s) && <i aria-hidden="true" />}
+                aria-label={s === 'end' ? undefined : alt(s)}>
+                {s === 'end' ? <span className="look-thumb-end">{l.endThumb}</span> : <Image src={photos[s].src} alt="" fill sizes="96px" />}
+                {marks.some((m) => m.p === s) && <i aria-hidden="true" />}
               </button>
             </li>
           ))}
         </ol>
         <p className="look-hint">
-          {zoom !== null ? l.drag : marks.length && days ? <>{l.marked(marks.length)} <a href="#aeg">{l.endBtn} ↓</a></> : typeof slide === 'number' && l.hint}
+          {zoom !== null ? l.drag : marks.length && days ? <>{l.marked(marks.length)} <a href="#aeg">{l.endBtn} ↓</a></> : slide !== 'end' && l.hint}
         </p>
       </div>
 

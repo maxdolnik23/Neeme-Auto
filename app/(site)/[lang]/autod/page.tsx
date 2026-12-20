@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Inventory from '@/components/Inventory';
 import StockCard from '@/components/StockCard';
 import TradeIn from '@/components/TradeIn';
@@ -40,11 +39,7 @@ export default async function Cars({ params, searchParams }: Props) {
           },
         )}
       />
-      <section className="section page-top cars-top" aria-labelledby="autod-h">
-        {/* The row of cars from the home page film behind the heading. */}
-        <div className="cars-top-bg" data-clear aria-hidden="true">
-          <Image src="/media/lot-row.jpg" alt="" fill priority sizes="100vw" quality={80} />
-        </div>
+      <section className="section page-top" aria-labelledby="autod-h">
         <div className="wrap">
           <div className="sec-head">
             <h1 id="autod-h" className="page-h">

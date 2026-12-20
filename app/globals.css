@@ -381,7 +381,6 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .look-track::-webkit-scrollbar { display: none; }
 /* The photo sits above the button bar, so the controls never cover the car. */
 .look-slide { flex: 0 0 100%; height: 100%; padding-bottom: var(--bar); display: grid; place-items: center; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; container-type: size; }
-.look-slide video { width: 100%; height: 100%; object-fit: contain; }
 .look-frame {
   --ar: 1.3333; position: relative; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); cursor: zoom-in; user-select: none; -webkit-user-select: none;
   transform-origin: calc(var(--x, .5) * 100%) calc(var(--y, .5) * 100%); transition: transform 480ms var(--ease-out), transform-origin 480ms var(--ease-out);
@@ -427,7 +426,6 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .look-strip button[aria-current] { opacity: 1; outline: 2px solid var(--fg); outline-offset: 1px; }
 .look-strip img { object-fit: cover; }
 .look-strip i { position: absolute; right: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgb(0 0 0 / .5); }
-.look-thumb-play { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / .3); }
 .look-thumb-end { display: grid; place-items: center; height: 100%; padding: 4px; font-size: 0.75rem; line-height: 1.15; color: var(--accent); }
 .look-hint { margin-top: 10px; min-height: 1.55em; font-size: 0.875rem; color: var(--fg-60); }
 .look-hint a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
@@ -456,7 +454,8 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
   .look-stage { --z: 3; height: min(80vw + 64px, 72svh); margin: 0 calc(var(--gutter) * -1); border-radius: 0; }
 }
 @media (hover: none) { .look-arrow { display: none; } }
-.stock-card .card-media img { opacity: .55; }
+.stock-card .card-media { box-shadow: inset 0 0 0 1px var(--line); }
+.stock-card .card-media img { object-fit: contain; padding: 0 28%; }
 
 /* ---------- footer ---------- */
 .footer { position: relative; z-index: 3; background: var(--bg); border-top: 1px solid var(--line); padding: 56px 0 40px; }
@@ -737,12 +736,6 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .auto24 td, .auto24 th { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; }
 
 .nf { min-height: 70vh; }
-
-/* ---------- cars page: the home film's car behind the heading ---------- */
-.cars-top-bg { position: absolute; inset: 0 0 auto; z-index: -1; height: min(74vh, 720px); pointer-events: none; }
-.cars-top-bg img { object-fit: cover; object-position: 50% 62%; }
-.cars-top-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 10 11 / .5), rgb(10 10 11 / .1) 30%, rgb(10 10 11 / .35) 70%, var(--bg)); }
-.cars-top .sec-head { min-height: calc(min(74vh, 720px) - clamp(140px, 16vw, 200px) - clamp(40px, 5vw, 72px)); align-items: end; }
 
 /* ---------- admin: pick a pin's label from the equipment list ---------- */
 .pick {

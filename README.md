@@ -87,4 +87,4 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **Visit plan** (`components/VisitPlan.tsx`): what matters on the lot, the marked spots, a day and a time. It becomes a ready message for WhatsApp or the enquiry form. The page never says a time is booked: Neeme confirms it.
 - **Marks** live in the link itself (`lib/look.ts`) and in the visitor's own browser. Nothing is stored on the server. Reordering a car's photos moves old marks.
 - **Days and times** come from the opening hours (`visitDays` in `lib/open.ts`), skipping Sundays, public holidays and the short days before them.
-- **Film of the car:** `clip` in `data/cars.json` (`src`, `poster`, `date`) adds a short film as the second slide. The BMW's is cut from Neeme's lot videos of 18 December 2026. Admin keeps it but can't add one yet.
+- **No lot videos in the listings** (Max, 2026-12-20): a car's page shows only that car's own photos, and the cars page and the auto24 card no longer use stills from the lot film.
