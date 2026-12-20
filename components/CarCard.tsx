@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { eur, km, title, type Car } from '@/lib/car';
+import { eur, fullName, km, title, type Car } from '@/lib/car';
 import { href, t, tv, type Lang } from '@/lib/i18n';
 
 /** Hovering a card swaps the exterior for the first interior photo: a peek inside before the click. */
@@ -12,10 +12,11 @@ export default function CarCard({ car, lang, priority = false, reveal = true, h 
     <Link href={href(lang, `/autod/${car.slug}`)} className={reveal ? 'card rv' : 'card'}>
       <div className="card-media">
         {car.photos[0] && (
-          <Image src={car.photos[0]} alt={`${title(car)} ${car.variant} ${car.year}`} fill sizes="(max-width: 860px) 100vw, 50vw" priority={priority} />
+          <Image src={car.photos[0]} alt={fullName(car)} fill sizes="(max-width: 860px) 100vw, 50vw" priority={priority} unoptimized={car.photos[0].startsWith('http')} />
         )}
+        {!car.photos[0] && <img className="ph" src="/brand/nemm-logo.png" alt="" />}
         {inside && <Image className="inside" src={inside} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />}
-        {car.status === 'sold' && <span className="pill card-tag">{d.sold}</span>}
+        {(car.status === 'sold' || car.arriving) && <span className="pill card-tag">{car.arriving ? d.arriving : d.sold}</span>}
       </div>
       <div className="card-body">
         <H className="card-h">{title(car)} {car.variant}</H>

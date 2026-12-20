@@ -8,7 +8,7 @@ import TradeIn from '@/components/TradeIn';
 import BookingForm from '@/components/BookingForm';
 import { ContactLines, Actions } from '@/components/Contact';
 import { ReviewFigure } from '@/components/Reviews';
-import { activeCars, eur, title } from '@/lib/cars';
+import { activeCars, eur, fullName } from '@/lib/cars';
 import { alternates, href, t, type Lang } from '@/lib/i18n';
 import { dealer, ld } from '@/lib/schema';
 import { GERMANY_ICON } from '@/lib/europe';
@@ -40,7 +40,7 @@ const STILLS = ['sign', 'row', 'wheel', 'paint', 'office'];
 export default async function Home({ params }: Props) {
   const { lang } = await params;
   const d = t(lang), h = d.hero, hm = d.home;
-  const cars = activeCars();
+  const cars = await activeCars();
   const base = siteUrl();
   const now = openState();
 
@@ -50,7 +50,7 @@ export default async function Home({ params }: Props) {
     { '@type': 'FAQPage', inLanguage: lang, mainEntity: hm.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     {
       '@type': 'ItemList', name: hm.carsH,
-      itemListElement: cars.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: base + href(lang, `/autod/${c.slug}`), name: `${title(c)} ${c.variant} ${c.year}, ${eur(c.price)}` })),
+      itemListElement: cars.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: base + href(lang, `/autod/${c.slug}`), name: `${fullName(c)}, ${eur(c.price)}` })),
     },
   );
 
@@ -168,7 +168,7 @@ export default async function Home({ params }: Props) {
             <Actions lang={lang} waText={d.contact.wa} />
             <ContactLines lang={lang} />
           </div>
-          <BookingForm lang={lang} cars={cars.map((c) => ({ value: `${title(c)} ${c.year}`, label: `${title(c)} ${c.variant} ${c.year}` }))} />
+          <BookingForm lang={lang} cars={cars.map((c) => `${fullName(c)}, ${eur(c.price)}`)} />
         </div>
       </section>
     </>

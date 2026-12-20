@@ -1,0 +1,30 @@
+// A cut-down copy of what auto24 sends (2026-12-20). If this passes but the site falls back to one car, auto24 changed its page.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseCar, parseList } from './auto24.ts';
+
+const row = (id: string, make: string, model: string) => `<tr class="vehicles_list_row0"><td><a href="https://www.auto24.ee/api/KEY/details/${id}?language=EST"><img src="x.jpg" /></a></td>
+  <td><span class="-make">${make}</span> <span class="-model">${model}</span> <span class="-engine">2.0 TDI</span> <span class="-kw">90 kW</span></td></tr>`;
+const list = `<table class="vehicles_list">${row('a1', 'Volkswagen', 'Caddy MAXI')}<tr><td class="arriving_vehicles">Saabuvad sõidukid</td></tr>${row('b2', 'Volvo', 'XC60 Momentum 2019')}</table>`;
+const field = (k: string, v: string) => `<tr><td class="name" valign="top">${k}:</td>\n<td class="value">${v}</td></tr>`;
+const page = (kind: string) => `<table class="vehicle_details">${[
+  field('Liik', kind), field('Keretüüp', 'universaal'), field('Esmane reg.', '12/2018'), field('Värvus', 'hall met.'),
+  field('Odomeetri näit', '214&nbsp;000 km<p style="margin: 0px;">hooldusraamat</p>'), field('Hind', '17&nbsp;999&nbsp;EUR<br /><small class="km">sisaldab KM 24%</small>'),
+  field('Eksporthind', '14515'), field('Vedav sild', 'esivedu'), field('Käigukast', 'manuaal 6-KÄIKU'), field('Kütus', 'diisel'),
+  field('Varustus', 'istmete materjal: nahk, valuveljed (18&quot;, VOLVO orig.), ABS pidurid, Garanteerime,et sõiduk läbib ülevaatuse.Autol üks omanik.'),
+  field('Muu', '<br>Eestis arvel, ülevaatus kuni <b>03.2027</b><br>Toodud riigist: <b>Saksamaa</b><br>Sõiduki asukoht: <b>Tartu</b>, Eesti<br>Väga heas korras.<br>Nr.: GG 20'),
+].join('')}</table><td class="images"><div class="vehicleImageDiv0"><a  href="https://img/big/7.jpg" onclick=""><img src="https://img/small/7.jpg" /></a></div>`;
+
+test('auto24: the list gives each car once and knows which are still on their way', () => {
+  assert.deepEqual(parseList(list).map((r) => [r.make, r.model, r.powerKw, r.arriving]), [['Volkswagen', 'Caddy MAXI', 90, false], ['Volvo', 'XC60 Momentum 2019', 90, true]]);
+  assert.throws(() => parseList('<h1>Just a moment...</h1>')); // a block page must not look like an empty lot
+});
+
+test('auto24: an advert becomes a car page, in Neeme’s own words', () => {
+  const c = parseCar(page('maastur'), parseList(list)[1]);
+  assert.equal(c.slug, 'volvo-xc60-momentum-2018-214000-km');
+  assert.deepEqual([c.price, c.vatIncluded, c.mileage, c.year, c.firstReg, c.gearbox, c.body, c.inspectionUntil], [17999, true, 214000, 2018, '2018-12', 'manuaal', 'maastur', '03.2027']);
+  assert.deepEqual(c.equipment, ['Istmete materjal: nahk', 'Valuveljed (18", VOLVO orig.)', 'ABS pidurid']);
+  assert.deepEqual(c.description.split('\n').slice(0, 4), ['Väga heas korras.', 'Garanteerime, et sõiduk läbib ülevaatuse. Autol üks omanik.', 'Eestis arvel', 'Toodud riigist: Saksamaa']);
+  assert.deepEqual([c.photos, c.thumbs], [['https://img/big/7.jpg'], ['https://img/small/7.jpg']]);
+});

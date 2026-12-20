@@ -44,7 +44,7 @@ export default function VisitPlan({ name, days, marks, photos, lang, onShow, onR
           {marks.map((m, n) => (
             <li key={n}>
               <button type="button" className="plan-mark" onClick={() => onShow(m)} aria-label={l.spot(n + 1)} style={{ ['--x' as string]: m.x, ['--y' as string]: m.y }}>
-                <Image src={photos[m.p]} alt="" width={640} height={480} sizes="400px" />
+                <Image src={photos[m.p]} alt="" width={640} height={480} sizes="400px" unoptimized={photos[m.p].startsWith('http')} />
               </button>
               <button type="button" className="plan-x" onClick={() => onRemove(n)} aria-label={`${l.remove}: ${l.spot(n + 1)}`}>×</button>
             </li>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import BookingForm from '@/components/BookingForm';
 import { Actions, ContactLines } from '@/components/Contact';
-import { activeCars, title } from '@/lib/cars';
+import { activeCars, eur, fullName } from '@/lib/cars';
 import { alternates, href, t, type Lang } from '@/lib/i18n';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
 import { SITE, siteUrl } from '@/lib/site';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Contact({ params }: Props) {
   const { lang } = await params;
   const d = t(lang), c = d.contact;
-  const cars = activeCars();
+  const cars = await activeCars();
   return (
     <>
       <script
@@ -40,7 +40,7 @@ export default async function Contact({ params }: Props) {
           </div>
           <div>
             <h2 className="h3">{c.formH}</h2>
-            <BookingForm lang={lang} cars={cars.map((x) => ({ value: `${title(x)} ${x.year}`, label: `${title(x)} ${x.variant} ${x.year}` }))} />
+            <BookingForm lang={lang} cars={cars.map((x) => `${fullName(x)}, ${eur(x.price)}`)} />
           </div>
         </div>
       </section>

@@ -9,6 +9,8 @@ export type Car = {
   slug: string;
   status: 'active' | 'sold';
   demo?: boolean; // stand-in data: never sent to the portals
+  arriving?: boolean; // for sale, but not on the lot yet
+  source?: string; // his auto24 advert, when the car comes from there
   make: string;
   model: string;
   variant: string;
@@ -32,6 +34,7 @@ export type Car = {
   equipment: string[];
   flaws: Flaw[];
   photos: string[]; // exterior / general, first one is the cover
+  thumbs?: string[]; // small versions, in the same order
   tour: TourStop[]; // captioned interior photos with equipment pins, shown after `photos`
   portals: { auto24: boolean; autoportaal: boolean };
   tr?: { ru?: CarTr; en?: CarTr };
@@ -64,6 +67,7 @@ export const fmtDate = (ymd?: string) =>
     : ymd;
 
 export const title = (c: Pick<Car, 'make' | 'model'>) => `${c.make} ${c.model}`;
+export const fullName = (c: Car) => [c.make, c.model, c.variant, c.year].filter(Boolean).join(' ');
 
 /**
  * The car's own words in the page language, falling back to Estonian where there is no translation.

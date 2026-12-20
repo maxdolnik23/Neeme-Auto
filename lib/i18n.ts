@@ -139,7 +139,7 @@ const et = {
     err: 'Saatmine ei õnnestunud. Proovi uuesti või helista +372 501 7223.',
   },
   car: {
-    sold: 'Müüdud', call: 'Helista', offer: 'Küsi pakkumist', whatsapp: 'WhatsApp', mail: 'Kirjuta meile',
+    sold: 'Müüdud', arriving: 'Saabumas', arriveP: 'See auto on alles teel Tartusse. Küsi Neemelt, millal seda vaatama saab tulla.', call: 'Helista', offer: 'Küsi pakkumist', whatsapp: 'WhatsApp', mail: 'Kirjuta meile',
     vatIn: 'Hind sisaldab käibemaksu', vatShort: 'sh käibemaks', inside: 'Istu sisse ↓',
     wa: (name: string) => `Tere! Olen huvitatud autost ${name}. Millal saaksin seda vaatama tulla?`,
     year: 'Aasta', mileage: 'Läbisõit', fuel: 'Kütus', gearbox: 'Käigukast', drive: 'Vedu', power: 'Võimsus', engine: 'Mootor', body: 'Keretüüp', color: 'Värv',
@@ -149,8 +149,8 @@ const et = {
     offerH: 'Küsi', offerHs: 'pakkumist.', offerP: 'Kirjuta meile. Vastame ja helistame tagasi.',
     sideH: 'On huvi või soovid rohkem teada?', sideP: 'Helista Neemele, kirjuta WhatsAppi või e-postile või küsi pakkumist. Auto on näha Võru tn 173, Tartu.',
     saveContact: 'Salvesta Neeme kontakt telefoni',
-    summary: (o: { name: string; year: number; sold: boolean; price: string; km: string; fuel: string; gearbox: string; drive: string; kw: number }) =>
-      `${o.name} (${o.year}) on ${o.sold ? 'müüdud' : `müügis Tartus hinnaga ${o.price}`}. Läbisõit ${o.km}, kütus ${o.fuel}, ${o.gearbox}käigukast, ${o.drive}, võimsus ${o.kw} kW.`,
+    summary: (o: { name: string; year: number; sold: boolean; arriving?: boolean; price: string; km: string; fuel: string; gearbox: string; drive: string; kw: number }) =>
+      `${o.name} (${o.year}) on ${o.sold ? 'müüdud' : o.arriving ? `saabumas Tartusse, hind ${o.price}` : `müügis Tartus hinnaga ${o.price}`}. Läbisõit ${o.km}, kütus ${o.fuel}, ${o.gearbox}käigukast, ${o.drive}, võimsus ${o.kw} kW.`,
   },
   look: {
     viewer: 'fotovaatur', hint: 'Vajuta fotole ja vaata lähemalt.', drag: 'Lohista fotot ja vii ring kohale, mida tahad ise üle vaadata.',
@@ -174,7 +174,6 @@ const et = {
     all: 'Kõik', sortLabel: 'Järjesta', sorts: { new: 'Viimati lisatud', cheap: 'Odavamad enne', dear: 'Kallimad enne', km: 'Väiksem läbisõit', year: 'Uuemad enne' },
     empty: 'Hetkel pole selliseid autosid müügis. Helista ja Neeme annab teada, kui tuleb.',
     stockH: 'Kõik Neeme autod auto24-s', stockP: 'Neeme kuulutused koos hindade ja fotodega. Avaneb uuel lehel.',
-    auto24H: 'Kõik kuulutused auto24-s', auto24P: 'Uued autod jõuavad siia otse Neeme auto24 kuulutustest.',
   },
   partners: {
     h: 'Rohkem autosid', hs: 'ühest kohast.',
@@ -323,7 +322,7 @@ const ru: Dict = {
     err: 'Не удалось отправить. Попробуйте ещё раз или позвоните +372 501 7223.',
   },
   car: {
-    sold: 'Продан', call: 'Позвонить', offer: 'Запросить предложение', whatsapp: 'WhatsApp', mail: 'Написать нам',
+    sold: 'Продан', arriving: 'В пути', arriveP: 'Этот автомобиль ещё в пути в Тарту. Спросите у Нееме, когда его можно будет посмотреть.', call: 'Позвонить', offer: 'Запросить предложение', whatsapp: 'WhatsApp', mail: 'Написать нам',
     vatIn: 'Цена включает НДС', vatShort: 'с НДС', inside: 'Сесть внутрь ↓',
     wa: (name: string) => `Здравствуйте! Меня интересует ${name}. Когда можно приехать посмотреть?`,
     year: 'Год', mileage: 'Пробег', fuel: 'Топливо', gearbox: 'КПП', drive: 'Привод', power: 'Мощность', engine: 'Двигатель', body: 'Кузов', color: 'Цвет',
@@ -334,7 +333,7 @@ const ru: Dict = {
     sideH: 'Интересно или хотите узнать больше?', sideP: 'Позвоните Нееме, напишите в WhatsApp или на e-mail или запросите предложение. Автомобиль можно посмотреть на Võru tn 173, Тарту.',
     saveContact: 'Сохранить контакт Нееме в телефон',
     summary: (o) =>
-      `${o.name} (${o.year}) ${o.sold ? 'продан' : `в продаже в Тарту по цене ${o.price}`}. Пробег ${o.km}, топливо: ${o.fuel}, КПП: ${o.gearbox}, ${o.drive}, мощность ${o.kw} кВт.`,
+      `${o.name} (${o.year}) ${o.sold ? 'продан' : o.arriving ? `скоро поступит в Тарту, цена ${o.price}` : `в продаже в Тарту по цене ${o.price}`}. Пробег ${o.km}, топливо: ${o.fuel}, КПП: ${o.gearbox}, ${o.drive}, мощность ${o.kw} кВт.`,
   },
   look: {
     viewer: 'просмотр фото', hint: 'Нажмите на фото, чтобы рассмотреть ближе.', drag: 'Двигайте фото и наведите круг на то, что хотите проверить сами.',
@@ -358,7 +357,6 @@ const ru: Dict = {
     all: 'Все', sortLabel: 'Сортировка', sorts: { new: 'Недавно добавленные', cheap: 'Сначала дешевле', dear: 'Сначала дороже', km: 'Меньший пробег', year: 'Сначала новее' },
     empty: 'Сейчас таких автомобилей нет. Позвоните, и Нееме сообщит, когда появятся.',
     stockH: 'Все автомобили Нееме на auto24', stockP: 'Объявления Нееме с ценами и фото. Откроется в новой вкладке.',
-    auto24H: 'Все объявления на auto24', auto24P: 'Новые автомобили попадают сюда прямо из объявлений Нееме на auto24.',
   },
   partners: {
     h: 'Больше автомобилей', hs: 'в одном месте.',
@@ -504,7 +502,7 @@ const en: Dict = {
     err: 'Sending failed. Try again or call +372 501 7223.',
   },
   car: {
-    sold: 'Sold', call: 'Call', offer: 'Ask for an offer', whatsapp: 'WhatsApp', mail: 'Email us',
+    sold: 'Sold', arriving: 'Arriving soon', arriveP: 'This car is still on its way to Tartu. Ask Neeme when you can come and see it.', call: 'Call', offer: 'Ask for an offer', whatsapp: 'WhatsApp', mail: 'Email us',
     vatIn: 'Price includes VAT', vatShort: 'incl. VAT', inside: 'Sit inside ↓',
     wa: (name: string) => `Hi! I’m interested in the ${name}. When could I come and see it?`,
     year: 'Year', mileage: 'Mileage', fuel: 'Fuel', gearbox: 'Gearbox', drive: 'Drive', power: 'Power', engine: 'Engine', body: 'Body type', color: 'Colour',
@@ -515,7 +513,7 @@ const en: Dict = {
     sideH: 'Interested or want to know more?', sideP: 'Call Neeme, message on WhatsApp, email us or ask for an offer. The car can be seen at Võru tn 173, Tartu.',
     saveContact: 'Save Neeme’s contact to your phone',
     summary: (o) =>
-      `The ${o.name} (${o.year}) is ${o.sold ? 'sold' : `for sale in Tartu at ${o.price}`}. Mileage ${o.km}, ${o.fuel}, ${o.gearbox} gearbox, ${o.drive}, ${o.kw} kW.`,
+      `The ${o.name} (${o.year}) is ${o.sold ? 'sold' : o.arriving ? `on its way to Tartu, priced at ${o.price}` : `for sale in Tartu at ${o.price}`}. Mileage ${o.km}, ${o.fuel}, ${o.gearbox} gearbox, ${o.drive}, ${o.kw} kW.`,
   },
   look: {
     viewer: 'photo viewer', hint: 'Tap a photo to look closer.', drag: 'Drag the photo to put the ring on what you want to check yourself.',
@@ -539,7 +537,6 @@ const en: Dict = {
     all: 'All', sortLabel: 'Sort', sorts: { new: 'Recently added', cheap: 'Lowest price', dear: 'Highest price', km: 'Lowest mileage', year: 'Newest first' },
     empty: 'No cars like that right now. Call and Neeme will let you know when one arrives.',
     stockH: 'All of Neeme’s cars on auto24', stockP: 'Neeme’s listings with prices and photos. Opens in a new tab.',
-    auto24H: 'All listings on auto24', auto24P: 'New cars arrive here straight from Neeme’s auto24 listings.',
   },
   partners: {
     h: 'More cars', hs: 'in one place.',

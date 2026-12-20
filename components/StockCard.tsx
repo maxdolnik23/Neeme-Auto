@@ -1,13 +1,13 @@
 import { t, type Lang } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
 
-/** The rest of Neeme's stock, one click away on his own auto24 page, until the listings arrive here by themselves (AUTO24_API_KEY). */
+/** Neeme's whole stock on his own auto24 page. Shows when the site has fewer than four cars, e.g. while auto24 can't be read. */
 export default function StockCard({ lang }: { lang: Lang }) {
   const c = t(lang).cars;
   return (
     <a className="card stock-card" href={SITE.auto24Url} target="_blank" rel="noopener">
       <div className="card-media">
-        <img src="/brand/nemm-logo.png" alt="" />
+        <img className="ph" src="/brand/nemm-logo.png" alt="" />
       </div>
       <div className="card-body">
         <p className="card-h">{c.stockH} <span className="arrow" aria-hidden="true">↗</span></p>

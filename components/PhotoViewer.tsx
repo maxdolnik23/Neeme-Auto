@@ -6,8 +6,8 @@ import { t, type Lang } from '@/lib/i18n';
 import { MAX_MARKS, decodeMarks, encodeMarks, type Mark } from '@/lib/look';
 import VisitPlan, { type Day } from './VisitPlan';
 
-export type Photo = { src: string; caption?: string; pins?: Hotspot[] };
-type Props = { slug: string; name: string; photos: Photo[]; days: Day[] | null; lang: Lang };
+export type Photo = { src: string; thumb?: string; caption?: string; pins?: Hotspot[] };
+type Props = { slug: string; name: string; ask: string; photos: Photo[]; days: Day[] | null; lang: Lang };
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -17,7 +17,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  * The marks fill the visit plan beside the photos and go to Neeme as a link. Works with plain photos, captions are optional.
  * `days` is null for a sold car: photos only, no plan.
  */
-export default function PhotoViewer({ slug, name, photos, days, lang }: Props) {
+export default function PhotoViewer({ slug, name, ask, photos, days, lang }: Props) {
   const d = t(lang), l = d.look;
   // Slides in order: the photos, then what only a visit can answer.
   const slides: (number | 'end')[] = [...photos.keys(), ...(days ? (['end'] as const) : [])];
@@ -130,7 +130,7 @@ export default function PhotoViewer({ slug, name, photos, days, lang }: Props) {
                 ) : (
                   <div className="look-frame" ref={(el) => { frames.current[s] = el; }} onClick={(e) => tap(e, s)}
                     onPointerDown={(e) => down(e, s)} onPointerMove={(e) => move(e, s)} onPointerUp={() => up(s)} onPointerCancel={() => up(s)}>
-                    <Image src={photos[s].src} alt={alt(s)} fill draggable={false} priority={s === 0} loading={s === 0 ? undefined : Math.abs(i - at) < 2 ? 'eager' : 'lazy'}
+                    <Image src={photos[s].src} alt={alt(s)} fill draggable={false} unoptimized={photos[s].src.startsWith('http')} priority={s === 0} loading={s === 0 ? undefined : Math.abs(i - at) < 2 ? 'eager' : 'lazy'}
                       sizes={zoom === s ? '1600px' : '(max-width: 1000px) 100vw, 900px'}
                       onLoad={(e) => e.currentTarget.parentElement?.style.setProperty('--ar', String(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight))} />
                     {photos[s].pins?.map((h) => (
@@ -166,7 +166,7 @@ export default function PhotoViewer({ slug, name, photos, days, lang }: Props) {
             <li key={s}>
               <button type="button" aria-current={i === at || undefined} onClick={() => go(i)}
                 aria-label={s === 'end' ? undefined : alt(s)}>
-                {s === 'end' ? <span className="look-thumb-end">{l.endThumb}</span> : <Image src={photos[s].src} alt="" fill sizes="96px" />}
+                {s === 'end' ? <span className="look-thumb-end">{l.endThumb}</span> : <Image src={photos[s].thumb ?? photos[s].src} alt="" fill sizes="96px" unoptimized={!!photos[s].thumb} />}
                 {marks.some((m) => m.p === s) && <i aria-hidden="true" />}
               </button>
             </li>
@@ -178,7 +178,7 @@ export default function PhotoViewer({ slug, name, photos, days, lang }: Props) {
       </div>
 
       {days && (
-        <VisitPlan name={name} days={days} marks={marks} photos={photos.map((p) => p.src)} lang={lang}
+        <VisitPlan name={ask} days={days} marks={marks} photos={photos.map((p) => p.src)} lang={lang}
           onShow={(m) => { look(m.p, m.x, m.y); root.current!.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' }); }}
           onRemove={(n) => setMarks(marks.filter((_, i) => i !== n))} />
       )}

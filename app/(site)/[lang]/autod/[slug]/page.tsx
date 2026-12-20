@@ -6,7 +6,7 @@ import BookingForm from '@/components/BookingForm';
 import CarCard from '@/components/CarCard';
 import TradeIn from '@/components/TradeIn';
 import { Actions } from '@/components/Contact';
-import { activeCars, carText, eur, fmtDate, fmtMonth, getCar, km, title } from '@/lib/cars';
+import { activeCars, carText, eur, fmtDate, fmtMonth, fullName, getCar, km, title } from '@/lib/cars';
 import { DATE_LOCALE, alternates, href, t, tv, type Lang } from '@/lib/i18n';
 import { visitDays } from '@/lib/open';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
@@ -17,9 +17,9 @@ type Props = { params: Promise<{ lang: Lang; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  const car = getCar(slug);
+  const car = await getCar(slug, lang);
   if (!car) return { title: t(lang).meta.notFound, robots: { index: false } };
-  const name = `${title(car)} ${car.variant} ${car.year}`.replace(/\s+/g, ' ');
+  const name = fullName(car);
   const tail = { et: 'Tartu', ru: 'Тарту', en: 'Tartu' }[lang];
   const desc = {
     et: `${name}: ${car.fuel}, ${car.gearbox}, ${car.drive}, ${km(car.mileage)}, ${eur(car.price)}. Fotod ja andmed. Vaata Võru tn 173, Tartu, või küsi pakkumist.`,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CarPage({ params }: Props) {
   const { lang, slug } = await params;
-  const car = getCar(slug);
+  const car = await getCar(slug, lang);
   if (!car) notFound();
   const d = t(lang), c = d.car;
   const base = siteUrl();
@@ -47,13 +47,13 @@ export default async function CarPage({ params }: Props) {
   const allPhotos = [...car.photos, ...car.tour.map((s) => s.src)];
   const txt = carText(car, lang);
   const day = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(DATE_LOCALE[lang], { ...o, timeZone: 'UTC' });
-  const updated = new Date(car.updatedAt).toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+  const updated = car.updatedAt && new Date(car.updatedAt).toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
   // One self-contained, fact-dense paragraph near the top: the passage search snippets and AI answers quote.
   const summary = c.summary({
-    name, year: car.year, sold: car.status === 'sold', price: eur(car.price), km: km(car.mileage),
+    name, year: car.year, sold: car.status === 'sold', arriving: car.arriving, price: eur(car.price), km: km(car.mileage),
     fuel: tv(lang, car.fuel), gearbox: tv(lang, car.gearbox), drive: tv(lang, car.drive), kw: car.powerKw,
   });
-  const similar = activeCars()
+  const similar = (await activeCars())
     .filter((x) => x.id !== car.id)
     .sort((a, b) => Math.abs(a.price - car.price) - Math.abs(b.price - car.price))
     .slice(0, 2);
@@ -76,21 +76,21 @@ export default async function CarPage({ params }: Props) {
       vehicleEngine: { '@type': 'EngineSpecification', name: car.engine, enginePower: { '@type': 'QuantitativeValue', value: car.powerKw, unitCode: 'KWT' } },
       ...(car.vin && { vehicleIdentificationNumber: car.vin }),
       itemCondition: 'https://schema.org/UsedCondition',
-      image: allPhotos.map((p) => base + p),
+      image: allPhotos.map((p) => new URL(p, base).href),
       description: txt.description || summary,
       offers: {
         '@type': 'Offer',
         url,
         price: car.price,
         priceCurrency: 'EUR',
-        availability: car.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+        availability: `https://schema.org/${car.status === 'sold' ? 'SoldOut' : car.arriving ? 'PreOrder' : 'InStock'}`,
         itemCondition: 'https://schema.org/UsedCondition',
         seller: { '@id': `${base}/#dealer` },
         ...(car.vatIncluded && { priceSpecification: { '@type': 'UnitPriceSpecification', price: car.price, priceCurrency: 'EUR', valueAddedTaxIncluded: true } }),
       },
     },
     dealer(lang),
-    { '@type': 'WebPage', url, name: `${name} ${car.year}`, datePublished: car.createdAt, dateModified: car.updatedAt, inLanguage: lang, primaryImageOfPage: car.photos[0] ? base + car.photos[0] : undefined },
+    { '@type': 'WebPage', url, name: `${name} ${car.year}`, ...(car.updatedAt && { datePublished: car.createdAt, dateModified: car.updatedAt }), inLanguage: lang, primaryImageOfPage: car.photos[0] ? new URL(car.photos[0], base).href : undefined },
     breadcrumb([[d.nav.home, href(lang)], [d.nav.cars, href(lang, '/autod')], [`${name} ${car.year}`, href(lang, path)]]),
   );
 
@@ -112,7 +112,8 @@ export default async function CarPage({ params }: Props) {
     [c.vin, car.vin],
     [c.price, eur(car.price)],
   ];
-  const waText = c.wa(`${name} ${car.year}`);
+  const ask = `${fullName(car)}, ${eur(car.price)}`; // with the price: he can have two of the same model
+  const waText = c.wa(ask);
 
   return (
     <>
@@ -128,13 +129,14 @@ export default async function CarPage({ params }: Props) {
           <div>
             <p className="price">{car.status === 'sold' ? c.sold : eur(car.price)}</p>
             {car.vatIncluded && <p className="vat">{c.vatIn}</p>}
+            {car.arriving && <p className="pill on">{c.arriving}</p>}
           </div>
         </div>
         {allPhotos.length > 0 && (
           <PhotoViewer
-            slug={car.slug} name={`${name} ${car.year}`} lang={lang}
-            photos={[...car.photos.map((src) => ({ src })), ...txt.tour.map((s) => ({ src: s.src, caption: s.caption, pins: s.hotspots }))]}
-            days={car.status === 'sold' ? null : visitDays().map((v) => ({
+            slug={car.slug} name={fullName(car)} ask={ask} lang={lang}
+            photos={[...car.photos.map((src, i) => ({ src, thumb: car.thumbs?.[i] })), ...txt.tour.map((s) => ({ src: s.src, caption: s.caption, pins: s.hotspots }))]}
+            days={car.status === 'sold' || car.arriving ? null : visitDays().map((v) => ({
               label: day(v.iso, { weekday: 'short', day: 'numeric', month: 'numeric' }),
               long: day(v.iso, { weekday: 'long', day: 'numeric', month: 'long' }),
               times: v.times,
@@ -157,7 +159,7 @@ export default async function CarPage({ params }: Props) {
           <div>
             <nav className="crumbs label" aria-label={c.crumbs}>
               <Link href={href(lang, '/autod')}>{d.nav.cars}</Link><span aria-hidden="true">/</span><span>{title(car)}</span>
-              <span style={{ marginLeft: 'auto' }}>{c.updated} <time dateTime={car.updatedAt}>{updated}</time></span>
+              {updated && <span style={{ marginLeft: 'auto' }}>{c.updated} <time dateTime={car.updatedAt}>{updated}</time></span>}
             </nav>
             {txt.description && (
               <>
@@ -183,8 +185,8 @@ export default async function CarPage({ params }: Props) {
             <p className="side-price">{eur(car.price)}</p>
             {car.vatIncluded && <p className="vat">{c.vatIn}</p>}
             <h2 className="side-h">{c.sideH}</h2>
-            <p className="muted">{c.sideP}</p>
-            <Actions lang={lang} waText={waText} mailSubject={`${name} ${car.year}`} offerHref="#pakkumine" />
+            <p className="muted">{car.arriving ? c.arriveP : c.sideP}</p>
+            <Actions lang={lang} waText={waText} mailSubject={ask} offerHref="#pakkumine" />
             <a className="vcard-link" href="/neeme-pastik.vcf" download>{c.saveContact} <span aria-hidden="true">↓</span></a>
           </aside>
         </div>
@@ -207,7 +209,7 @@ export default async function CarPage({ params }: Props) {
             </h2>
             <p className="muted" style={{ maxWidth: 420 }}>{c.offerP}</p>
           </div>
-          <BookingForm lang={lang} cars={[{ value: `${name} ${car.year}`, label: `${name} ${car.year}` }]} preselect={`${name} ${car.year}`} />
+          <BookingForm lang={lang} cars={[ask]} preselect={ask} />
         </div>
       </section>
 

@@ -1,11 +1,11 @@
-import { activeCars, eur, km, title } from '@/lib/cars';
+import { activeCars, eur, fullName, km } from '@/lib/cars';
 import { articles } from '@/lib/blog';
 import { PARTNERS, SITE, siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
 // Plain-text summary for AI assistants (llms.txt convention): who sells, where, how to reach them, and the live stock.
-export function GET() {
+export async function GET() {
   const base = siteUrl();
   const lines = [
     `# ${SITE.name} (${SITE.legalName})`,
@@ -20,8 +20,8 @@ export function GET() {
     `- Partners: ${PARTNERS.map((p) => `${p.name} (${p.url})${p.address ? ', same lot' : ', scrap-car collection'}`).join('; ')}`,
     '',
     '## Cars for sale now',
-    ...activeCars().map(
-      (c) => `- [${title(c)} ${c.variant} (${c.year})](${base}/autod/${c.slug}): ${eur(c.price)}, ${km(c.mileage)}, ${c.fuel}, ${c.gearbox}, ${c.drive}`,
+    ...(await activeCars()).map(
+      (c) => `- [${fullName(c)}](${base}/autod/${c.slug}): ${eur(c.price)}, ${km(c.mileage)}, ${c.fuel}, ${c.gearbox}, ${c.drive}${c.arriving ? ' (arriving soon, not on the lot yet)' : ''}`,
     ),
     '',
     '## Articles (Estonian; English versions under /en/blogi, Russian under /ru/blogi)',

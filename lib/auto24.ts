@@ -1,29 +1,95 @@
+import { eur, slugify, type Car } from './car.ts';
+import { SITE } from './site.ts';
+
 /**
- * auto24 → nemm.ee. auto24 gives each dealer an API key for showing their own auto24 listings on their own website
- * (the same mechanism as https://www.auto24.ee/api/auto24API.js, which other Tartu dealers use). This fetches that
- * HTML on the server instead of in the browser, so Google sees the listings as part of our page.
- *
- * Needs AUTO24_API_KEY: Neeme gets it from his auto24 dealer account / AllePal support. Without it nothing is shown.
- * `q` is the widget's own navigation (?auto24=… in our URL), e.g. a listing's detail view.
- * ponytail: the HTML is shown as auto24 sends it (scripts stripped, our CSS on top). Map it into our own car cards
- * once the real output is visible with Neeme's key.
+ * Neeme's stock, read from the feed auto24 gives him for his own website: the page behind "Sõidukid" on the old nemm.ee
+ * (SITE.auto24Url forwards to it). He posts a car on auto24 and it shows up here. Only this feed is read, never
+ * auto24's public pages, which their terms forbid. Photos load straight from auto24, nothing is copied.
+ * Every function throws when the answer isn't the feed, so a hiccup never looks like an empty lot (see lib/cars.ts).
  */
-export async function auto24Listings(q = ''): Promise<string | null> {
-  const key = process.env.AUTO24_API_KEY;
-  if (!key || !/^[0-9a-f]{32}$/i.test(key)) return null;
-  const safeQ = /^[\w\-/.=&?%]*$/.test(q) ? q : '';
-  try {
-    // Same URL the official widget builds: its own script URL + key + query.
-    const res = await fetch(`https://www.auto24.ee/api/auto24API.js${key}${safeQ}`, {
-      headers: { referer: process.env.SITE_URL || 'https://nemm.ee/' },
-      next: { revalidate: 900 }, // new listings show up within 15 minutes
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    return (await res.text())
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/\son\w+="[^"]*"/gi, '');
-  } catch {
-    return null;
-  }
+type Row = { url: string; make: string; model: string; engine: string; powerKw: number; arriving: boolean };
+
+const text = (h = '') =>
+  h.replace(/<br\s*\/?>|<p[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const num = (s = '') => Number(s.replace(/\D/g, ''));
+const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// Neeme's words stay as they are, only the missing space after a comma or full stop is added.
+const tidy = (s: string) => s.replace(/\s+(?=[.,!])/g, '').replace(/([.,!])(?=\p{L})/gu, '$1 ').replace(/(\p{L}[.!])(?=\d)/gu, '$1 ').replace(/\s+/g, ' ').replace(/,$/, '').trim();
+
+export function parseList(html: string): Row[] {
+  if (!html.includes('class="vehicles_list"')) throw new Error('auto24: no car list in the answer');
+  const soon = html.indexOf('class="arriving_vehicles"'); // "Saabuvad sõidukid": every row below this heading
+  return [...html.matchAll(/<tr class="vehicles_list_row\d">([\s\S]*?)<\/tr>/g)].flatMap((m) => {
+    const span = (c: string) => text(m[1].match(new RegExp(`<span class="-${c}">([^<]*)`))?.[1]);
+    const url = text(m[1].match(/href="(https:\/\/www\.auto24\.ee\/api\/\w+\/details\/[^"]+)"/)?.[1]);
+    return url ? [{ url, make: span('make'), model: span('model'), engine: span('engine'), powerKw: num(span('kw')), arriving: soon > -1 && m.index > soon }] : [];
+  });
+}
+
+function fields(html: string) {
+  const table = html.slice(html.indexOf('class="vehicle_details"'), html.indexOf('class="images"'));
+  const rows = [...table.matchAll(/<td class="name"[^>]*>([\s\S]*?)<\/td>\s*<td class="value[^"]*"[^>]*>([\s\S]*?)<\/td>/g)];
+  if (!rows.length) throw new Error('auto24: no car details in the answer');
+  return Object.fromEntries(rows.map((m) => [text(m[1]).replace(/:$/, ''), text(m[2])]));
+}
+
+/** The equipment list, then whatever Neeme typed after it: that starts at the first item that reads like a sentence. */
+function equipment(raw: string) {
+  const items = raw.split(/,\s+(?![^(]*\))/).map((s) => s.trim()).filter(Boolean);
+  const end = items.findIndex((s) => /[.!]/.test(s.replace(/\([^)]*\)/g, '')));
+  return { list: items.slice(0, end < 0 ? undefined : end).map((s) => upper(s.replace(/,$/, ''))), rest: end < 0 ? '' : tidy(items.slice(end).join(', ')) };
+}
+
+export function parseCar(html: string, row: Row): Car {
+  const f = fields(html);
+  const [month, year] = f['Esmane reg.'].includes('/') ? f['Esmane reg.'].split('/') : ['', f['Esmane reg.']];
+  const price = [...f['Hind'].matchAll(/(\d[\d ]*) EUR/g)].at(-1)?.[1]; // the last one: a reduced price follows the old one
+  const photos = [...html.matchAll(/class="vehicleImageDiv\d"><a\s+href="(https:[^"]+)"[\s\S]*?<img src="(https:[^"]+)"/g)];
+  const { list, rest } = equipment(f['Varustus'] ?? '');
+  const model = row.model.replace(/\s+(19|20)\d\d$/, ''); // the page adds the year itself
+  const mileage = num(f['Odomeetri näit'].split('\n')[0]);
+
+  // "Muu": his own sentences first, then the standard lines. The stock number and the lot's address are not for buyers.
+  const lines = (f['Muu'] ?? '').split('\n').map((s) => tidy(s.replace(/,?\s*ülevaatus kuni [\d.]+/, '').replace(/^Garantii kehtib kuni/, 'Garantii:')))
+    .filter((s) => s && !/^(Nr\.|Sõiduki asukoht)/.test(s));
+  const standard = /^(Eestis arvel|Toodud riigist|Garantii:|Vahetuse võimalus|Komisjonimüük)/;
+  const description = [
+    ...lines.filter((s) => !standard.test(s)), rest, ...lines.filter((s) => standard.test(s)),
+    f['Eksporthind'] && `Eksporthind: ${eur(num(f['Eksporthind']))}`,
+  ].filter(Boolean).join('\n');
+
+  return {
+    id: row.url.match(/details\/(\w+)/)![1], slug: slugify(`${row.make} ${model} ${year} ${mileage} km`), status: 'active', arriving: row.arriving, source: row.url,
+    make: row.make, model, variant: '', engine: row.engine, powerKw: row.powerKw,
+    year: Number(year), firstReg: month ? `${year}-${month}` : '', mileage,
+    fuel: f['Kütus'], gearbox: f['Käigukast'].split(' ')[0], drive: f['Vedav sild'] ?? '', color: f['Värvus'] ?? '',
+    body: f['Liik'] === 'maastur' ? 'maastur' : /kaubik/.test(f['Keretüüp']) ? 'kaubik' : f['Keretüüp'],
+    price: num(price), vatIncluded: /sisaldab KM/.test(f['Hind']), carTax: 0,
+    inspectionUntil: f['Muu']?.match(/ülevaatus kuni ([\d.]+\d)/)?.[1],
+    description, equipment: list, flaws: [], tour: [],
+    photos: photos.map((m) => m[1]), thumbs: photos.map((m) => m[2]),
+    portals: { auto24: false, autoportaal: false }, createdAt: '', updatedAt: '', // the feed has no dates, so the page shows none
+  };
+}
+
+async function get(url: string) {
+  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+  if (!res.ok) throw new Error(`auto24: ${res.status}`);
+  return res.text();
+}
+
+/** Newest first (photo numbers only go up), cars that are still on their way last. */
+export async function auto24Cars(): Promise<Car[]> {
+  const rows = parseList(await get(SITE.auto24Url));
+  const cars = await Promise.all(rows.map(async (r) => parseCar(await get(r.url), r)));
+  const newest = (c: Car) => Math.max(0, ...c.photos.map((p) => num(p.split('/').at(-1))));
+  return cars.filter((c) => c.price && c.year).sort((a, b) => Number(a.arriving) - Number(b.arriving) || newest(b) - newest(a));
+}
+
+/** auto24 translates the colour and the equipment itself; what Neeme typed stays Estonian. `n` = length of the Estonian list. */
+export async function auto24Words(source: string, lang: 'ru' | 'en', n: number) {
+  const f = fields(await get(source.replace('language=EST', lang === 'ru' ? 'language=RUS' : 'language=ENG')));
+  const items = (f['Оборудование'] ?? f['Equipment'] ?? '').split(/,\s+(?![^(]*\))/).map((s) => upper(s.trim()));
+  return { color: f['Цвет'] ?? f['Color'] ?? '', equipment: items.length >= n ? items.slice(0, n) : [] };
 }

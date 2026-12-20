@@ -2,10 +2,8 @@
 import { useState } from 'react';
 import { t, type Lang } from '@/lib/i18n';
 
-type Option = { value: string; label: string };
-
 /** "Küsi pakkumist" / contact form. Goes to /api/leads; n8n emails the visitor and Neeme. */
-export default function BookingForm({ lang, cars, preselect = '' }: { lang: Lang; cars: Option[]; preselect?: string }) {
+export default function BookingForm({ lang, cars, preselect = '' }: { lang: Lang; cars: string[]; preselect?: string }) {
   const d = t(lang).form;
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -47,7 +45,7 @@ export default function BookingForm({ lang, cars, preselect = '' }: { lang: Lang
         <span>{d.car}</span>
         <select className="input" name="car" defaultValue={preselect}>
           <option value="">{d.general}</option>
-          {cars.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+          {cars.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
       <label className="field full">

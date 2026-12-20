@@ -2,28 +2,26 @@ import type { Metadata } from 'next';
 import Inventory from '@/components/Inventory';
 import StockCard from '@/components/StockCard';
 import TradeIn from '@/components/TradeIn';
-import { activeCars, eur, title } from '@/lib/cars';
-import { auto24Listings } from '@/lib/auto24';
+import { activeCars, eur, fullName } from '@/lib/cars';
 import { alternates, href, t, type Lang } from '@/lib/i18n';
 import { breadcrumb, dealer, ld } from '@/lib/schema';
 import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
-type Props = { params: Promise<{ lang: Lang }>; searchParams: Promise<{ auto24?: string }> };
+type Props = { params: Promise<{ lang: Lang }> };
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const d = t(lang).meta;
-  // A listing opened inside the auto24 block is the same page with a query: keep one canonical, don't index variants.
-  const sub = !!(await searchParams).auto24;
-  return { title: d.carsTitle, description: d.carsDesc, alternates: alternates(lang, '/autod'), ...(sub && { robots: { index: false, follow: true } }) };
+  return { title: d.carsTitle, description: d.carsDesc, alternates: alternates(lang, '/autod') };
 }
 
-export default async function Cars({ params, searchParams }: Props) {
+export default async function Cars({ params }: Props) {
   const { lang } = await params;
   const d = t(lang), c = d.cars;
-  const cars = activeCars();
-  const a24 = await auto24Listings((await searchParams).auto24 || '');
+  const cars = await activeCars();
+  // The list runs in the browser: send it what a card shows, not every car's full text.
+  const cards = cars.map((x) => ({ ...x, description: '', equipment: [], photos: x.photos.slice(0, 1), thumbs: [], tour: x.tour.slice(0, 1), tr: undefined, source: undefined }));
   const base = siteUrl();
 
   return (
@@ -35,7 +33,7 @@ export default async function Cars({ params, searchParams }: Props) {
           breadcrumb([[d.nav.home, href(lang)], [d.nav.cars, href(lang, '/autod')]]),
           {
             '@type': 'ItemList', name: d.meta.carsTitle,
-            itemListElement: cars.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: base + href(lang, `/autod/${x.slug}`), name: `${title(x)} ${x.variant} ${x.year}, ${eur(x.price)}` })),
+            itemListElement: cars.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: base + href(lang, `/autod/${x.slug}`), name: `${fullName(x)}, ${eur(x.price)}` })),
           },
         )}
       />
@@ -46,21 +44,9 @@ export default async function Cars({ params, searchParams }: Props) {
               {c.h} <span className="serif">{c.hs}</span><sup>{cars.length}</sup>
             </h1>
           </div>
-          <Inventory cars={cars} lang={lang}>{!a24 && <StockCard lang={lang} />}</Inventory>
+          <Inventory cars={cards} lang={lang}>{cars.length < 4 && <StockCard lang={lang} />}</Inventory>
         </div>
       </section>
-
-      {a24 && (
-        <section className="section sheet" aria-labelledby="auto24-h">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="auto24-h">{c.auto24H}</h2>
-              <p className="muted" style={{ maxWidth: 340 }}>{c.auto24P}</p>
-            </div>
-            <div id="auto24Content" className="auto24" dangerouslySetInnerHTML={{ __html: a24 }} />
-          </div>
-        </section>
-      )}
 
       <TradeIn lang={lang} />
     </>

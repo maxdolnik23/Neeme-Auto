@@ -21,11 +21,11 @@ The website is the one place cars get entered. Each portal reads its feed URL on
 
 Adding a car, changing its price, marking it sold or unticking a portal changes the feed immediately. Cars flagged `demo` are never sent. Once each portal sends its import spec, map the field names in `lib/feed.ts`.
 
-Syncing the other way (a listing made on auto24 showing up here) needs auto24's agreement. Autoportaal forbids pulling data from its pages without one.
+The other way (an advert made on auto24 showing up here) works through Neeme's own auto24 feed, see "Where the cars come from". Autoportaal forbids pulling data from its pages without an agreement.
 
 ## Before launch
 
-1. Add Neeme's real stock: either set `AUTO24_API_KEY` (his auto24 dealer key) or add each car in admin with his original photos. Any photo shape works. The only car in `data/cars.json` is his BMW 530 Touring, built from his own auto24 listing; its photos carry auto24's watermark, so swap in his originals and untick `demo`.
+1. Stock comes from Neeme's auto24 adverts by itself (see "Where the cars come from"). Its photos carry auto24's watermark; for a car without it, add the car in admin with his original photos.
 2. Fill in `lib/site.ts`: phone, email, street address, opening hours, and `sameAs` links (Google Business Profile, auto24/autoportaal seller pages, social profiles).
 3. Have Neeme read the FAQ in `app/page.tsx` and the feature copy.
 4. Set `SITE_URL`, `ADMIN_PASSWORD`, `INDEXNOW_KEY` (any random 32-character string) and `N8N_LEADS_WEBHOOK` on the server.
@@ -43,7 +43,7 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 - **Trade-in form:** name, phone, email and plate are required; photos are optional. Photos are saved to `data/tradein/<lead id>/` and served to the admin at `/api/admin/tradein/<id>/<file>`.
 - **Removed:** the leasing calculator and the down payment.
 - **Reviews:** real Google quotes in `lib/google-reviews.ts`. The profile average (3.7 from 60 reviews) is not shown.
-- **auto24 → site:** set `AUTO24_API_KEY` (Neeme's dealer key from auto24) and `/autod` shows his auto24 listings, rendered on the server (`lib/auto24.ts`). Its output format hasn't been seen yet.
+- **auto24 → site:** on since 2026-12-20, see "Where the cars come from".
 - **Logo:** `public/brand/nemm-logo.png`, cut from Neeme's original artwork (white, red centre). Replace it with the vector original when Neeme sends it.
 - **Lighthouse (production build, mobile, re-measured 2026-12-10):** accessibility, best practices and SEO score 100 on all 7 pages measured (/, /ru, /autod, the BMW page, /meist, an English article, /ru/kontakt). Performance is 100 on /, /ru and /autod after the font fix (LCP 1.1–1.9 s) and was 100 on the other four pages before it. Only Latin fonts are preloaded; Cyrillic and Latin Extended load when a page needs them. Preloading all 12 font files had pushed the /autod LCP to 4.1 s.
 
@@ -81,10 +81,23 @@ Built from Neeme's feedback document (on the nemm.lovable.app demo), keeping thi
 
 ## Sixth round (2026-12-20): only real cars, and photos that lead to a visit
 
-- **Stock:** the four invented cars are gone. What's left is Neeme's BMW 530 and a card linking to his own auto24 page (`SITE.auto24Url`). With fewer than four cars the home page shows them standing still, since one car rolling past four times looks like four cars. The auto24 card disappears from `/autod` once `AUTO24_API_KEY` works.
-- **Don't copy listings from auto24 or autoportaal:** auto24's terms (3.6, 9.6) forbid automated requests and copying without written consent.
+- **Stock:** the four invented cars are gone. With fewer than four cars the home page shows them standing still, since one car rolling past four times looks like four cars.
+- **Don't copy listings from auto24's or autoportaal's public pages:** auto24's terms (3.6, 9.6) forbid automated requests and copying without written consent. Only Neeme's own feed is read.
 - **Photo viewer** (`components/PhotoViewer.tsx`) replaces the full-screen photo, the scroll tour and the gallery grid. Swipe, arrow keys or thumbnails; tap to look closer; drag so the ring sits on a detail; "Tahan seda kohapeal näha" marks it. Captions and equipment pins from the old tour still show. Plain, uncaptioned photos work.
 - **Visit plan** (`components/VisitPlan.tsx`): what matters on the lot, the marked spots, a day and a time. It becomes a ready message for WhatsApp or the enquiry form. The page never says a time is booked: Neeme confirms it.
 - **Marks** live in the link itself (`lib/look.ts`) and in the visitor's own browser. Nothing is stored on the server. Reordering a car's photos moves old marks.
 - **Days and times** come from the opening hours (`visitDays` in `lib/open.ts`), skipping Sundays, public holidays and the short days before them.
 - **No lot videos in the listings** (Max, 2026-12-20): a car's page shows only that car's own photos, and the cars page and the auto24 card no longer use stills from the lot film.
+
+## Where the cars come from (2026-12-20)
+
+Neeme posts a car on auto24 and it appears here by itself.
+
+- **Source:** the feed auto24 gives him for his own website, the one behind "Sõidukid" on the old nemm.ee. `SITE.auto24Url` forwards to it, so no key or server variable is needed. `lib/auto24.ts` reads the list and each advert and turns them into ordinary car pages in three languages.
+- **How fresh:** read again after 30 minutes, on the next visit. That visitor still sees the previous list, the one after them sees the new one. A car that leaves auto24 leaves the site, and its page says it may be sold.
+- **If auto24 can't be read:** the last good list stays up. With nothing cached, the hand-made cars show beside a link to his auto24 page.
+- **Photos** load straight from auto24 in the visitor's browser (`unoptimized`). Nothing is copied.
+- **"Saabuvad sõidukid"** show last with a "Saabumas" tag, and have no visit plan until they are on the lot.
+- **Hand-made pages win:** a car in `data/cars.json` with the same make, first registration and power replaces its advert but takes its price and mileage. The BMW 530 uses this for its captions and translations.
+- **Not shown:** registration number and VIN (auto24 hides them behind a button) and Neeme's stock number. What he typed himself stays Estonian on /ru and /en; auto24 translates the equipment.
+- **If auto24 changes its page,** the site falls back as above and the server log says `auto24: …`. `lib/auto24.test.ts` holds a sample of the format.
