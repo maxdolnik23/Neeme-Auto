@@ -96,6 +96,7 @@ Neeme posts a car on auto24 and it appears here by itself.
 - **Source:** the feed auto24 gives him for his own website, the one behind "Sõidukid" on the old nemm.ee. `SITE.auto24Url` forwards to it, so no key or server variable is needed. `lib/auto24.ts` reads the list and each advert and turns them into ordinary car pages in three languages.
 - **How fresh:** read again after 30 minutes, on the next visit. That visitor still sees the previous list, the one after them sees the new one. A car that leaves auto24 leaves the site, and its page says it may be sold.
 - **If auto24 can't be read:** the last good list stays up. With nothing cached, the hand-made cars show beside a link to his auto24 page.
+- **No photo, no page** (Max, 2026-12-21): a car shows up once it has at least one photo on auto24, on its own.
 - **Photos** load straight from auto24 in the visitor's browser (`unoptimized`). Nothing is copied.
 - **"Saabuvad sõidukid"** show last with a "Saabumas" tag, and have no visit plan until they are on the lot.
 - **Hand-made pages win:** a car in `data/cars.json` with the same make, first registration and power replaces its advert but takes its price and mileage. The BMW 530 uses this for its captions and translations.

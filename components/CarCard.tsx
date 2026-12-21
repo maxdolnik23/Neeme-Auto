@@ -14,7 +14,6 @@ export default function CarCard({ car, lang, priority = false, reveal = true, h 
         {car.photos[0] && (
           <Image src={car.photos[0]} alt={fullName(car)} fill sizes="(max-width: 860px) 100vw, 50vw" priority={priority} unoptimized={car.photos[0].startsWith('http')} />
         )}
-        {!car.photos[0] && <img className="ph" src="/brand/nemm-logo.png" alt="" />}
         {inside && <Image className="inside" src={inside} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />}
         {(car.status === 'sold' || car.arriving) && <span className="pill card-tag">{car.arriving ? d.arriving : d.sold}</span>}
       </div>

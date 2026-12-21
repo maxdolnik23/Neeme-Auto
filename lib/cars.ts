@@ -23,15 +23,18 @@ export function getCars(): Car[] {
 const auto24 = unstable_cache(auto24Cars, ['auto24-cars-2'], { revalidate: 1800 });
 const words = unstable_cache(auto24Words, ['auto24-words-2'], { revalidate: 86400 });
 
+const hasPhoto = (c: Car) => c.photos.length > 0;
+
 /**
  * Everything for sale: Neeme's auto24 adverts plus real cars typed in by hand. A hand-made page (pins, captions, translations)
  * replaces the same car's advert but takes its price and mileage, and goes when the advert goes.
+ * A car shows once it has a photo (Max, 2026-12-21): Neeme adds one on auto24 and the car appears by itself.
  * If auto24 can't be read and nothing is cached, only the hand-made cars show, next to a link to his auto24 page.
  */
 export async function activeCars(): Promise<Car[]> {
   const own = getCars().filter((c) => c.status === 'active');
   const live = await auto24().catch((e) => { console.error(e); return null; });
-  if (!live) return own;
+  if (!live) return own.filter(hasPhoto);
   const same = (a: Car, b: Car) => a.make === b.make && a.firstReg === b.firstReg && a.powerKw === b.powerKw;
   return [
     ...own.filter((c) => !c.demo && !live.some((x) => same(c, x))),
@@ -39,7 +42,7 @@ export async function activeCars(): Promise<Car[]> {
       const mine = own.find((c) => same(c, x));
       return mine ? { ...mine, price: x.price, vatIncluded: x.vatIncluded, mileage: x.mileage, arriving: x.arriving, exchange: x.exchange, exportPrice: x.exportPrice, createdAt: '', updatedAt: '' } : x;
     }),
-  ];
+  ].filter(hasPhoto);
 }
 
 export async function getCar(slug: string, lang: 'et' | 'ru' | 'en' = 'et'): Promise<Car | undefined> {
