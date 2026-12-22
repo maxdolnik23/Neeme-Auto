@@ -29,7 +29,7 @@ const hasPhoto = (c: Car) => c.photos.length > 0;
  * Everything for sale: Neeme's auto24 adverts plus real cars typed in by hand. A hand-made page (pins, captions, translations)
  * replaces the same car's advert but takes its price and mileage, and goes when the advert goes.
  * A car shows once it has a photo (Max, 2026-12-21): Neeme adds one on auto24 and the car appears by itself.
- * If auto24 can't be read and nothing is cached, only the hand-made cars show, next to a link to his auto24 page.
+ * If auto24 can't be read, the last list read stays up. With nothing cached at all, only the hand-made cars show.
  */
 export async function activeCars(): Promise<Car[]> {
   const own = getCars().filter((c) => c.status === 'active');

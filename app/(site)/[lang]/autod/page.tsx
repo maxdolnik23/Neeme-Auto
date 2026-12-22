@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Inventory from '@/components/Inventory';
-import StockCard from '@/components/StockCard';
 import TradeIn from '@/components/TradeIn';
 import { activeCars, eur, fullName } from '@/lib/cars';
 import { alternates, href, t, type Lang } from '@/lib/i18n';
@@ -44,7 +43,7 @@ export default async function Cars({ params }: Props) {
               {c.h} <span className="serif">{c.hs}</span><sup>{cars.length}</sup>
             </h1>
           </div>
-          <Inventory cars={cards} lang={lang}>{cars.length < 4 && <StockCard lang={lang} />}</Inventory>
+          <Inventory cars={cards} lang={lang} />
         </div>
       </section>
 

@@ -176,7 +176,6 @@ const et = {
     h: 'Autod', hs: 'müügis',
     all: 'Kõik', sortLabel: 'Järjesta', sorts: { new: 'Viimati lisatud', cheap: 'Odavamad enne', dear: 'Kallimad enne', km: 'Väiksem läbisõit', year: 'Uuemad enne' },
     empty: 'Hetkel pole selliseid autosid müügis. Helista ja Neeme annab teada, kui tuleb.',
-    stockH: 'Kõik Neeme autod auto24-s', stockP: 'Neeme kuulutused koos hindade ja fotodega. Avaneb uuel lehel.',
   },
   partners: {
     h: 'Rohkem autosid', hs: 'ühest kohast.',
@@ -359,7 +358,6 @@ const ru: Dict = {
     h: 'Автомобили', hs: 'в продаже',
     all: 'Все', sortLabel: 'Сортировка', sorts: { new: 'Недавно добавленные', cheap: 'Сначала дешевле', dear: 'Сначала дороже', km: 'Меньший пробег', year: 'Сначала новее' },
     empty: 'Сейчас таких автомобилей нет. Позвоните, и Нееме сообщит, когда появятся.',
-    stockH: 'Все автомобили Нееме на auto24', stockP: 'Объявления Нееме с ценами и фото. Откроется в новой вкладке.',
   },
   partners: {
     h: 'Больше автомобилей', hs: 'в одном месте.',
@@ -539,7 +537,6 @@ const en: Dict = {
     h: 'Cars', hs: 'for sale',
     all: 'All', sortLabel: 'Sort', sorts: { new: 'Recently added', cheap: 'Lowest price', dear: 'Highest price', km: 'Lowest mileage', year: 'Newest first' },
     empty: 'No cars like that right now. Call and Neeme will let you know when one arrives.',
-    stockH: 'All of Neeme’s cars on auto24', stockP: 'Neeme’s listings with prices and photos. Opens in a new tab.',
   },
   partners: {
     h: 'More cars', hs: 'in one place.',
