@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ALERT_AT_OR_BELOW, getRequests, postHook, saveRequests, type ReviewRequest } from '@/lib/reviews';
+import { bodyWithin, formGuard } from '@/lib/guard';
 import { SITE } from '@/lib/site';
 
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
@@ -13,7 +14,9 @@ export async function GET(req: Request) {
 
 /** A buyer's answer. Everyone gets the same Google link back; low scores also alert Neeme. */
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const stop = formGuard(req, 'review', 6, 100);
+  if (stop) return stop;
+  const b = (await (await bodyWithin(req, 20_000))?.json().catch(() => ({})) ?? {}) as Record<string, unknown>;
   if (b.website) return NextResponse.json({ googleUrl: SITE.googleReviewUrl }); // honeypot
   const rating = Number(b.rating);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {

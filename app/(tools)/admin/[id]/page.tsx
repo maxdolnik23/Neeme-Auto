@@ -1,3 +1,5 @@
+import { headers } from 'next/headers';
+import { isAdmin } from '@/lib/guard';
 import { notFound } from 'next/navigation';
 import CarEditor from '@/components/CarEditor';
 import { getCars } from '@/lib/cars';
@@ -6,6 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin', robots: { index: false } };
 
 export default async function EditCar({ params }: { params: Promise<{ id: string }> }) {
+  if (!isAdmin(await headers())) notFound(); // second lock, behind the middleware
   const { id } = await params;
   const car = id === 'uus' ? null : getCars().find((c) => c.id === id);
   if (id !== 'uus' && !car) notFound();

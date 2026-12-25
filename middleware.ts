@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { isAdmin } from '@/lib/guard';
 
 // 1) Basic auth for the admin. No password configured = admin stays locked.
 // 2) Languages: Estonian lives at the root (/autod) and is served from app/(site)/[lang] as /et/autod.
@@ -7,13 +8,7 @@ export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
-    const user = process.env.ADMIN_USER || 'neeme';
-    const pass = process.env.ADMIN_PASSWORD;
-    const header = req.headers.get('authorization') || '';
-    if (pass && header.startsWith('Basic ')) {
-      const [u, ...rest] = atob(header.slice(6)).split(':');
-      if (u === user && rest.join(':') === pass) return NextResponse.next();
-    }
+    if (isAdmin(req.headers)) return NextResponse.next();
     return new NextResponse('Sisselogimine vajalik', {
       status: 401,
       headers: { 'WWW-Authenticate': 'Basic realm="Nemm admin", charset="UTF-8"' },

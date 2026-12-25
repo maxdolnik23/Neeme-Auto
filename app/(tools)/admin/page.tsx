@@ -1,8 +1,11 @@
+import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 import fs from 'node:fs';
 import path from 'node:path';
 import Link from 'next/link';
 import { eur, getCars, km, title } from '@/lib/cars';
 import { carsFor, PORTALS } from '@/lib/feed';
+import { isAdmin } from '@/lib/guard';
 import { siteUrl } from '@/lib/site';
 import type { Lead } from '@/lib/leads';
 import ReviewRequestForm from '@/components/ReviewRequestForm';
@@ -22,7 +25,8 @@ const PORTAL_INFO = {
   },
 };
 
-export default function Admin() {
+export default async function Admin() {
+  if (!isAdmin(await headers())) notFound(); // second lock, behind the middleware
   const cars = getCars();
   const base = siteUrl();
   const leads: Lead[] = (() => {

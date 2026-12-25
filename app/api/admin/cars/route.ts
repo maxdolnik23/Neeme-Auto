@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCars, saveCars, slugify, type Car } from '@/lib/cars';
 import type { CarTr } from '@/lib/car';
+import { adminOnly } from '@/lib/guard';
 import { pingIndexNow } from '@/lib/indexnow';
 
 const str = (v: unknown, max = 200) => String(v ?? '').trim().slice(0, max);
@@ -77,7 +78,9 @@ function clean(input: Record<string, unknown>, existing?: Car): Car {
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json()) as Record<string, unknown>;
+  const stop = adminOnly(req);
+  if (stop) return stop;
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const cars = getCars();
   const idx = cars.findIndex((c) => c.id === body.id);
   const car = clean(body, idx >= 0 ? cars[idx] : undefined);
@@ -99,7 +102,9 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  const { id } = (await req.json()) as { id?: string };
+  const stop = adminOnly(req);
+  if (stop) return stop;
+  const { id } = (await req.json().catch(() => ({}))) as { id?: string };
   const cars = getCars();
   const next = cars.filter((c) => c.id !== id);
   if (next.length === cars.length) return NextResponse.json({ error: 'Autot ei leitud.' }, { status: 404 });

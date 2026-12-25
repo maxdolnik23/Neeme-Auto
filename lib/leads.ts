@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { imageKind } from './guard.ts';
 
 /**
  * Test-drive / enquiry leads. The site answers the visitor at once, keeps every lead in data/leads.json and hands it
@@ -124,7 +125,6 @@ export async function handleLead(req: Request, defer: (task: () => Promise<void>
   return Response.json({ ok: true });
 }
 
-const PHOTO_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic' };
 export const MAX_PHOTOS = 8, MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 export const photoDir = (leadsFile: string, id: string) => path.join(path.dirname(leadsFile), 'tradein', id);
 
@@ -132,11 +132,13 @@ export const photoDir = (leadsFile: string, id: string) => path.join(path.dirnam
 async function savePhotos(id: string, files: FormDataEntryValue[], leadsFile: string) {
   const saved: string[] = [];
   for (const f of files.slice(0, MAX_PHOTOS)) {
-    if (typeof f === 'string' || !PHOTO_TYPES[f.type] || f.size > MAX_PHOTO_BYTES || f.size === 0) continue;
-    const name = `${saved.length + 1}.${PHOTO_TYPES[f.type]}`;
+    if (typeof f === 'string' || f.size > MAX_PHOTO_BYTES || f.size === 0) continue;
+    const raw = Buffer.from(await f.arrayBuffer()), kind = imageKind(raw); // by content, not by the type the browser claims
+    if (!kind) continue;
+    const name = `${saved.length + 1}.${kind}`;
     try {
       await fs.mkdir(photoDir(leadsFile, id), { recursive: true });
-      await fs.writeFile(path.join(photoDir(leadsFile, id), name), Buffer.from(await f.arrayBuffer()));
+      await fs.writeFile(path.join(photoDir(leadsFile, id), name), raw);
       saved.push(name);
     } catch (e) {
       console.error('trade-in photo not saved', e);

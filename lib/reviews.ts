@@ -37,6 +37,6 @@ export const ALERT_AT_OR_BELOW = 3;
 
 export async function postHook(url: string | undefined, body: unknown) {
   if (!url) return;
-  await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-lead-secret': process.env.LEAD_SECRET || '' }, signal: AbortSignal.timeout(3000), body: JSON.stringify(body) })
     .catch((e) => console.error('n8n webhook failed', e)); // data is already saved; n8n is the messenger
 }

@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import { getRequests, postHook, saveRequests, type ReviewRequest } from '@/lib/reviews';
+import { adminOnly } from '@/lib/guard';
 import { siteUrl } from '@/lib/site';
 
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 
 /** Admin: a car was handed over. Creates the buyer's personal review link and hands it to n8n to send. */
 export async function POST(req: Request) {
+  const stop = adminOnly(req);
+  if (stop) return stop;
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const row: ReviewRequest = {
     token: crypto.randomUUID().replace(/-/g, '').slice(0, 16),

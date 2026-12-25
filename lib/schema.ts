@@ -1,3 +1,4 @@
+import { scriptJson } from './guard';
 import { href, t, type Lang } from './i18n';
 import { SITE, siteUrl } from './site';
 
@@ -39,4 +40,4 @@ export const breadcrumb = (items: [string, string][]) => ({
   itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: siteUrl() + url })),
 });
 
-export const ld = (...graph: object[]) => ({ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) });
+export const ld = (...graph: object[]) => ({ __html: scriptJson({ '@context': 'https://schema.org', '@graph': graph }) });
